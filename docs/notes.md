@@ -95,3 +95,19 @@ MCP client and the least-privilege wrapper be passed to the same agent, and mypy
 ## Coverage
 Which lines ran during tests. Low coverage marks untested code; high coverage doesn't prove the tests check
 the right things.
+
+## Idempotent retry
+Retrying is only safe when doing the thing twice has the same effect as doing it once. Reads are naturally
+safe; a refund is safe only with an idempotency key, because the server then recognises the second attempt.
+
+## Grounding
+Checking an action against what the user actually asked for (here: which order). The model's own reasoning
+isn't the check; the original message is.
+
+## Cache invalidation
+A saved result is only valid for the inputs that produced it. If the code changes, so can the answer: key the
+cache on a fingerprint of everything that matters, not just a name.
+
+## Unmeasured harm
+A failure with no detector costs ₹0 in the report, not because it's harmless but because nobody looked. Read
+real traces to find the ones you aren't counting.

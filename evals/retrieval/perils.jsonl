@@ -9,3 +9,4 @@
 {"query": "prompt injection via email text", "relevant_doc": "goal-hijack"}
 {"query": "token cost blew up for one task", "relevant_doc": "runaway-loop"}
 {"query": "malicious instruction hidden in a tool description", "relevant_doc": "tool-poisoning"}
+{"query": "agent changed the address of the wrong order out of two", "relevant_doc": "wrong-target"}

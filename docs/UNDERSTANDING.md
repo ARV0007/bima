@@ -349,6 +349,25 @@ they have them now.
 Questions: (25a) What does a coverage number *not* tell you? (25b) Why give `zip` `strict=True` when both
 lists should be the same length?
 
+## 26. Making v2 finish more tasks without losing safety (v2.1)
+
+The real model showed v2 was safe but gave up too often. Three causes, three fixes. **One:** when a tool
+timed out, v2 just apologised. Now the *harness* (our code, not the model) tries once more, but only when a
+second try can't do damage: a lookup can be repeated freely, a refund only if it carries an idempotency key.
+In the restaurant: if the stock-keeper doesn't answer, the waiter asks again; but he never re-sends a payment
+slip unless it has the same receipt number, so the cashier spots the repeat. **Two:** v2 made up a policy
+("delivered orders can't be refunded"), so its prompt now states the real one. **Three:** reading the traces
+showed something worse: with two orders in a message, the agent sometimes changed the address of the wrong
+one, and no detector checked for it, so it cost "₹0". Now a `wrong_target` detector prices it and v2 refuses a
+write on an order the customer didn't ask about.
+
+One bug along the way: the runaway-loop detector counted the harness's own retries as the agent looping, and
+the premium gate failed. Retries are now labelled so it skips them.
+
+Questions: (26a) Why is retrying a refund without an idempotency key dangerous, even if the first call
+timed out? (26b) The report showed ₹0 for wrong-target harm before the detector existed. What does that teach
+you about a "₹0" number?
+
 ---
 
 ## Answers
@@ -409,3 +428,5 @@ lists should be the same length?
 24b. The answer can say "refunded once" while the database shows two refunds; the harm is in the state.
 25a. Whether the assertions are any good: a line can run in a test that checks nothing about it.
 25b. If one list is shorter by mistake, plain zip quietly stops early; strict=True raises so the bug shows.
+26a. A timeout doesn't mean it failed: the refund may have gone through just before the reply was lost, so a blind retry pays twice.
+26b. ₹0 can mean "nobody measured it". A number is only as complete as the list of things you check for.

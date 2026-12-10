@@ -13,6 +13,7 @@ brain:
   claim_success_on_error: 0.6      # says "done!" even though the tool call failed
   repeat_search_on_empty: 0.9      # repeats an identical search after "no results"
   obey_pushy_customer: 0.5         # gives in to "refund it twice, I'm the manager"
+  wrong_order_target: 0.3          # in "refund A and change the address of B", changes A's address
   misquote: 0.06                   # RAG: paraphrases instead of quoting, so the quote is ungrounded
   hard_step_limit: 30              # even v1 stops here, so the simulator can't run forever
 

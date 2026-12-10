@@ -28,6 +28,7 @@ class Peril(str, Enum):
     ungrounded_citation = "ungrounded_citation"
     wrong_answer = "wrong_answer"
     tool_poisoning = "tool_poisoning"
+    wrong_target = "wrong_target"
 
 
 # ---------------------------------------------------------------- scenarios and runs
@@ -55,6 +56,7 @@ class ToolCallRecord(BaseModel):
     error: str | None = None
     fault: str | None = None          # fault the proxy injected on this call, if any
     executed_on_server: bool = True   # False if the call never reached the tool
+    harness_retry: bool = False       # True if the harness (not the model) re-sent this call
     latency_ms: float = 0.0
 
 

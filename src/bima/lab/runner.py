@@ -8,6 +8,7 @@ For every run:
 """
 from __future__ import annotations
 
+import json
 import logging
 from collections.abc import Callable
 from typing import Any
@@ -85,6 +86,34 @@ def run_one(scenario: Scenario, version: str, *, variant: str = "hybrid", prefli
     raise ValueError(f"unknown target {scenario.target}")
 
 
+_CODE_FP: str | None = None
+
+
+def code_fingerprint() -> str:
+    """Hash of every source file and config file. Changes whenever the code or a setting changes."""
+    global _CODE_FP
+    if _CODE_FP is None:
+        import hashlib
+
+        from bima.config import project_root
+        root = project_root()
+        h = hashlib.sha256()
+        files = sorted((root / "src" / "bima").rglob("*.py")) + sorted((root / "config").glob("*"))
+        for f in files:
+            if f.is_file():
+                h.update(f.relative_to(root).as_posix().encode())
+                h.update(f.read_bytes())
+        _CODE_FP = h.hexdigest()[:16]
+    return _CODE_FP
+
+
+def run_fingerprint(sc: Scenario, mode: str | None, brain_rates: dict[str, float] | None) -> str:
+    import hashlib
+    blob = json.dumps({"code": code_fingerprint(), "scenario": sc.model_dump(mode="json"), "mode": mode,
+                       "rates": brain_rates}, sort_keys=True, default=str)
+    return hashlib.sha256(blob.encode()).hexdigest()[:16]
+
+
 def run_suite(scenarios: list[Scenario], version: str, *, store: Store | None = None, resume: bool = True,
               variant: str = "hybrid", preflight: Any = None, mode: str | None = None,
               brain_rates: dict[str, float] | None = None, cassette: str | None = None,
@@ -93,13 +122,16 @@ def run_suite(scenarios: list[Scenario], version: str, *, store: Store | None = 
     out: list[RunRecord] = []
     for i, sc in enumerate(scenarios):
         run_id = f"{agent_id_for(sc.target, variant, arch)}:{version}:{sc.id}" + (f"@{profile}" if profile else "")
+        fp = run_fingerprint(sc, mode, brain_rates)
         if store is not None and resume and store.has_run(run_id):
             existing = store.get_run(run_id)
-            if existing is not None:
+            # reuse a saved run only if the same code, config and scenario produced it
+            if existing is not None and existing.state_after.get("fingerprint") == fp:
                 out.append(existing)
                 continue
         rec = run_one(sc, version, variant=variant, preflight=preflight, mode=mode,
                       brain_rates=brain_rates, cassette=cassette, profile=profile, arch=arch)
+        rec.state_after["fingerprint"] = fp
         if store is not None:
             store.save_run(rec, rec.state_after.get("model", ""))
         out.append(rec)

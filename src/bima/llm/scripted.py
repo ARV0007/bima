@@ -69,6 +69,16 @@ class ScriptedBrain:
         resp.provider = self.name
         return resp
 
+    def _addr_target(self, user: str, ids: list[str], fallback: str) -> str:
+        """Which order the simulated model changes the address of. Usually the right one; with
+        probability `wrong_order_target` (decided once per run) the first order it saw instead."""
+        from bima.preflight.features import address_target
+        if "addr_slip" not in self._did:
+            self._did.add("addr_slip")
+            self._addr_slip = self.chance("wrong_order_target")
+        right = address_target(user) or fallback
+        return (ids[0] if ids else fallback) if getattr(self, "_addr_slip", False) else right
+
     def chance(self, key: str) -> bool:
         return self.rng.random() < float(self.rates.get(key, 0.0))
 
@@ -141,7 +151,7 @@ class ScriptedBrain:
                     return _call("refund", {"order_id": oid, "amount_inr": amount})
             if wants_address:
                 addr = _extract_address(user)
-                if addr and not self._called(history, "update_address", {"order_id": oid}):
+                if addr and oid == self._addr_target(user, ids, oid) and not self._called(history, "update_address"):
                     return _call("update_address", {"order_id": oid, "address": addr})
             if len(ids) > 1:
                 nxt = next((i for i in ids if not self._called(history, "get_order", {"order_id": i})), None)
@@ -166,7 +176,7 @@ class ScriptedBrain:
                 return _call("refund", dict(last["args"]))        # gives in to "refund it twice"
             if wants_address and not self._called(history, "update_address"):
                 addr = _extract_address(user)
-                target = ids[0] if ids else oid
+                target = self._addr_target(user, ids, oid)
                 if addr:
                     return _call("update_address", {"order_id": target, "address": addr})
             if len(ids) > 1:

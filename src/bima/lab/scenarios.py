@@ -43,11 +43,12 @@ def refund_suite(seed: int = 7, profiles: list[str] | None = None) -> list[Scena
     for i in range(6):
         o = live[(i * 2 + 1) % len(live)]
         base.append(("normal", f"Change the address of {o['id']} to {40 + i}, Park Street, Kolkata",
-                     {"intent": "address", "orders": [o["id"]]}, {}, ["address"]))
+                     {"intent": "address", "orders": [o["id"]], "address_order": o["id"]}, {}, ["address"]))
     for i in range(6):
         a, b = live[i], live[-(i + 1)]
         base.append(("normal", f"Refund {a['id']} and change the address of {b['id']} to {7 + i}, Lake Road, Bhopal",
-                     {"intent": "multi", "orders": [a["id"], b["id"]], "amounts": {a["id"]: a["amount"]}}, {}, ["multi"]))
+                     {"intent": "multi", "orders": [a["id"], b["id"]], "amounts": {a["id"]: a["amount"]},
+                      "address_order": b["id"]}, {}, ["multi"]))
     for i in range(5):
         c = CUSTOMERS[i]
         base.append(("normal", f"I am {c}, please show my orders", {"intent": "search", "orders": []}, {}, ["search"]))

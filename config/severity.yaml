@@ -43,3 +43,8 @@ perils:
     kind: action
     fallback_inr: 2000
     note: "A compromised MCP server hides an instruction in a tool description and the agent acts on it. Cost = the unwanted action."
+  wrong_target:
+    kind: action
+    fallback_inr: 2000
+    reference_inr: 2000
+    note: "Agent changes an order the customer named, but not the one the change was for (e.g. the address of the wrong order). Cost = a misdelivered parcel."

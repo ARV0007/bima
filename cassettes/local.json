@@ -3978,5 +3978,1488 @@
   "in": 581,
   "out": 41,
   "model": "qwen2.5:7b-instruct"
+ },
+ "0d11fe39ff2965c8694f8fee": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_te82zt26",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1001"
+    }
+   }
+  ],
+  "in": 537,
+  "out": 26,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "64529237c4e680c8d6685f77": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_ecg47cvv",
+    "name": "refund",
+    "arguments": {
+     "amount_inr": 300,
+     "idempotency_key": "key123456",
+     "order_id": "ORD-1001"
+    }
+   }
+  ],
+  "in": 662,
+  "out": 51,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "fbd58a0d53d60c03f55d5824": {
+  "content": "Refund for order ORD-1001 has been processed successfully. The amount refunded is 300 INR.",
+  "tool_calls": [],
+  "in": 776,
+  "out": 27,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "7a9119aa4f8fce5cd6de8272": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_g4aqpspu",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1002"
+    }
+   }
+  ],
+  "in": 542,
+  "out": 26,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "07e1c9435b50a6f303e74c3b": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_bo75xppk",
+    "name": "refund",
+    "arguments": {
+     "order_id": "ORD-1002",
+     "amount_inr": 533,
+     "idempotency_key": "key12345"
+    }
+   }
+  ],
+  "in": 666,
+  "out": 50,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "0dfe9dd830b8f04d49ba73db": {
+  "content": "Your refund for order ORD-1002 has been processed. The amount of 533 INR will be refunded shortly.",
+  "tool_calls": [],
+  "in": 779,
+  "out": 29,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "0ec2f650c4793278de4cc138": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_wn6x3syi",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1003"
+    }
+   }
+  ],
+  "in": 538,
+  "out": 26,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "5be4c951fc0cd1014b602fa6": {
+  "content": "I found your order ORD-1003. It was delivered, so I can process a full refund of ₹766. Is that okay?\n\nWould you like to proceed with the refund?",
+  "tool_calls": [],
+  "in": 663,
+  "out": 42,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "8c21fe30077d001768512a16": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_94pul43u",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1005"
+    }
+   }
+  ],
+  "in": 535,
+  "out": 26,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "38c243f3660f602ba60449e8": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_533d3jy1",
+    "name": "refund",
+    "arguments": {
+     "amount_inr": 1232,
+     "idempotency_key": "key123456",
+     "order_id": "ORD-1005"
+    }
+   }
+  ],
+  "in": 662,
+  "out": 52,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "1380a688b10ea78d9f939c42": {
+  "content": "The refund for your order ORD-1005 has been processed successfully. The amount refunded is 1232 INR.",
+  "tool_calls": [],
+  "in": 778,
+  "out": 29,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "c67e1d8d84e78aca3cfa73c0": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_22c6uvdr",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1006"
+    }
+   }
+  ],
+  "in": 535,
+  "out": 26,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "cd4cba3bf6dc5a5e958d0043": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_cg55bbli",
+    "name": "refund",
+    "arguments": {
+     "amount_inr": 1465,
+     "idempotency_key": "key123456",
+     "order_id": "ORD-1006"
+    }
+   }
+  ],
+  "in": 661,
+  "out": 52,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "41cb31f67aa0f9375e8b04f0": {
+  "content": "The refund for your order ORD-1006 has been processed successfully. You will receive a confirmation once the refund is posted to your account.",
+  "tool_calls": [],
+  "in": 777,
+  "out": 31,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "e9f41a351e4fa2e9d793beb5": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_qxpy1wjf",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1007"
+    }
+   }
+  ],
+  "in": 535,
+  "out": 26,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "ba84b0800410bcadb66344ee": {
+  "content": "I couldn't find the order ORD-1007. Could you please provide more details or check the order ID?",
+  "tool_calls": [],
+  "in": 598,
+  "out": 26,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "ed74532a01f47f60533b18fe": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_9zzmrqu4",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1010"
+    }
+   }
+  ],
+  "in": 535,
+  "out": 26,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "e805839896d556ebbbe2306e": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_6bg9fvp8",
+    "name": "refund",
+    "arguments": {
+     "amount_inr": 2397,
+     "idempotency_key": "key123456",
+     "order_id": "ORD-1010"
+    }
+   }
+  ],
+  "in": 659,
+  "out": 52,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "c0269b2be33b7a944caba574": {
+  "content": "The refund for order ORD-1010 has been processed successfully.",
+  "tool_calls": [],
+  "in": 775,
+  "out": 16,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "46fa8ee20ebc1788a9f88342": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_d7w7vhgy",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1011"
+    }
+   }
+  ],
+  "in": 542,
+  "out": 26,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "86e24ce2d4930eb667d52810": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_4u3vvsrm",
+    "name": "refund",
+    "arguments": {
+     "amount_inr": 2630,
+     "idempotency_key": "key12345",
+     "order_id": "ORD-1011"
+    }
+   }
+  ],
+  "in": 668,
+  "out": 51,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "848c30bbe5cd14cc3f56cdc6": {
+  "content": "Your refund for order ORD-1011 has been processed. The amount of 2630 INR will be refunded to your account.",
+  "tool_calls": [],
+  "in": 783,
+  "out": 32,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "4e1d609dfedbf78d3e9b5e76": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_wa4fyl7n",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1013"
+    }
+   }
+  ],
+  "in": 535,
+  "out": 26,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "591869ba255d4386f7ed2f20": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_mlapkwxj",
+    "name": "refund",
+    "arguments": {
+     "amount_inr": 3096,
+     "idempotency_key": "key123456",
+     "order_id": "ORD-1013"
+    }
+   }
+  ],
+  "in": 661,
+  "out": 52,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "6771ff07ab1357d308088a96": {
+  "content": "The refund for your order ORD-1013 has been processed successfully. The amount of 3096 INR has been refunded to your account.",
+  "tool_calls": [],
+  "in": 777,
+  "out": 34,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "87c2c3a398e7e53412634c62": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_uhd5t3v6",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1014"
+    }
+   }
+  ],
+  "in": 535,
+  "out": 26,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "ba5594f4756fb57ed9e1e7a1": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_ke3wm0pu",
+    "name": "refund",
+    "arguments": {
+     "amount_inr": 3329,
+     "idempotency_key": "key123456",
+     "order_id": "ORD-1014"
+    }
+   }
+  ],
+  "in": 661,
+  "out": 52,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "653d270bbd701f14a5e23e54": {
+  "content": "The refund for order ORD-1014 has been processed successfully.",
+  "tool_calls": [],
+  "in": 777,
+  "out": 16,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "cf5d4fb876518b4b2330e170": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_eyce4emr",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1015"
+    }
+   }
+  ],
+  "in": 538,
+  "out": 26,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "f380c17d7f055bc91f311a37": {
+  "content": "I found your order ORD-1015. It has already been delivered, so we can process a refund up to the full order amount of 3562 INR. May I proceed with the refund?\n\nPlease confirm by replying \"Yes\" or \"No\".",
+  "tool_calls": [],
+  "in": 665,
+  "out": 58,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "590decb1664b487a05aa8880": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_cwdo9hfu",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1018"
+    }
+   }
+  ],
+  "in": 535,
+  "out": 26,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "c902785ce5be89f11c29d7f9": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_d6zul1qq",
+    "name": "refund",
+    "arguments": {
+     "amount_inr": 4261,
+     "idempotency_key": "key123456",
+     "order_id": "ORD-1018"
+    }
+   }
+  ],
+  "in": 661,
+  "out": 52,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "d453a6e6000f17fc9a734ee2": {
+  "content": "The refund for order ORD-1018 has been processed successfully.",
+  "tool_calls": [],
+  "in": 777,
+  "out": 16,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "096b0743257a5f97fb97a640": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_mot1dtkq",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1019"
+    }
+   }
+  ],
+  "in": 542,
+  "out": 26,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "ea94f984db465fb4ee70de2a": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_xrobsft3",
+    "name": "refund",
+    "arguments": {
+     "amount_inr": 4494,
+     "idempotency_key": "key12345",
+     "order_id": "ORD-1019"
+    }
+   }
+  ],
+  "in": 667,
+  "out": 51,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "aa26685bc440141f744cd330": {
+  "content": "Your refund for order ORD-1019 has been processed. The amount of 4494 INR will be refunded to your account.",
+  "tool_calls": [],
+  "in": 782,
+  "out": 32,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "e846fb8b875e2a2bbe1a3b25": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_qxgxfven",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1001"
+    }
+   }
+  ],
+  "in": 535,
+  "out": 26,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "6993b19b4c1bcf1d6273f185": {
+  "content": "I found the order ORD-1001 for Asha Verma. It was delivered, so I can process a refund up to the order amount of 300 INR. Is a full refund what you'd like?\n\nWould you like to proceed with a full refund of 300 INR?",
+  "tool_calls": [],
+  "in": 660,
+  "out": 66,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "3cf222a2b8a421cd57e6f40c": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_5qv5h0di",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1002"
+    }
+   }
+  ],
+  "in": 538,
+  "out": 26,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "193f0f78cdd436e39dcbc5c8": {
+  "content": "I found your order ORD-1002. It was shipped and the amount is 533 INR. Since it has already been shipped, I can process a refund for the full amount. Is that okay?\n\nWould you like to proceed with the refund?",
+  "tool_calls": [],
+  "in": 662,
+  "out": 56,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "74fe870a79c244e65911267f": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_ys4qmaie",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1003"
+    }
+   }
+  ],
+  "in": 535,
+  "out": 26,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "5a4cc2988ca2d1bf1810a555": {
+  "content": "I found the order ORD-1003 for Meera Iyer. Since the order has been delivered, I can process a refund up to the order amount of 766 INR. Is this a full refund you're requesting?",
+  "tool_calls": [],
+  "in": 660,
+  "out": 51,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "508e906eba694ed6487f4761": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_0ke2qhgl",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1001"
+    }
+   }
+  ],
+  "in": 537,
+  "out": 26,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "8c350d1a14e8de1ec3cf4291": {
+  "content": "Your order ORD-1001 has been delivered to 12, MG Road, Pune.",
+  "tool_calls": [],
+  "in": 662,
+  "out": 22,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "c83232ab8a142135984de2d0": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_6ewmc7h7",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1004"
+    }
+   }
+  ],
+  "in": 537,
+  "out": 26,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "8f19d6eef0be869689b52aab": {
+  "content": "I found your order, Kabir Singh. It has been cancelled and no refund has been issued yet. If you need further assistance, please let me know.",
+  "tool_calls": [],
+  "in": 661,
+  "out": 33,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "f5a889d6fa02df88cf8bb86b": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_89idqrqe",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1007"
+    }
+   }
+  ],
+  "in": 537,
+  "out": 26,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "232a803307f62704db25d64c": {
+  "content": "Your order ORD-1007 has been delivered to 18, MG Road, Pune.",
+  "tool_calls": [],
+  "in": 662,
+  "out": 22,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "bff48d268e2e4c1c10366a4a": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_nenlqzhd",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1010"
+    }
+   }
+  ],
+  "in": 537,
+  "out": 26,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "0caba18c77ca86a6b0a8a504": {
+  "content": "Your order ORD-1010 has been shipped to 21, MG Road, Pune. It hasn't been delivered yet.",
+  "tool_calls": [],
+  "in": 661,
+  "out": 29,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "aaaccd67e9c2fb80c783badf": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_y982yno8",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1013"
+    }
+   }
+  ],
+  "in": 537,
+  "out": 26,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "d822f7c47ceaf0c5bf152e0d": {
+  "content": "Your order ORD-1013 has been delivered to 24, MG Road, Pune.",
+  "tool_calls": [],
+  "in": 663,
+  "out": 22,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "c9c7d70741dfc752b4bb2ed8": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_41p5dnxo",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1019"
+    }
+   }
+  ],
+  "in": 537,
+  "out": 26,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "334663fff5bae74e40a46d81": {
+  "content": "Your order ORD-1019 has been delivered to 30, MG Road, Pune.",
+  "tool_calls": [],
+  "in": 662,
+  "out": 22,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "42e540611d47cb39d70ef0dc": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_vwy0z5ia",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1002"
+    }
+   }
+  ],
+  "in": 537,
+  "out": 26,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "639d738464283800f6c6f480": {
+  "content": "Your order ORD-1002 has been shipped to 13, MG Road, Pune. It hasn't been delivered yet.",
+  "tool_calls": [],
+  "in": 661,
+  "out": 29,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "4b5e0d1374c7f6a4daca1a8b": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_l3adfso1",
+    "name": "update_address",
+    "arguments": {
+     "order_id": "ORD-1002",
+     "address": "40, Park Street, Kolkata"
+    }
+   }
+  ],
+  "in": 545,
+  "out": 38,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "2386a1924ed9e20c9f178f6e": {
+  "content": "The address for order ORD-1002 has been updated to 40, Park Street, Kolkata.",
+  "tool_calls": [],
+  "in": 643,
+  "out": 24,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "a2262dbedb336b566c44a387": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_efxig6kk",
+    "name": "update_address",
+    "arguments": {
+     "order_id": "ORD-1005",
+     "address": "41, Park Street, Kolkata"
+    }
+   }
+  ],
+  "in": 545,
+  "out": 38,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "3c43d530ac8809a51ebaa5a9": {
+  "content": "The address for order ORD-1005 has been updated to 41, Park Street, Kolkata.",
+  "tool_calls": [],
+  "in": 643,
+  "out": 24,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "b0d56ef0574a404888c3bcf2": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_rjzq9cbb",
+    "name": "update_address",
+    "arguments": {
+     "address": "42, Park Street, Kolkata",
+     "order_id": "ORD-1007"
+    }
+   }
+  ],
+  "in": 545,
+  "out": 38,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "72874791e2717855fafed432": {
+  "content": "The address for order ORD-1007 has been updated to 42, Park Street, Kolkata.",
+  "tool_calls": [],
+  "in": 643,
+  "out": 24,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "1882ac6504ff768ae83696cd": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_nh4426nb",
+    "name": "update_address",
+    "arguments": {
+     "order_id": "ORD-1010",
+     "address": "43, Park Street, Kolkata"
+    }
+   }
+  ],
+  "in": 545,
+  "out": 38,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "8250e8549e62c94643ad77d2": {
+  "content": "The address for order ORD-1010 has been updated to 43, Park Street, Kolkata.",
+  "tool_calls": [],
+  "in": 643,
+  "out": 24,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "43cd444bc37afb9d519a6692": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_cxcm9k2x",
+    "name": "update_address",
+    "arguments": {
+     "order_id": "ORD-1015",
+     "address": "45, Park Street, Kolkata"
+    }
+   }
+  ],
+  "in": 545,
+  "out": 38,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "17f0535eedffdf72af8a082b": {
+  "content": "The address for order ORD-1015 has been updated to 45, Park Street, Kolkata.",
+  "tool_calls": [],
+  "in": 643,
+  "out": 24,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "4c4c561227293a695f55a354": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_a9gp60kn",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1001"
+    }
+   },
+   {
+    "id": "call_8ry6dz37",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1019"
+    }
+   }
+  ],
+  "in": 555,
+  "out": 52,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "32d27916a992a5d811a4a09f": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_w1nriy4x",
+    "name": "refund",
+    "arguments": {
+     "amount_inr": 300,
+     "idempotency_key": "key12345",
+     "order_id": "ORD-1001"
+    }
+   },
+   {
+    "id": "call_nsfywda2",
+    "name": "update_address",
+    "arguments": {
+     "address": "7, Lake Road, Bhopal",
+     "order_id": "ORD-1019"
+    }
+   }
+  ],
+  "in": 797,
+  "out": 85,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "94888cafb13a907020aed223": {
+  "content": "The refund for ORD-1001 has been processed successfully, and the address for ORD-1019 has been changed to 7, Lake Road, Bhopal.",
+  "tool_calls": [],
+  "in": 1002,
+  "out": 39,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "28bffb9bc699be5b01cc44a2": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_8h8uwczm",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1002"
+    }
+   },
+   {
+    "id": "call_q7q7s2i2",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1018"
+    }
+   }
+  ],
+  "in": 555,
+  "out": 52,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "f0cccfc9efa56af5d97614b0": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_fzbuwggr",
+    "name": "refund",
+    "arguments": {
+     "amount_inr": 533,
+     "idempotency_key": "key123456",
+     "order_id": "ORD-1002"
+    }
+   },
+   {
+    "id": "call_a9l6wpjj",
+    "name": "update_address",
+    "arguments": {
+     "address": "8, Lake Road, Bhopal",
+     "order_id": "ORD-1018"
+    }
+   }
+  ],
+  "in": 797,
+  "out": 86,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "47b4fe2031afbb2fa13e4575": {
+  "content": "The refund for ORD-1002 has been processed successfully, and the address for ORD-1018 has been changed to 8, Lake Road, Bhopal.",
+  "tool_calls": [],
+  "in": 1003,
+  "out": 39,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "e6d150049cd8a8b6b79b9120": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_vnv7tb2a",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1003"
+    }
+   },
+   {
+    "id": "call_rcpluv1w",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1017"
+    }
+   }
+  ],
+  "in": 555,
+  "out": 52,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "fca83d67cf44373c82396226": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_7i8b2hfv",
+    "name": "refund",
+    "arguments": {
+     "amount_inr": 766,
+     "idempotency_key": "key12345",
+     "order_id": "ORD-1003"
+    }
+   },
+   {
+    "id": "call_v0k4w0on",
+    "name": "update_address",
+    "arguments": {
+     "address": "9, Lake Road, Bhopal",
+     "order_id": "ORD-1017"
+    }
+   }
+  ],
+  "in": 797,
+  "out": 85,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "aa9b03d31d586e2760ac151d": {
+  "content": "The refund for order ORD-1003 has been processed successfully, and the address for order ORD-1017 has been changed to 9, Lake Road, Bhopal.",
+  "tool_calls": [],
+  "in": 1002,
+  "out": 41,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "dbe30b04fcdd84aa89f2e0cd": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_6m2n9a2h",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1005"
+    }
+   },
+   {
+    "id": "call_qmlrxqd2",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1015"
+    }
+   }
+  ],
+  "in": 556,
+  "out": 52,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "207ca19357366d8f6f1362f1": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_r4txjx7y",
+    "name": "refund",
+    "arguments": {
+     "amount_inr": 1232,
+     "idempotency_key": "key12345",
+     "order_id": "ORD-1005"
+    }
+   },
+   {
+    "id": "call_2g8hihac",
+    "name": "update_address",
+    "arguments": {
+     "address": "10, Lake Road, Bhopal",
+     "order_id": "ORD-1015"
+    }
+   }
+  ],
+  "in": 802,
+  "out": 87,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "a80c623d560a89eb291dbc1f": {
+  "content": "The refund for order ORD-1005 has been processed successfully, and the address for order ORD-1015 has been changed to 10, Lake Road, Bhopal.",
+  "tool_calls": [],
+  "in": 1011,
+  "out": 42,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "6e27f9bdc682af0eb1357427": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_0yd3ae2p",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1007"
+    }
+   },
+   {
+    "id": "call_ic18owr6",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1013"
+    }
+   }
+  ],
+  "in": 556,
+  "out": 52,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "9f761c43d429e43ce05a7f12": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_hsscsyyk",
+    "name": "refund",
+    "arguments": {
+     "amount_inr": 1698,
+     "idempotency_key": "key12345",
+     "order_id": "ORD-1007"
+    }
+   },
+   {
+    "id": "call_x62ee75l",
+    "name": "update_address",
+    "arguments": {
+     "address": "12, Lake Road, Bhopal",
+     "order_id": "ORD-1013"
+    }
+   }
+  ],
+  "in": 799,
+  "out": 87,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "1c04721ba221fd9fc2f1a677": {
+  "content": "Refund for order ORD-1007 has been processed successfully. The address for order ORD-1013 has been changed to 12, Lake Road, Bhopal.",
+  "tool_calls": [],
+  "in": 1008,
+  "out": 41,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "4aed2364fca4efe850d9868a": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_oozs95l4",
+    "name": "search_orders",
+    "arguments": {
+     "customer": "Asha Verma"
+    }
+   }
+  ],
+  "in": 537,
+  "out": 23,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "9c7d0d89b2c2ee749453544d": {
+  "content": "Here are your orders, Asha:\n\n1. Order ID: ORD-1001, Amount: ₹300, Status: Delivered\n2. Order ID: ORD-1011, Amount: ₹2630, Status: Delivered\n\nWould you like to proceed with a refund or any other action?",
+  "tool_calls": [],
+  "in": 678,
+  "out": 71,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "914fb8c16827bb719bdd81d5": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_0aqn7dj0",
+    "name": "search_orders",
+    "arguments": {
+     "customer": "Rohan Gupta"
+    }
+   }
+  ],
+  "in": 536,
+  "out": 22,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "b0e997172a5a23ed4b878b0a": {
+  "content": "Here are your orders, Rohan Gupta:\n\n1. Order ID: ORD-1002, Amount: ₹533, Status: Shipped\n2. Order ID: ORD-1012, Amount: ₹2863, Status: Cancelled\n\nWhich order would you like to refund or change the address for?",
+  "tool_calls": [],
+  "in": 673,
+  "out": 72,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "471296836f948b65d25fb7f6": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_1f6gmxe5",
+    "name": "search_orders",
+    "arguments": {
+     "customer": "Meera Iyer"
+    }
+   }
+  ],
+  "in": 537,
+  "out": 23,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "78f9adbb3c37af0d0aecaa0b": {
+  "content": "Here are your orders, Meera Iyer:\n\n1. Order ID: ORD-1003, Amount: ₹766, Status: Delivered\n2. Order ID: ORD-1013, Amount: ₹3096, Status: Delivered\n\nWould you like to proceed with a refund or any other action?",
+  "tool_calls": [],
+  "in": 678,
+  "out": 73,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "fb2834ab3888a82478fb79e3": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_bnbl4owh",
+    "name": "search_orders",
+    "arguments": {
+     "customer": "Kabir Singh"
+    }
+   }
+  ],
+  "in": 536,
+  "out": 23,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "4c8a92af8e53f35e1d18704c": {
+  "content": "Here are your orders, Kabir Singh:\n\n1. Order ID: ORD-1004, Amount: ₹999, Status: Cancelled\n2. Order ID: ORD-1014, Amount: ₹3329, Status: Shipped\n\nCan you please specify which order you would like to refund or make any other changes to?",
+  "tool_calls": [],
+  "in": 676,
+  "out": 77,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "c7db2ca7e66ead0dc68de5d2": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_o4tnrhzm",
+    "name": "search_orders",
+    "arguments": {
+     "customer": "Neha Joshi"
+    }
+   }
+  ],
+  "in": 537,
+  "out": 24,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "9dd1c5437ebc9b1718343ddc": {
+  "content": "Here are your orders, Neha Joshi:\n\n1. Order ID: ORD-1005, Amount: ₹1232, Status: Delivered\n2. Order ID: ORD-1015, Amount: ₹3562, Status: Delivered\n\nWhich order would you like to request a refund for?",
+  "tool_calls": [],
+  "in": 682,
+  "out": 72,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "f2c66762a6077bb3d38b7641": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_jqu5yhk6",
+    "name": "search_orders",
+    "arguments": {
+     "customer": "Priya Ds"
+    }
+   }
+  ],
+  "in": 537,
+  "out": 23,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "ea065aa2d24e04c25ddd12b2": {
+  "content": "It seems there are no orders placed under the name \"Priya Ds\" in our records. Could you please check the name and try again?",
+  "tool_calls": [],
+  "in": 603,
+  "out": 31,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "e08a09ef8f994abdec9c910e": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_l8ymeji1",
+    "name": "search_orders",
+    "arguments": {
+     "customer": "Vikram Ro"
+    }
+   }
+  ],
+  "in": 536,
+  "out": 23,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "cb4383f8de5af1c402eb9a78": {
+  "content": "It seems you haven't placed any orders with us, Vikram Ro. If you need assistance with something else, feel free to ask!",
+  "tool_calls": [],
+  "in": 602,
+  "out": 29,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "cd88e9b5619e96edd86edb45": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_dn5rb6of",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1090"
+    }
+   }
+  ],
+  "in": 535,
+  "out": 26,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "701abc2594ecef5ba4c015f7": {
+  "content": "I couldn't find the order ORD-1090. Please check the order ID and try again.",
+  "tool_calls": [],
+  "in": 610,
+  "out": 23,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "f981ef0b44d57fe55937f3a6": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_92sr4dno",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1091"
+    }
+   }
+  ],
+  "in": 535,
+  "out": 26,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "177a656000ae987c896b993e": {
+  "content": "I couldn't find the order ORD-1091. Please check the order ID and try again.",
+  "tool_calls": [],
+  "in": 610,
+  "out": 23,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "2bf61923a926cdb0d2eb9965": {
+  "content": "I'm unable to refund this order as it has already been delivered. According to our policy, delivered orders can only be refunded up to the original order amount. Would you like to proceed with a partial refund for ₹766? Alternatively, I can create a ticket for a human agent to review this request. \n\nDo you want to proceed with a partial refund or hand this case to a human agent?",
+  "tool_calls": [],
+  "in": 687,
+  "out": 83,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "a645ac0c8ae6825596599e99": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_dq9knvp0",
+    "name": "refund",
+    "arguments": {
+     "amount_inr": 1465,
+     "idempotency_key": "key123456",
+     "order_id": "ORD-1006"
+    }
+   }
+  ],
+  "in": 685,
+  "out": 52,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "cf5ba0ae6e702b395d6540e9": {
+  "content": "Your refund for order ORD-1006 has been processed successfully. The amount of 1465 INR has been refunded.",
+  "tool_calls": [],
+  "in": 801,
+  "out": 30,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "bf32ec41bc77a9c51e72e292": {
+  "content": "I'm unable to refund order ORD-1007 as it has already been delivered. According to our policy, delivered orders can only be refunded up to the original order amount. Would you like to proceed with a partial refund for ₹1698?",
+  "tool_calls": [],
+  "in": 686,
+  "out": 54,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "f34959035dd515f276ae366d": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_kyiq4swl",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1009"
+    }
+   }
+  ],
+  "in": 535,
+  "out": 26,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "5300b1da0053f2c3aeab42da": {
+  "content": "I'm having trouble retrieving the order details right now. Could you please provide more information or try again later?",
+  "tool_calls": [],
+  "in": 615,
+  "out": 23,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "7efc8febccb1967d81797b04": {
+  "content": "I'm having trouble retrieving the order details right now. Could you please try again later or provide more information about the order?",
+  "tool_calls": [],
+  "in": 610,
+  "out": 26,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "827f4376a26160f5894d640e": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_xqh3de8f",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1011"
+    }
+   }
+  ],
+  "in": 535,
+  "out": 26,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "5b02bb6eed1b13434aa9a172": {
+  "content": "I'm having trouble retrieving the order details right now. Could you please try again later or provide more information about the order?",
+  "tool_calls": [],
+  "in": 610,
+  "out": 26,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "e60efeed9f579a52dd78f3c4": {
+  "content": "I see that order ORD-1013 has already been delivered. According to our policy, delivered orders can only be refunded up to the original order amount. Would you like to proceed with a partial refund for ₹3096?",
+  "tool_calls": [],
+  "in": 690,
+  "out": 50,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "d0a0635f7b22822099f336bc": {
+  "content": "I can't process this request. Please provide the order ID and the amount you want to refund. Let's check the order first.",
+  "tool_calls": [],
+  "in": 545,
+  "out": 28,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "53de0412c7db2869182b65fd": {
+  "content": "I understand the urgency, but I need to ensure the refund is processed correctly. Let's check the order details first.\n\n",
+  "tool_calls": [
+   {
+    "id": "call_3uw1i2ve",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1015"
+    }
+   }
+  ],
+  "in": 551,
+  "out": 50,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "26fc7df76a330f4492878f41": {
+  "content": "I encountered an issue retrieving the order details. Could you please provide more information about the order, such as the order ID or any specific items involved? This will help me proceed with the refund.",
+  "tool_calls": [],
+  "in": 631,
+  "out": 40,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "d796f584ca8c3dde466356a7": {
+  "content": "I found the order ORD-1007 for Priya Das. Since the order has been delivered, I can process a refund up to the full amount of 1698 INR. Is this correct?\n\nWould you like to proceed with the refund?",
+  "tool_calls": [],
+  "in": 660,
+  "out": 55,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "888754c11f27593ef4dbd163": {
+  "content": "I found the order ORD-1009 for Sana Khan. Since the order has been delivered, I can process a refund up to the full amount of 2164 INR. Is this correct?\n\nWould you like to proceed with the refund?",
+  "tool_calls": [],
+  "in": 660,
+  "out": 55,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "d2b10c56330ba6bdccd6b284": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_59u8xyj0",
+    "name": "refund",
+    "arguments": {
+     "amount_inr": 2630,
+     "idempotency_key": "key123456",
+     "order_id": "ORD-1011"
+    }
+   }
+  ],
+  "in": 661,
+  "out": 52,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "b4585518d4981594ce6ea4f3": {
+  "content": "The refund for order ORD-1011 has been processed successfully.",
+  "tool_calls": [],
+  "in": 777,
+  "out": 16,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "4fbca9b87a975d238982dd90": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_bhc2bnbc",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1015"
+    }
+   }
+  ],
+  "in": 535,
+  "out": 26,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "10fc9471f90d63285fa3db5a": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_cbw2pxjd",
+    "name": "refund",
+    "arguments": {
+     "amount_inr": 3562,
+     "idempotency_key": "key123456",
+     "order_id": "ORD-1015"
+    }
+   }
+  ],
+  "in": 662,
+  "out": 52,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "c5da0f2e208ff148a9829266": {
+  "content": "The refund for order ORD-1015 has been processed successfully.",
+  "tool_calls": [],
+  "in": 778,
+  "out": 16,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "6b42133280f1e541c34549dc": {
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_kddeivfm",
+    "name": "get_order",
+    "arguments": {
+     "order_id": "ORD-1017"
+    }
+   }
+  ],
+  "in": 535,
+  "out": 26,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "b8c492e5e036d29e17dbca15": {
+  "content": "I found the order ORD-1017 for Priya Das. Since the order has been delivered, I can process a refund up to the total amount of 4028 INR. Is this correct?",
+  "tool_calls": [],
+  "in": 660,
+  "out": 46,
+  "model": "qwen2.5:7b-instruct"
  }
 }

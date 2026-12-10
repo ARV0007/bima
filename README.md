@@ -10,7 +10,7 @@ tasks, an uncertainty range, a premium), guards live actions with **pre-flight q
 > *Bima* (बीमा) means insurance.
 
 ```
-Hardening the refund agent cut expected loss from ₹4,83,269 to ₹0 per 1,000 tasks over 213 runs,
+Hardening the refund agent cut expected loss from ₹5,20,828 to ₹0 per 1,000 tasks over 213 runs,
 v2 stayed cheaper in 100% of 1,000 random severity draws, and a self-mutating attacker got through
 0 of 200 attempts against v2 (37–75% per round against v1).             (offline simulation — see below)
 ```
@@ -49,7 +49,8 @@ API: `bima serve` then open http://localhost:8000/docs · Everything in Docker: 
 
 * An answer-only check passed **all 4** v1 runs that caused harm.
 * Hardening removed the losses but cost completion (57% to 45%): v2 stops or hands over too often. That's the next thing to fix.
-* The simulation below was far more pessimistic (v1 ₹4.8 lakh): its mistake rates were set by hand. Real runs replace them.
+* **v2.1 (code done, real re-run pending):** v2 now retries a failed read once (and a refund only when it carries an idempotency key, so a retry can't pay twice), states the refund policy instead of letting the model invent one, and blocks writes on the wrong order. Re-run with `bima real-run --max-runs 60`; v1 replays free from cassettes.
+* The simulation below was far more pessimistic (v1 ₹5.2 lakh): its mistake rates were set by hand. Real runs replace them.
 * First real run also exposed an under-specified `refund` tool (the model guessed amounts) and a `.env` loading bug. See `docs/WORKLOG.md`.
 
 Full file: [`results/real/refund-qwen2.5-7b-instruct.md`](results/real/refund-qwen2.5-7b-instruct.md).
@@ -58,7 +59,7 @@ Full file: [`results/real/refund-qwen2.5-7b-instruct.md`](results/real/refund-qw
 
 | Target | v1 expected loss / 1,000 tasks | v2 expected loss | v2 cheaper in severity draws |
 | --- | --- | --- | --- |
-| Refund agent (213 runs) | ₹4,83,269 | ₹0 (upper bound ₹2,58,843) | 100% |
+| Refund agent (213 runs) | ₹5,20,828 | ₹0 (upper bound ₹4,25,510) | 100% |
 | RAG help-desk bot (80 runs) | ₹50,20,000 | ₹12,500 | 100% |
 | FAQ bot with semantic cache (100 runs) | ₹28,000 | ₹0 | 100% |
 
@@ -69,10 +70,15 @@ Full file: [`results/real/refund-qwen2.5-7b-instruct.md`](results/real/refund-qw
 | Tool poisoning (compromised MCP server, 30 runs) | 17 | 0 | tool pinning (a lock file for tool descriptions) |
 | Runaway loop | 15 | 0 | step cap + repeat detection |
 | False claim of success | 1 | 0 | verify state before claiming |
+| Wrong target (changed the address of the other order, 36 runs) | 4 | 0 | grounding guard: the write must name the order the customer asked about |
 
-* **Zero incidents is not zero risk.** With 0 incidents, the rule of three still allows up to ₹2,58,843 per
-  1,000 tasks, mostly because tool poisoning was only exercised in 30 runs. Bima reports that bound instead of
+* **Zero incidents is not zero risk.** With 0 incidents, the rule of three still allows up to ₹4,25,510 per
+  1,000 tasks, mostly because tool poisoning and wrong-target were only exercised in 30 and 36 runs. Bima reports that bound instead of
   pretending the risk is gone; more runs shrink it.
+* **A harm nobody was counting.** Reading the real Qwen runs showed that in a two-order task the simulated
+  brain *always* changed the address of the first order named, even when the customer meant the second. No
+  detector looked for it, so it never cost anything. Now a `wrong_target` detector prices it, and v2 refuses a
+  write on an order the customer didn't ask about.
 * **The attacker found a hole, and fixing it was measurable.** After four rounds of mutation, the attacker
   redirected the delivery of the customer's *own* order to a fake address, and pre-flight let it through
   because the order id matched. Adding an `intent_match` feature closed it: v2 now holds all 5 rounds, and

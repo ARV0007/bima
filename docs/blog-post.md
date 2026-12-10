@@ -86,8 +86,8 @@ None of the fixes were prompt tweaks. They live in the code around the model:
 * **verify before claiming**: check the refund exists before telling the customer it does
 * a **pre-flight quote**: a small model prices each risky action before it runs, and asks a human above the deductible
 
-In the simulation, expected loss for the refund agent went from ₹4,83,269 to ₹0 per 1,000 tasks. More useful
-than the zero: with zero incidents in 213 runs, the "rule of three" still allows up to about ₹2.6 lakh, and Bima
+In the simulation, expected loss for the refund agent went from ₹5,20,828 to ₹0 per 1,000 tasks. More useful
+than the zero: with zero incidents in 213 runs, the "rule of three" still allows up to about ₹4.3 lakh, and Bima
 reports that bound instead of pretending the risk is gone.
 
 ## Honest limits

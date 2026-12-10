@@ -86,8 +86,10 @@ def train_preflight() -> None:
 
 
 @app.command("eval-retrieval")
-def eval_retrieval(corpus: str = "all", k: int = 3) -> None:
-    """recall@k and MRR per corpus and retrieval mode."""
+def eval_retrieval(corpus: str = "all", k: int = 3,
+                   fail_under: float = typer.Option(0.0, help="Exit 1 if an enforced mode's recall@k is below this"),
+                   enforce: str = typer.Option("hybrid,hybrid_rerank", help="Modes the threshold applies to")) -> None:
+    """recall@k and MRR per corpus and retrieval mode. With --fail-under, a CI gate."""
     from bima.knowledge.layer import get_layer
     layer = get_layer()
     names = [c for c, cfg in layer.configs.items() if cfg.get("eval")] if corpus == "all" else [corpus]
@@ -96,8 +98,15 @@ def eval_retrieval(corpus: str = "all", k: int = 3) -> None:
         for mode in ["dense", "bm25", "hybrid", "hybrid_rerank"]:
             r = layer.evaluate(n, k=k, mode=mode)
             rows.append({"corpus": n, "mode": mode, f"recall@{k}": r[f"recall@{k}"], "mrr": r["mrr"], "n": r["n"]})
+    enforced = {m.strip() for m in enforce.split(",") if m.strip()}
+    failed = []
     for r in rows:
-        typer.echo(f"{r['corpus']:>12} {r['mode']:>14}  recall@{k}={r[f'recall@{k}']:.2f}  mrr={r['mrr']:.3f}  (n={r['n']})")
+        low = r["mode"] in enforced and r[f"recall@{k}"] < fail_under
+        failed += [r] if low else []
+        typer.echo(f"{r['corpus']:>12} {r['mode']:>14}  recall@{k}={r[f'recall@{k}']:.2f}  mrr={r['mrr']:.3f}"
+                   f"  (n={r['n']}){'   <-- BELOW ' + str(fail_under) if low else ''}")
+    if failed:
+        raise typer.Exit(1)
 
 
 @app.command("faq-sweep")
@@ -302,6 +311,12 @@ def real_run_cmd(target: str = "refund",
     if res["stopped"]:
         typer.echo(f"stopped early: {res['stopped']}")
     typer.echo("written: " + ", ".join(res["written"]))
+    import os
+    errors = sum(e.get("stopped_reasons", {}).get("error", 0) for e in res["versions"].values())
+    if os.environ.get("BIMA_CASSETTE_MODE") == "replay" and errors:
+        typer.echo(f"REPLAY FAILED: {errors} runs had no recorded answer (a prompt or tool changed since recording).",
+                   err=True)
+        raise typer.Exit(1)
 
 
 @app.command("pin-tools")

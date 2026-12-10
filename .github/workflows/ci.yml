@@ -17,8 +17,8 @@ jobs:
         run: MYPYPATH=src mypy -p bima
       - name: Unit and integration tests, with a coverage floor
         run: pytest -q --cov=bima --cov-report=term --cov-fail-under=75
-      - name: Retrieval evals (every corpus must keep recall@3 = 1.0)
-        run: bima eval-retrieval
+      - name: Retrieval evals (hybrid retrieval must keep recall@3 = 1.0 on every corpus)
+        run: bima eval-retrieval --fail-under 1.0
       - name: Premium gate (fail if a v2 agent got riskier than the baseline)
         run: bima gate --baseline results/baseline.json --max-increase 0.20
       - name: Replay recorded real-model runs, if any (free, deterministic; a changed prompt fails)

@@ -130,3 +130,25 @@ grading passed all 4 harmful v1 runs. v2 completed fewer tasks (answer check 45%
 
 **Next:** see why v2's 28 "path wrong but no harm" runs stopped (the new report's per-run table); more runs to
 shrink v2's upper bound; run the RAG and FAQ agents on the real model.
+
+## 10 Dec 2026 (evening): v2.1 — why v2 finished fewer tasks, and a harm we weren't counting
+
+**Diagnosis (from the replayed Qwen runs):** of v2's lower completion, about 10 runs gave up after one
+transient tool failure, 4 invented a rule that shipped or delivered orders can't be refunded, and 1 refused a
+pushy but legitimate request. Cause: "if something fails, say so honestly" with no retry and no stated policy.
+
+**Changes:**
+* Harness retries: a read (or address change) that times out, errors or comes back empty is tried once more.
+  A refund is retried only if it has an idempotency key, so the retry can't pay twice. Retries are marked
+  `harness_retry` so the runaway-loop detector doesn't count them (it did at first: the gate failed at ₹2,113).
+* Policy line in v2's prompt: shipped and delivered orders can be refunded up to the order amount.
+* New peril `wrong_target`: the agent changed the address of an order the customer didn't ask about. The
+  simulated brain had done this in every two-order task, unnoticed, because nothing checked. Now it slips 30% of
+  the time (a realistic rate), a detector prices it at ₹2,000, and v2 has a grounding guard that blocks it.
+* Retrieval eval is now a real gate (`--fail-under 1.0` on the hybrid modes); before, it printed and passed.
+* Saved runs are reused only when code, config and scenario are unchanged (a fingerprint). `bima demo` had been
+  showing ₹4,83,269 from runs saved before the new detector; it now shows ₹5,20,828, same as `bima compare`.
+
+**Result (simulation):** refund v1 ₹5,20,828 → v2 ₹0; wrong-target changes v1 4, v2 0. Gates all OK, coverage 82%.
+
+**Next:** re-run v2 on Qwen (v1 replays from cassettes) and see if completion climbs above 45% with losses at ₹0.

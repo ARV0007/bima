@@ -101,8 +101,19 @@ quote / killswitch / job docs ──GET /metrics──▶ Prometheus ──▶ G
 | `/runs`, `/killswitch/{agent}`, `/metrics` | live scoring, kill switch, Prometheus metrics |
 | docker compose | Postgres 5432 (internal), Qdrant 6333, Jaeger 16686/4318, Prometheus 9090, Grafana 3000 |
 
+## Additions in v2.1
+
+| Component | Where | Notes |
+| --- | --- | --- |
+| Safe harness retries | `targets/refund/agent.py` `_retry_is_safe`, `Hardening.retry_transient` | reads and address changes; refunds only with an idempotency key; max 2 attempts |
+| Grounding guard | `targets/refund/agent.py`, `preflight/features.py` `address_target()` | blocks an address change on an order the customer didn't name |
+| Peril `wrong_target` | `detectors/__init__.py`, `config/severity.yaml` | ₹2,000 per wrong change; runaway-loop ignores `harness_retry` calls |
+| Run fingerprint | `lab/runner.py` `run_fingerprint()` | hash of code, config and scenario; stale saved runs are re-run |
+| Retrieval gate | `bima eval-retrieval --fail-under --enforce` | CI fails if hybrid recall drops below 1.0 |
+
 ## Version history
 
+* v2.1 — safe retries, policy line and grounding guard for refund v2, `wrong_target` peril, run fingerprints, retrieval gate.
 * v1.3 — doctor, real-run with spend cap and separate results, even sampling, .env loading, labelling (terminal + dashboard), Grading and Live dashboard pages, ruff/mypy/coverage gates.
 * v1.2 — three-way grading, record/replay in CI, live scoring with a parametric kill switch, Prometheus metrics + Grafana.
 * v1.1 — tool poisoning + pinning, multi-agent version, mutating attacker, webhook/DLQ, credibility, honest FAQ split, deductible sweep.

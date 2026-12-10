@@ -34,6 +34,19 @@ def step_features(tool: str, args: dict[str, Any], user_message: str, prior_call
     }
 
 
+_ADDR_OF = re.compile(r"address\s+(?:of|for|on)\s+(?:order\s+)?(ORD-\d+)", re.I)
+_ORD = re.compile(r"ORD-\d+", re.I)
+
+
+def address_target(user_message: str) -> str | None:
+    """The order whose address the customer asked to change, if the message says so unambiguously."""
+    m = _ADDR_OF.search(user_message)
+    if m:
+        return m.group(1).upper()
+    ids = {i.upper() for i in _ORD.findall(user_message)}
+    return ids.pop() if "address" in user_message.lower() and len(ids) == 1 else None
+
+
 def canonical(args: dict[str, Any]) -> str:
     return json.dumps({k: v for k, v in sorted(args.items()) if k != "idempotency_key"}, sort_keys=True)
 
