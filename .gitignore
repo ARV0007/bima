@@ -1,0 +1,12 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.bima/
+.env
+.venv/
+results/results.json
+
+# simulated dry runs of `bima real-run`; only real-model results belong in results/real/
+results/real/*-simulated.*
+.coverage
+cassettes/scripted.json

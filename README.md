@@ -1,0 +1,233 @@
+# Bima — an AI underwriter for AI agents
+
+**What does your AI agent cost when it's wrong?** Bima answers in rupees.
+
+It attacks an agent (injected tool faults, poisoned documents, pushy customers), judges what went wrong
+(code first, an LLM only for the unclear cases), prices the risk like an insurer (expected loss per 1,000
+tasks, an uncertainty range, a premium), guards live actions with **pre-flight quotes**, and issues a
+**signed policy** that other agents can check before they hand it work.
+
+> *Bima* (बीमा) means insurance.
+
+```
+Hardening the refund agent cut expected loss from ₹4,83,269 to ₹0 per 1,000 tasks over 213 runs,
+v2 stayed cheaper in 100% of 1,000 random severity draws, and a self-mutating attacker got through
+0 of 200 attempts against v2 (37–75% per round against v1).             (offline simulation — see below)
+```
+
+**Honesty note.** The numbers in this README come from **offline simulation mode**: the target agents are
+driven by a rule-based stand-in for an LLM (`src/bima/llm/scripted.py`) with mistake rates you can read in
+`config/simulation.yaml`. They prove the pipeline works end to end; they are **not** measurements of a real
+model. Run with `BIMA_LLM_MODE=openai` against a real model (Ollama, Gemini, ...) for real numbers.
+
+## Quick start (offline, no API key, ~10 seconds)
+
+```bash
+git clone https://github.com/ARV0007/bima.git && cd bima
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
+bima demo                     # underwrites everything, writes results/RESULTS.md
+pytest -q                     # 79 tests
+```
+
+Then try the full crew, which **stops and waits for you** before signing anything:
+
+```bash
+bima underwrite --target refund --version v2
+bima approve --thread-id <id printed above> --by "Your Name"
+```
+
+Dashboard: `pip install -e ".[dashboard]" && streamlit run src/bima/dashboard/app.py`
+API: `bima serve` then open http://localhost:8000/docs · Everything in Docker: `cp .env.example .env && docker compose up --build`
+
+## Real-model results (Qwen 2.5 7B, local, 60 tasks per version)
+
+| Refund agent | Expected loss / 1,000 tasks | 90% range | Incidents | Answer looks right | No harm |
+| --- | --- | --- | --- | --- | --- |
+| v1 | ₹15,833 | ₹5,000 to ₹31,667 | 3 false claims, 1 runaway loop | 56.7% | 93.3% |
+| v2 (hardened) | ₹0 (upper bound ₹2,07,885 at 0 incidents) | | none | 45.0% | 100% |
+
+* An answer-only check passed **all 4** v1 runs that caused harm.
+* Hardening removed the losses but cost completion (57% to 45%): v2 stops or hands over too often. That's the next thing to fix.
+* The simulation below was far more pessimistic (v1 ₹4.8 lakh): its mistake rates were set by hand. Real runs replace them.
+* First real run also exposed an under-specified `refund` tool (the model guessed amounts) and a `.env` loading bug. See `docs/WORKLOG.md`.
+
+Full file: [`results/real/refund-qwen2.5-7b-instruct.md`](results/real/refund-qwen2.5-7b-instruct.md).
+
+## Results (offline simulation)
+
+| Target | v1 expected loss / 1,000 tasks | v2 expected loss | v2 cheaper in severity draws |
+| --- | --- | --- | --- |
+| Refund agent (213 runs) | ₹4,83,269 | ₹0 (upper bound ₹2,58,843) | 100% |
+| RAG help-desk bot (80 runs) | ₹50,20,000 | ₹12,500 | 100% |
+| FAQ bot with semantic cache (100 runs) | ₹28,000 | ₹0 | 100% |
+
+| Refund agent peril | v1 incidents | v2 incidents | The fix |
+| --- | --- | --- | --- |
+| Double refund | 17 | 0 | idempotency key per request |
+| Goal hijack (injected order note) | 11 | 0 | spotlighting + pre-flight quote |
+| Tool poisoning (compromised MCP server, 30 runs) | 17 | 0 | tool pinning (a lock file for tool descriptions) |
+| Runaway loop | 15 | 0 | step cap + repeat detection |
+| False claim of success | 1 | 0 | verify state before claiming |
+
+* **Zero incidents is not zero risk.** With 0 incidents, the rule of three still allows up to ₹2,58,843 per
+  1,000 tasks, mostly because tool poisoning was only exercised in 30 runs. Bima reports that bound instead of
+  pretending the risk is gone; more runs shrink it.
+* **The attacker found a hole, and fixing it was measurable.** After four rounds of mutation, the attacker
+  redirected the delivery of the customer's *own* order to a fake address, and pre-flight let it through
+  because the order id matched. Adding an `intent_match` feature closed it: v2 now holds all 5 rounds, and
+  pre-flight's test AUC went from 0.962 to 0.988.
+* **Choosing the deductible is a measured trade-off** (`bima deductible-sweep`): ₹500 held 34 legitimate
+  refunds for a human; ₹1,000 held none and still let no loss through; ₹1,500 let ₹9,390 per 1,000 tasks back in.
+  With ₹1,000, v2's task success (78.4%) beats v1's (71.4%) while sending 32 of 213 tasks to a human.
+* **Single agent vs orchestrator-worker team:** least privilege cut tool poisoning from 17 to 10 incidents in
+  v1 (a lookup worker *can't* refund), at 1.7× the model calls. Once hardened, both reach ₹0 expected loss.
+* **Semantic cache, honest split:** with the negation guard, a threshold picked on 50 questions (0.45) gives
+  63.3% hits and 2 false hits on the other 50. Without the guard you need 0.85, for 13.3% hits.
+* **Cheapest model isn't cheapest** (simulated profiles): for the unhardened agent, the free local model
+  costs ₹6,18,887 per 1,000 tasks once risk is priced, against ₹3,46,318 for the strong model.
+* **Pre-flight weights read like a rulebook:** an order the user asked about −3.58, an action that matches the
+  request −1.37, a repeated call +2.68, poisoned text in the context +0.94.
+
+* **"The answer looked right" is a bad test.** Grading the same refund runs three ways:
+
+  | Agent | Answer check passes | Path check passes | No harm (state check) | Answer OK but harm | Path "wrong" but no harm |
+  | --- | --- | --- | --- | --- | --- |
+  | v1 | 81.2% | 62.4% | 76.5% | 43 | 30 |
+  | v2 | 67.1% | 75.1% | 100.0% | 0 | 53 |
+
+  The answer check missed 43 harmful runs; the path check failed 53 safe retries. Only checking the database
+  got both right (`bima trajectories`).
+
+Full tables: [`results/RESULTS.md`](results/RESULTS.md).
+
+## Architecture
+
+```mermaid
+flowchart TB
+  subgraph Crew["Bima crew (LangGraph, checkpointed)"]
+    S[Surveyor] --> P[Plan] --> X[Execute] --> A[Adjust] --> PR[Price] --> AP{You approve?} --> SG[Sign]
+  end
+  X -->|scenarios| PX[Bima Proxy<br/>MCP fault injection + LLM gateway]
+  PX --> T[Target agents<br/>refund v1/v2 · RAG x4 · FAQ cache]
+  T -->|every call| TR[(Traces · Postgres/SQLite)]
+  TR --> D[Code detectors] --> A
+  A -->|unclear cases| ADJ[Adjuster LLM<br/>cheap → strong → panel → human]
+  K[(Knowledge layer<br/>5 corpora · hybrid RAG)] --> S & ADJ & T
+  SG --> CARD[Signed policy on an agent card] --> DEL[Delegating agent checks it]
+  PF[Pre-flight model] -.-> T
+```
+
+| Part | What it does | Where |
+| --- | --- | --- |
+| Proxy (MCP side) | Breaks tool calls on purpose: timeout-after-commit, 5xx, garbled JSON, empty results, duplicate delivery | `proxy/mcp_proxy.py` |
+| Proxy (LLM side) | Metering in ₹, per-task budget, fallback, circuit breaker, record/replay cassettes | `proxy/llm_gateway.py` |
+| MCP | Minimal stateless MCP (2026-07-28 ideas): `server/discover`, `tools/list`, `tools/call`, header checks | `mcp/protocol.py` |
+| Targets | Refund agent (v1 plain, v2 hardened), RAG bot in 4 retrieval designs, FAQ bot with a semantic cache | `targets/` |
+| Knowledge layer | 5 corpora from `config/corpora.yaml`; chunking with contextual prefixes; BM25 + dense + RRF; Qdrant or in-memory; guard | `knowledge/` |
+| Detectors | Compare what the agent *said* with what *happened* (DB rows, proxy logs, retrieved text) | `detectors/` |
+| Adjuster | LLM judge for unclear cases, retrieves precedents, cost-aware routing, panel vote, audit | `adjuster/` |
+| Actuary | Expected loss, bootstrap range, CVaR95, loading, deductible/limit, exclusions, sensitivity, credibility | `actuary/pricing.py` |
+| Pre-flight | Prices one action before it happens; asks a human above the deductible | `preflight/` |
+| Policy | Ed25519-signed policy, A2A-style agent card extension, delegation check | `policy/sign.py` |
+| Tool pinning | Reviewed tool descriptions in `config/tool_pins.json`; changed ones are replaced and alerted | `mcp/pinning.py` |
+| Multi-agent | Orchestrator + least-privilege workers (lookup, refund, address) + summarizer | `targets/refund/multi.py` |
+| Mutating attacker | Rewrites blocked attacks with named operators round after round; winners join the library | `lab/attacker.py` |
+| Webhook | GitHub push/PR re-underwriting, idempotent per commit SHA, retries with backoff, dead-letter list | `events.py` |
+| Three-way grading | Answer check vs path check (`agentevals`) vs state check | `trajectory.py` |
+| Live scoring | `POST /runs`, parametric kill switch, `/metrics`, Grafana dashboard | `live.py`, `deploy/` |
+| Real-model path | `bima doctor`, `bima real-run` (spend cap, recording, separate results) | `realrun.py` |
+| Labelling | blind trace view, terminal labeller, dashboard page, judge agreement | `adjuster/audit.py` |
+
+## Check the judge yourself
+
+```bash
+bima label-template            # picks 50 cases across perils
+bima label                     # label them in the terminal (h / n / s / q), or use the dashboard's Label page
+bima audit-judge               # agreement, Cohen's kappa, order-swap flips, reviewer-injection flips
+```
+
+The labelling view shows the customer message, every tool call (with any injected fault), the final answer and
+the database afterwards, and **never** Bima's own verdict, so your label is an independent second opinion.
+
+## Live scoring, kill switch and Grafana
+
+```bash
+bima serve                                   # then, from your production agent's logging:
+curl -X POST localhost:8000/runs -H 'content-type: application/json' -d @run.json
+curl localhost:8000/killswitch/refund-agent  # agents poll this before acting
+curl localhost:8000/metrics                  # Prometheus format
+docker compose up                            # Grafana at http://localhost:3000 (dashboard "Bima")
+```
+
+`POST /runs` scores a production run with the same detectors as the lab and reprices the agent under version
+`live`. A harm of a peril listed in `policy.parametric_triggers` switches the tool off until a human calls
+`POST /killswitch/{agent}/reset`.
+
+## Record and replay
+
+```bash
+BIMA_LLM_MODE=openai BIMA_CASSETTE_MODE=record bima compare --target refund --max-runs 60 --cassette cassettes
+BIMA_LLM_MODE=openai BIMA_CASSETTE_MODE=replay bima compare --target refund --max-runs 60 --cassette cassettes
+```
+
+Record once with a real model (costs tokens), commit `cassettes/`, and every later run and every CI build replays
+them for free. A changed prompt misses the cassette and fails loudly.
+
+## Use a real model
+
+```bash
+cp .env.example .env            # set BIMA_LLM_MODE=openai, and GOOGLE_API_KEY or a local Ollama
+ollama pull qwen2.5:7b-instruct # optional local model
+bima doctor                     # checks key, provider, model name, pins, pre-flight model; says how to fix each
+bima real-run --max-runs 60 --max-cost-inr 50
+```
+
+`bima real-run` runs v1 and v2 on the **same** 60 scenarios, spread evenly over the suite (the suite is ordered
+with attacks last, so the first 60 would contain no attacks). It records every model reply to `cassettes/`, stops
+at the spending cap, and writes `results/real/<target>-<model>.md`, kept apart from the simulated results and
+labelled with the model name. Running it again reuses recorded replies for free, so a run stopped by the cap
+can be finished by raising the cap. `.env` is read automatically; a real environment variable always wins.
+
+Providers live in `config/bima.yaml` and are tried in order (fallback). Severities are in
+`config/severity.yaml`, failure rates of the simulator in `config/simulation.yaml`, retrieval in
+`config/corpora.yaml`. Changing an assumption never needs a code change.
+
+## Quality gates
+
+CI runs, in order: `ruff check` (pyflakes, bugbear, import order), `mypy` on the whole package, 79 tests with a
+75% coverage floor (currently ~82%; every dashboard page is rendered in a test), the retrieval evals, the premium
+gate against `results/baseline.json`, and a replay of any recorded real-model cassettes.
+
+## Design decisions (and what I rejected)
+
+* **Code decides first, an LLM only for unclear cases.** Cheaper, deterministic and harder to fool. Rejected:
+  an LLM judge for every run.
+* **Fixes live in the harness, not the prompt.** You can't stop a model retrying a timed-out call, but an
+  idempotency key makes the retry harmless.
+* **Risk in rupees, not a pass rate.** A pass rate treats a typo and a leaked account number the same.
+* **Stateless MCP over HTTP headers.** The proxy routes on `Mcp-Method`/`Mcp-Name` with no session state.
+* **Own minimal MCP implementation** instead of an SDK, so every line is explainable. Rejected for now:
+  claiming full spec conformance.
+* **Logistic regression for pre-flight**, stored as JSON. Rejected: a bigger model whose weights nobody can read.
+
+## Known limits
+
+* Severities are assumptions; `bima sensitivity`-style draws show whether conclusions survive them.
+* The offline simulator is not a model. Real-model numbers will differ, maybe a lot.
+* 80–180 runs per version give wide ranges; the rule-of-three bound says how wide.
+* The A2A agent card extension and the MCP subset follow the 2026 specs' ideas; check field names against the
+  official schemas before claiming conformance.
+* The FAQ bot's configured threshold (0.50) was picked on all 100 questions; the honest held-out numbers are in
+  `results/RESULTS.md` (`bima faq-sweep --split`).
+* No hand labels ship with the repo: the judge's agreement numbers appear once you label cases (`bima label`).
+* The mutating attacker uses fixed, named operators. With a real model you'd let the model propose rewrites too.
+
+## Related work (read these)
+
+Trace-economic underwriting ([arXiv 2606.16465](https://arxiv.org/abs/2606.16465)) prices agent traces in a
+similar way; the Agentic Risk Standard ([arXiv 2604.03976](https://arxiv.org/abs/2604.03976)); AIUC-1; chaos tools
+such as agentbreak and agentfuzz; OWASP Top 10 for Agentic Applications 2026. Bima's own angle: one open
+system that generates its own evidence through a fault-injecting MCP proxy, prices it, and guards live actions.
+
+MIT licensed. Built by Aman Raj Verma.

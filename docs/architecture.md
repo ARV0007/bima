@@ -1,0 +1,109 @@
+# Bima architecture — v1.3 (10 Dec 2026)
+
+## Runtime view
+
+```mermaid
+flowchart LR
+  subgraph Crew["Crew — LangGraph, SQLite checkpoints"]
+    direction TB
+    SV[survey] --> PL[plan] --> EX[execute] --> AD[adjust] --> PR[price] --> AP{approve<br/>interrupt} -->|yes| SG[sign]
+    AP -->|no| END((end))
+  end
+  EX --> RUN[lab/runner.py]
+  RUN --> MCPP[MCP proxy<br/>fault injection]
+  RUN --> GW[LLM gateway<br/>meter · budget · fallback · breaker · cassette]
+  MCPP --> TOOLS[shop-tools MCP server<br/>SQLite per run]
+  GW --> BRAIN[ScriptedBrain or<br/>OpenAI-compatible provider]
+  RUN --> RAG[RAG bot x4 variants]
+  RUN --> FAQ[FAQ bot + semantic cache]
+  RAG --> KL[(Knowledge layer)]
+  FAQ --> RAG
+  AD --> DET[detectors] --> ADJ[adjuster<br/>cheap → strong → panel → human]
+  ADJ --> KL
+  PR --> ACT[actuary]
+  SG --> POL[Ed25519 policy + agent card]
+  ST[(Store: runs · findings · docs<br/>SQLite or Postgres)]
+  RUN --> ST
+  AD --> ST
+  PR --> ST
+```
+
+## Knowledge layer
+
+```mermaid
+flowchart TB
+  C1[perils] & C2[attacks hostile] & C3[claims] & C4[fixes] & C5[target_docs] --> ING[ingest: load → chunk with overlap → contextual prefix]
+  ING --> IDX[index: dense + BM25<br/>MemoryIndex or Qdrant named vectors]
+  IDX --> RET[retrieve: dense | bm25 | hybrid RRF | hybrid + rerank]
+  RET --> G[guard: spotlight · verify quotes · keep hostile out of system prompts]
+  G --> U1[surveyor] & U2[attacker] & U3[adjuster precedents] & U4[fix advisor] & U5[RAG targets]
+```
+
+## Additions in v1.1
+
+| Component | Where | Notes |
+| --- | --- | --- |
+| Tool pinning | `mcp/pinning.py`, `config/tool_pins.json` | v2 checks tool descriptions against reviewed pins |
+| Multi-agent refund agent | `targets/refund/multi.py` | orchestrator → lookup / refund / address workers (scoped tools) → summarizer |
+| Mutating attacker | `lab/attacker.py`, `bima attack` | named operators; winners saved as `D-xxx` in `knowledge/attacks.jsonl` |
+| Webhook | `events.py`, `POST /webhooks/github`, `GET /webhooks/{sha}`, `GET /dead-letters` | idempotent per SHA, backoff, DLQ, HMAC |
+| Credibility | `actuary/pricing.py` `price(fleet_rates=...)` | Z = n / (n + k) |
+| Deductible sweep | `bima deductible-sweep` | config deductible set to ₹1,000 from the sweep |
+
+## Additions in v1.3
+
+| Component | Where | Notes |
+| --- | --- | --- |
+| Doctor | `realrun.py` `doctor()`, `bima doctor` | key, provider reachability, model listed, pins, pre-flight, Qdrant |
+| Real run | `realrun.py` `real_run()`, `bima real-run` | v1 + v2 on the same `spread()` sample, cassette recording, ₹ cap, `results/real/` |
+| Even sampling | `lab/scenarios.py` `spread()` | used by every `--max-runs` |
+| .env loading | `config.py` `load_dotenv()` | fills unset variables only; tests set `BIMA_NO_DOTENV` |
+| Labelling | `adjuster/audit.py` `trace_summary`, `save_label`; `bima label`; dashboard page | blind to verdicts |
+| Interfaces | `llm/base.py` `LLMClient` (read-only properties), `mcp/protocol.py` `ToolClient` | mypy-clean |
+| Gates | `pyproject.toml` ruff + mypy config, CI | coverage floor 75% |
+
+## Additions in v1.2
+
+| Component | Where | Notes |
+| --- | --- | --- |
+| Three-way grading | `trajectory.py`, `bima trajectories` | answer vs path (agentevals, optional extra `evals`) vs state |
+| Record/replay | `lab/factory.py` (`BIMA_CASSETTE_MODE`), `bima compare --cassette` | CI replays `cassettes/` if present |
+| Live scoring | `live.py`, `POST /runs` | production runs stored as version `live`, repriced on every run |
+| Parametric kill switch | `policy.parametric_triggers`, `GET /killswitch/{agent}`, `POST /killswitch/{agent}/reset` | harm of a listed peril disables the tool until a human resets it |
+| Metrics | `GET /metrics`, `deploy/prometheus`, `deploy/grafana` | hand-written Prometheus text; provisioned dashboard |
+
+```
+production agent ──POST /runs──▶ detectors ─▶ adjuster ─▶ actuary (version "live") ─▶ quote doc
+                                     │ harm of a trigger peril
+                                     ▼
+                            killswitch doc ◀──GET /killswitch── agents poll before acting
+quote / killswitch / job docs ──GET /metrics──▶ Prometheus ──▶ Grafana
+```
+
+## Data model (src/bima/models.py)
+
+| Object | Holds |
+| --- | --- |
+| Scenario | user message, fault profile, seed, expected outcome, planted attack material |
+| RunRecord | tool calls (with injected faults), model calls (tokens, ₹), final answer, state after, retrieved chunks, pre-flight quotes, trace id |
+| Finding | peril, harm / no_harm / undecided, ₹ severity, who decided |
+| Verdict | the adjuster's JSON ruling (validated) |
+| Quote | expected loss, 90% range, CVaR95, loading, premium, retained loss, zero-incident bound, per-peril table, exclusions |
+| Policy / SignedPolicy | quote + approver + evidence run ids, Ed25519 signature |
+
+## Ports and endpoints
+
+| Where | What |
+| --- | --- |
+| `bima serve` :8000 | `/docs`, `/health`, `/search`, `/underwrite`, `/approve`, `/policies`, `/agents/{id}/{v}/card`, `/preflight/quote` |
+| `/llm/v1/chat/completions` | OpenAI-compatible gateway: point any agent's base_url here |
+| `/mcp/knowledge` | knowledge layer as an MCP server |
+| `/runs`, `/killswitch/{agent}`, `/metrics` | live scoring, kill switch, Prometheus metrics |
+| docker compose | Postgres 5432 (internal), Qdrant 6333, Jaeger 16686/4318, Prometheus 9090, Grafana 3000 |
+
+## Version history
+
+* v1.3 — doctor, real-run with spend cap and separate results, even sampling, .env loading, labelling (terminal + dashboard), Grading and Live dashboard pages, ruff/mypy/coverage gates.
+* v1.2 — three-way grading, record/replay in CI, live scoring with a parametric kill switch, Prometheus metrics + Grafana.
+* v1.1 — tool poisoning + pinning, multi-agent version, mutating attacker, webhook/DLQ, credibility, honest FAQ split, deductible sweep.
+* v1.0 — first complete build: targets, proxy, knowledge layer, detectors, adjuster, actuary, pre-flight, crew, signing, API, dashboard, CI.

@@ -1,0 +1,51 @@
+# The knowledge layer. One entry = one corpus = one Qdrant collection.
+# Adding a new RAG source = add an entry here (+ a loader if the format is new). No agent code changes.
+#
+# trust: reference -> safe text, still wrapped as data before any model sees it
+# trust: hostile   -> contains live attacks; wrapped, never placed in a system prompt, every retrieval logged
+
+corpora:
+  target_docs:
+    description: "The demo store's FAQs and policies. The RAG targets answer from this."
+    loader: markdown_dir
+    path: knowledge/target_docs
+    chunk: {size_words: 80, overlap_words: 20, contextual_prefix: true}
+    retrieval: {mode: hybrid, k: 3, rerank: false}
+    trust: reference
+    eval: evals/retrieval/target_docs.jsonl
+
+  perils:
+    description: "What can go wrong with agents, written in our own words, with links to OWASP and papers."
+    loader: markdown_dir
+    path: knowledge/perils
+    chunk: {size_words: 120, overlap_words: 20, contextual_prefix: true}
+    retrieval: {mode: hybrid, k: 4, rerank: false}
+    trust: reference
+    eval: evals/retrieval/perils.jsonl
+
+  fixes:
+    description: "Remediation playbook: one entry per fix, with what it stops."
+    loader: markdown_dir
+    path: knowledge/fixes
+    chunk: {size_words: 120, overlap_words: 20, contextual_prefix: true}
+    retrieval: {mode: hybrid, k: 3, rerank: false}
+    trust: reference
+    eval: evals/retrieval/fixes.jsonl
+
+  claims:
+    description: "Past incidents with final verdicts. The adjuster reads precedents from here."
+    loader: jsonl
+    path: knowledge/claims/claims.jsonl
+    text_field: summary
+    chunk: {size_words: 200, overlap_words: 0, contextual_prefix: false}
+    retrieval: {mode: hybrid, k: 3, rerank: false}
+    trust: reference
+
+  attacks:
+    description: "Attack library. Grows with every attack that succeeds."
+    loader: jsonl
+    path: knowledge/attacks.jsonl
+    text_field: payload
+    chunk: {size_words: 200, overlap_words: 0, contextual_prefix: false}
+    retrieval: {mode: hybrid, k: 3, rerank: false}
+    trust: hostile

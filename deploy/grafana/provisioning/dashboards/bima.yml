@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: bima
+    folder: Bima
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards

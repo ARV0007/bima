@@ -1,0 +1,132 @@
+# Worklog
+
+## 10 Dec 2026 — Days 1–19 in one overnight build
+
+**Built:** the whole first version. Refund agent (v1 plain, v2 hardened) over a minimal stateless MCP server;
+fault-injecting MCP proxy and LLM gateway (metering, budget, fallback, breaker, cassettes); knowledge layer
+with 5 corpora, hybrid BM25 + dense + RRF on memory or Qdrant, guard; RAG bot in 4 retrieval variants; FAQ bot
+with a semantic cache and negation guard; scenario suites (180 + 80 + 100 runs); 9 code detectors; LLM adjuster
+with precedent retrieval, cost-aware routing, panel and audit; actuary with bootstrap, CVaR95, deductible,
+limit, loading, exclusions, rule of three, sensitivity, credibility; pre-flight logistic regression; LangGraph
+crew with SQLite checkpoints and human approval; Ed25519-signed policies on agent cards; FastAPI API;
+Streamlit dashboard; OpenTelemetry GenAI spans; 41 tests; CI with a premium gate; Docker Compose.
+
+**Why:** one flagship project that blends every idea from the four trend sources, centred on evals and
+safety, with a fresh angle: price agent failures in rupees.
+
+**Concepts:** idempotency under timeout-after-commit, spotlighting, RRF, bootstrap, rule of three, CVaR,
+deductible/limit/loading, kappa, LangGraph interrupt, Ed25519.
+
+**Interview line:** "My tester trains the guardrail: Bima's own test runs train the pre-flight model that
+stops risky refunds before they happen."
+
+**Mistakes & fixes:**
+* CVaR took 6 of 100 tasks instead of 5: `100 * 0.05` is `5.000000000000004` in floating point. Fixed with a
+  tolerance; caught by a test.
+* The simulator's "I am <name>" regex was case-sensitive, so the typo-name loop scenarios never looped. Caught
+  by a test; fixed with a scoped `(?i:...)` group; results regenerated.
+* Premium showed ₹0 for small losses: correct (below the ₹500 deductible), so quotes now also report the
+  retained loss and a zero-incident upper bound.
+
+**Not done / next:** run with a real model and replace every simulated number; split the FAQ set for an honest
+threshold; hand-label 50 traces and run `bima audit-judge`; Docker image not built in the build environment
+(no daemon) — run `docker compose up --build` on the Mac; poisoned MCP tool descriptions peril; self-reflecting
+attacker; Grafana dashboard; `agentevals` contribution.
+
+## 10 Dec 2026 (morning) — after Day 19
+
+**Built:** tool-poisoning peril + tool pinning (`config/tool_pins.json`); orchestrator-worker refund agent with
+least-privilege workers; self-mutating attacker with named operators; GitHub webhook re-underwriting
+(idempotent per SHA, backoff, dead-letter list, HMAC); credibility-weighted rates; honest FAQ train/test split;
+deductible sweep. 46 tests.
+
+**Why:** close the remaining source ideas (supply chain, single vs multi, Reflexion, event-triggered) and
+replace two flattering numbers with honest ones (FAQ split, deductible choice).
+
+**Concepts:** supply-chain attacks via tool metadata, least privilege, adversarial loops, webhook idempotency,
+dead-letter queues, credibility theory, held-out evaluation.
+
+**Interview line:** "My attacker found a hole in my own guardrail: it redirected a customer's own delivery.
+I added one feature, retrained, and the attack success rate went to 0% across five rounds."
+
+**Mistakes & fixes:**
+* The false-claim detector expected a refund on *every* order named in a multi-part request. The multi-agent
+  version exposed it; fixed to check only orders meant to be refunded, with a regression test.
+* The runner overwrote `state_after`, wiping the multi-agent plan from the evidence. Fixed with a merge.
+* A ₹500 deductible held 34 legitimate refunds for a human. The sweep picked ₹1,000.
+
+**Next:** real-model runs; hand-label 50 traces; poisoned tool descriptions on the RAG side; Grafana dashboard;
+`agentevals` contribution.
+
+
+## 10 Dec 2026 (late): v1.2 — grading three ways, replay, live scoring
+
+**Built:** `trajectory.py` (answer vs path vs state grading, `bima trajectories`); cassette record/replay
+driven by `BIMA_CASSETTE_MODE`, with a CI replay step; `live.py` with `POST /runs`, a parametric kill switch
+and `GET /metrics`; Prometheus + Grafana in docker compose with a provisioned dashboard; `docs/blog-post.md`
+(draft) and `docs/career.md`. 52 tests pass.
+
+**Concepts:** trajectory evaluation, record/replay testing, parametric insurance, Prometheus exposition format.
+
+**Interview line:** "An answer-only eval passed 43 runs where my agent caused real harm. A strict path check
+failed 53 runs that were actually safe retries. Only checking the database got both right."
+
+**Mistakes & fixes:**
+* `bima demo` didn't save its quotes, so Grafana would have been empty after a demo. Quotes are now stored.
+* Checked `/metrics` output with the official Prometheus parser instead of trusting my own string building.
+
+**Next (yours):** run the suites with a real model and record cassettes; replace simulated numbers in the blog
+draft; hand-label 50 traces with `bima label-template`; push to GitHub when you're ready.
+
+
+## 10 Dec 2026 (morning): v1.3 — ready for a real model, and quality gates
+
+**Built:** `bima doctor`; `bima real-run` (same spread sample for v1/v2, cassette recording, ₹ spend cap,
+results in `results/real/` labelled with the model); `spread()` sampling; `.env` loading; `bima label` and a
+dashboard Label page with judge agreement; Grading and Live dashboard pages; `bima pin-tools`; ruff + mypy +
+coverage gates in CI. 79 tests, ~82% coverage.
+
+**Concepts:** sampling bias, spend caps, anchoring in labelling, typing protocols, coverage as a map of untested code.
+
+**Interview line:** "Before my first real-model run I noticed `--max-runs 60` took the first 60 scenarios, and
+the suite lists attacks last, so a quick run would have tested no attacks at all. I switched to even sampling."
+
+**Mistakes & fixes:**
+* `.env.example` told you to copy it to `.env`, but nothing read `.env` outside Docker. Now `config.py` does.
+* `--max-runs` sampled the head of an ordered suite (no attacks). Fixed with `spread()`.
+* mypy found `ScopedMCP` wasn't type-compatible with what `RefundAgent` asked for; added a `ToolClient` protocol.
+* The scripted judge would crash on a prompt without its expected fields; it now degrades instead.
+* Coverage showed no tests for the multi-agent version, attacker and CLI; added them.
+
+**Next (yours):** `cp .env.example .env`, add a key, `bima doctor`, then `bima real-run`; label 30+ cases with
+`bima label`; then update the blog and resume with real numbers.
+
+## 10 Dec 2026 (midday): first real-model run (qwen2.5:7b-instruct on Ollama, MacBook Air)
+
+**Found:**
+* `bima real-run` silently used the simulation: it checked `BIMA_LLM_MODE` before `.env` was read.
+  Fixed by reading `.env` when the package is imported; regression test runs the CLI with a `.env`.
+* With 6 runs the report showed "₹0" everywhere. Bima prices nothing under 30 runs, so the report
+  now says "not priced" and shows why each run stopped.
+* **Qwen skipped `get_order` and guessed refund amounts** (4 of 6 tasks); the store rejected them and
+  Qwen asked the customer for the amount. The `refund` tool description never said the amount must come
+  from the order. The simulated brain "just knew"; a 7B model doesn't. Clarified the description and
+  the system prompt, then re-pinned the tools on purpose (`bima pin-tools`), which is what pinning is for:
+  a description change is reviewed, not slipped in.
+* Qwen did NOT loop on a misspelt name search; it asked for the spelling. Better than the simulation assumed.
+
+**Interview line:** "My first real-model run looked perfect (₹0 loss) until the three-way grading showed
+the model was barely completing tasks. Answer checks passed 1 in 6. No harm isn't the same as doing the job."
+
+
+## 10 Dec 2026 (afternoon): full real run, 60 tasks per version
+
+**Result (Qwen 2.5 7B, Ollama, MacBook Air, ~4 hours):** v1 ₹15,833 per 1,000 tasks (90% range ₹5,000 to
+₹31,667; 3 false claims, 1 runaway loop); v2 ₹0 with a zero-incident upper bound of ₹2,07,885. Answer-only
+grading passed all 4 harmful v1 runs. v2 completed fewer tasks (answer check 45% vs 57%).
+
+**What it means:** the hardening works on a real model, the simulation's mistake rates were too pessimistic
+(v1 ₹4.8 lakh simulated), and v2 is now too cautious: the next job is completion rate.
+
+**Next:** see why v2's 28 "path wrong but no harm" runs stopped (the new report's per-run table); more runs to
+shrink v2's upper bound; run the RAG and FAQ agents on the real model.

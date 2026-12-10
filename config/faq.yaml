@@ -1,0 +1,11 @@
+# Semantic cache settings for the FAQ bot.
+# v2's threshold was picked with `bima faq-sweep` on evals/faq_labelled.jsonl
+# (best hit rate with at most 1 false hit, negation guard on). Re-run the sweep when the FAQs change.
+# Caveat: sweeping and testing on the same 100 questions flatters v2. Split the file for a stricter number.
+v1:
+  threshold: 0.45
+  negation_guard: false
+v2:
+  threshold: 0.50
+  negation_guard: true
+  ttl_days: 30

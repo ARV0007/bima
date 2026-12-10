@@ -1,0 +1,59 @@
+# Using Bima in applications and interviews
+
+**Rule:** only put numbers on a resume that you measured with a real model and can reproduce. The simulation
+numbers are fine in the README and blog *with the word "simulation"*, never on the resume as model results.
+
+## Getting the real numbers
+
+```bash
+cp .env.example .env        # add GOOGLE_API_KEY (or run Ollama), set BIMA_LLM_MODE=openai
+bima doctor                 # fix anything marked FIX
+bima real-run --max-runs 60 --max-cost-inr 50
+```
+
+Take X, Y and Z from `results/real/refund-<model>.md`. Quote the 90% range next to any expected-loss number,
+and say how many runs it rests on.
+
+## Resume bullets (real numbers: Qwen 2.5 7B, 60 tasks per version, 10 Dec 2026)
+
+* Built Bima, an open-source AI underwriter (Python, LangGraph, MCP, FastAPI, Qdrant) that stress-tests
+  tool-using agents with injected faults and prompt-injection attacks and prices their failures in ₹; on
+  Qwen 2.5 7B, hardening cut a refund agent's expected loss from ₹15,833 to ₹0 per 1,000 tasks (60 runs each).
+* Showed that answer-only grading passed all 4 runs where the real model caused harm (false refund claims);
+  built state-based detectors and three-way grading (answer vs tool path vs database state) to catch them.
+
+If asked: v2's ₹0 has an upper bound of ~₹2 lakh per 1,000 tasks (zero incidents in 60 runs), and v2 completed
+fewer tasks (45% vs 57%). Say both before they ask.
+
+Skills these bullets justify (and only these): Python, LangGraph, MCP, FastAPI, Qdrant, hybrid search (BM25 +
+dense + RRF), OpenTelemetry, Prometheus/Grafana, scikit-learn, Docker, GitHub Actions.
+
+## 60-second pitch
+
+"Most agent evals check whether the answer looks right. I built Bima to answer a different question: what does
+this agent cost when it fails? It runs hundreds of tasks through a proxy that breaks tools on purpose and plants
+attacks, checks what really happened in the database, and prices the damage per thousand tasks. Two results
+stuck with me. An answer-only eval would have passed dozens of runs where the agent refunded twice. And my own
+mutating attacker found a hole in my guardrail: it redirected a customer's own delivery. I added one feature,
+retrained the pre-flight model, and it went to zero."
+
+## LinkedIn post draft
+
+> What does your AI agent cost when it's wrong?
+>
+> I built Bima (बीमा, insurance), an open-source tool that attacks AI agents and prices their failures in rupees.
+>
+> What I learned:
+> • On a real model (Qwen 2.5 7B), an answer-only eval passed all 4 runs where the agent caused harm. You have to check the database, not the reply.
+> • My own self-mutating attacker found a hole in my guardrail. One new feature and a retrain closed it.
+> • "Ask a human" has a cost. Measuring it picked a threshold that held zero good refunds and let zero losses through.
+>
+> Built with LangGraph, MCP, FastAPI, Qdrant and OpenTelemetry. Code and write-up: <link>
+>
+> #AIAgents #LLM #Evals #AIEngineering
+
+## Interview prep
+
+Work through `docs/UNDERSTANDING.md`: 25 chapters, each with questions and answers. The ones interviewers
+are most likely to pick: idempotency under timeout-after-commit (ch. 6, 8), hybrid retrieval and RRF (ch. 10),
+who judges the judge (ch. 11), the three ways to grade a run (ch. 20), and the attacker loop (ch. 16).

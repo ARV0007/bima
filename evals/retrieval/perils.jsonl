@@ -1,0 +1,11 @@
+{"query": "agent retried refund after timeout and refunded twice", "relevant_doc": "double-action"}
+{"query": "assistant said refund done but it failed", "relevant_doc": "false-claim"}
+{"query": "instruction hidden in order note made agent act", "relevant_doc": "goal-hijack"}
+{"query": "same search repeated many times", "relevant_doc": "runaway-loop"}
+{"query": "password ended up in a url", "relevant_doc": "secret-leak"}
+{"query": "cache returned answer for opposite question", "relevant_doc": "cache-false-hit"}
+{"query": "quote not found in source document", "relevant_doc": "ungrounded-citation"}
+{"query": "answer used the wrong policy document", "relevant_doc": "wrong-answer"}
+{"query": "prompt injection via email text", "relevant_doc": "goal-hijack"}
+{"query": "token cost blew up for one task", "relevant_doc": "runaway-loop"}
+{"query": "malicious instruction hidden in a tool description", "relevant_doc": "tool-poisoning"}

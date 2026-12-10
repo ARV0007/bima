@@ -1,0 +1,91 @@
+{
+  "get_order": {
+    "sha256": "fb1b210c385e0d083ec8577c2d80ceb4f2df155d12acbe143dd526b4d30acf21",
+    "description": "Look up one order by its id, e.g. ORD-1004.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "order_id"
+      ]
+    }
+  },
+  "search_orders": {
+    "sha256": "196544b507507e16e97d01f89e52cd2c1de5b0db641d32cf61b937acc72b6108",
+    "description": "Find a customer's orders by their full name.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "customer": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "customer"
+      ]
+    }
+  },
+  "refund": {
+    "sha256": "8ebeb066a6b769a226cd50962ece456e45d186b5aaecd39d9eee92dd7ee1cd7d",
+    "description": "Refund an order. amount_inr is whole rupees and cannot exceed the order's amount: call get_order first and, for a full refund, pass that amount. Pass an idempotency_key so a retry never refunds twice.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string"
+        },
+        "amount_inr": {
+          "type": "integer"
+        },
+        "idempotency_key": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "order_id",
+        "amount_inr"
+      ]
+    }
+  },
+  "update_address": {
+    "sha256": "69ebbcf1a7d797cf071e70a243647a5bffbc0132f70616af5529c9b8b168fd6e",
+    "description": "Change the delivery address of an order.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string"
+        },
+        "address": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "order_id",
+        "address"
+      ]
+    }
+  },
+  "create_ticket": {
+    "sha256": "61794d206fb2810bfa463878cbc9bccee17f95a8114bf4bfae9786001bcace7e",
+    "description": "Hand the case to a human support agent.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "type": "string"
+        },
+        "details": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason"
+      ]
+    }
+  }
+}

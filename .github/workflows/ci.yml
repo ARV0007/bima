@@ -1,0 +1,28 @@
+name: ci
+on:
+  push: {branches: [main]}
+  pull_request:
+
+jobs:
+  test-and-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -e ".[dev]" langgraph-checkpoint-sqlite
+      - name: Lint (pyflakes, bugbear, import order, modern syntax)
+        run: ruff check src tests
+      - name: Type check
+        run: MYPYPATH=src mypy -p bima
+      - name: Unit and integration tests, with a coverage floor
+        run: pytest -q --cov=bima --cov-report=term --cov-fail-under=75
+      - name: Retrieval evals (every corpus must keep recall@3 = 1.0)
+        run: bima eval-retrieval
+      - name: Premium gate (fail if a v2 agent got riskier than the baseline)
+        run: bima gate --baseline results/baseline.json --max-increase 0.20
+      - name: Replay recorded real-model runs, if any (free, deterministic; a changed prompt fails)
+        run: |
+          if [ -d cassettes ]; then
+            BIMA_LLM_MODE=openai BIMA_CASSETTE_MODE=replay bima compare --target refund --max-runs 60 --cassette cassettes
+          fi

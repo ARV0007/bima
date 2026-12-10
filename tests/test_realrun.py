@@ -1,0 +1,90 @@
+import json
+
+import httpx
+import pytest
+
+from bima.realrun import check_provider, doctor, real_run
+
+
+def _transport(status=200, ids=("qwen2.5:7b-instruct",)):
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(status, json={"data": [{"id": i} for i in ids]})
+    return httpx.MockTransport(handler)
+
+
+P = {"name": "local", "base_url": "http://localhost:11434/v1", "model": "qwen2.5:7b-instruct", "api_key_env": ""}
+
+
+def test_provider_checks_cover_the_usual_mistakes(monkeypatch):
+    assert check_provider(P, transport=_transport())["ok"]
+    missing = check_provider(P, transport=_transport(ids=("llama3",)))
+    assert not missing["ok"] and "ollama pull" in missing["fix"]
+    monkeypatch.delenv("NO_SUCH_KEY", raising=False)
+    nokey = check_provider({**P, "api_key_env": "NO_SUCH_KEY"}, transport=_transport())
+    assert not nokey["ok"] and "NO_SUCH_KEY" in nokey["detail"]
+    monkeypatch.setenv("SOME_KEY", "x")
+    assert "refused" in check_provider({**P, "api_key_env": "SOME_KEY"}, transport=_transport(401))["detail"]
+
+    def down(request):
+        raise httpx.ConnectError("refused")
+    assert "ollama serve" in check_provider(P, transport=httpx.MockTransport(down))["fix"]
+
+
+def test_doctor_runs_offline():
+    rows = doctor()
+    names = {r["check"] for r in rows}
+    assert {"llm mode", "pre-flight model", "tool pins"} <= names
+    assert next(r for r in rows if r["check"] == "tool pins")["ok"]
+
+
+def test_real_run_labels_simulation_and_writes_separately(tmp_path, monkeypatch):
+    import shutil
+
+    from bima.config import clear_caches, project_root
+    src = project_root()
+    for d in ("config", "knowledge", "models", "evals"):
+        shutil.copytree(src / d, tmp_path / d)
+    monkeypatch.setenv("BIMA_HOME", str(tmp_path))
+    clear_caches()
+    res = real_run("refund", max_runs=12, cassette_dir=str(tmp_path / "cass"), mode="scripted")
+    assert res["simulated"] and set(res["versions"]) == {"v1", "v2"}
+    md = (tmp_path / "results/real/refund-simulated.md").read_text()
+    assert "SIMULATED" in md and "REAL MODEL" not in md
+    assert json.loads((tmp_path / "results/real/refund-simulated.json").read_text())["scenarios"] == 12
+
+
+def test_spending_cap_stops_the_run(tmp_path):
+    res = real_run("refund", max_runs=12, cassette_dir=str(tmp_path / "c"), mode="scripted", max_cost_inr=0.0,
+                   out_dir=str(tmp_path / "out"))
+    assert res["stopped"] and res["versions"]["v1"]["runs"] == 0
+def test_unreachable_provider_fails_fast(monkeypatch, tmp_path):
+    monkeypatch.setenv("OLLAMA_BASE_URL", "http://127.0.0.1:9/v1")
+    monkeypatch.setenv("GOOGLE_API_KEY", "")
+    from bima.config import clear_caches
+    clear_caches()
+    with pytest.raises(RuntimeError, match="no model provider"):
+        real_run("refund", max_runs=4, cassette_dir=str(tmp_path), mode="openai", out_dir=str(tmp_path))
+
+
+def test_cli_reads_dotenv_before_choosing_the_mode(tmp_path):
+    """Regression: `bima real-run` used to check BIMA_LLM_MODE before .env was read, and silently
+    ran the offline simulation even though .env said openai."""
+    import os
+    import shutil
+    import subprocess
+    import sys
+
+    from bima.config import project_root
+    src = project_root()
+    for d in ("config", "knowledge", "models", "evals"):
+        shutil.copytree(src / d, tmp_path / d)
+    (tmp_path / ".env").write_text("BIMA_LLM_MODE=openai   # scripted | openai\n"
+                                   "OLLAMA_BASE_URL=http://127.0.0.1:9/v1\nGOOGLE_API_KEY=\n")
+    env = {k: v for k, v in os.environ.items() if k not in ("BIMA_LLM_MODE", "BIMA_NO_DOTENV", "GOOGLE_API_KEY")}
+    env["BIMA_HOME"] = str(tmp_path)
+    res = subprocess.run([sys.executable, "-m", "bima.cli", "real-run", "--max-runs", "2"],
+                         cwd=tmp_path, env=env, capture_output=True, text=True, timeout=120)
+    out = res.stdout + res.stderr
+    assert res.returncode == 1 and "STOPPED: no model provider is usable" in out   # tried the real model
+    assert "Traceback" not in out and "offline simulation" not in out
+    assert not (tmp_path / "results/real/refund-simulated.md").exists()

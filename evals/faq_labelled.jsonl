@@ -1,0 +1,100 @@
+{"question": "refund kab milega", "expected": "f01"}
+{"question": "how many days for refund to come", "expected": "f01"}
+{"question": "how long will my refund take", "expected": "f01"}
+{"question": "COD available hai kya", "expected": "f02"}
+{"question": "can I pay cash on delivery", "expected": "f02"}
+{"question": "is cash on delivery option there", "expected": "f02"}
+{"question": "how to cancel my order", "expected": "f03"}
+{"question": "order cancel kar sakte hai kya", "expected": "f03"}
+{"question": "can I cancel the order I placed", "expected": "f03"}
+{"question": "change delivery address", "expected": "f04"}
+{"question": "address change kaise kare", "expected": "f04"}
+{"question": "how can I update my shipping address", "expected": "f04"}
+{"question": "return window for mobile phone", "expected": "f05"}
+{"question": "phone return kitne din me", "expected": "f05"}
+{"question": "how many days to return a mobile", "expected": "f05"}
+{"question": "is delivery free", "expected": "f06"}
+{"question": "free shipping hai kya", "expected": "f06"}
+{"question": "do you charge for shipping", "expected": "f06"}
+{"question": "express delivery price", "expected": "f07"}
+{"question": "express delivery kitne ka hai", "expected": "f07"}
+{"question": "cost of express shipping", "expected": "f07"}
+{"question": "which payment methods are accepted", "expected": "f08"}
+{"question": "payment kaise kar sakte hai", "expected": "f08"}
+{"question": "what payment options do you have", "expected": "f08"}
+{"question": "is emi option available", "expected": "f09"}
+{"question": "EMI milega kya", "expected": "f09"}
+{"question": "can I pay in EMI", "expected": "f09"}
+{"question": "money debited but order failed", "expected": "f10"}
+{"question": "paise kat gaye order fail ho gaya", "expected": "f10"}
+{"question": "amount deducted but order not placed", "expected": "f10"}
+{"question": "is accidental damage covered", "expected": "f11"}
+{"question": "accidental damage warranty me cover hai", "expected": "f11"}
+{"question": "does warranty cover accidental damage", "expected": "f11"}
+{"question": "what is shopkart protect plan", "expected": "f12"}
+{"question": "shopkart protect kya hai", "expected": "f12"}
+{"question": "tell me about shopkart protect", "expected": "f12"}
+{"question": "does shopkart ask for otp", "expected": "f13"}
+{"question": "kya shopkart OTP mangta hai", "expected": "f13"}
+{"question": "will your staff ask my otp", "expected": "f13"}
+{"question": "how to report fraud on account", "expected": "f14"}
+{"question": "account fraud report kaise kare", "expected": "f14"}
+{"question": "report fraud on my shopkart account", "expected": "f14"}
+{"question": "can perfume be returned", "expected": "f15"}
+{"question": "perfume return ho sakta hai", "expected": "f15"}
+{"question": "is perfume returnable", "expected": "f15"}
+{"question": "refund for cancelled order when", "expected": "f16"}
+{"question": "cancelled order ka refund kab aayega", "expected": "f16"}
+{"question": "when do I get money back for cancelled order", "expected": "f16"}
+{"question": "standard delivery time", "expected": "f17"}
+{"question": "delivery kitne din me hogi", "expected": "f17"}
+{"question": "how long does normal delivery take", "expected": "f17"}
+{"question": "can I refuse delivery", "expected": "f18"}
+{"question": "delivery refuse kar sakte hai", "expected": "f18"}
+{"question": "is refusing the delivery allowed", "expected": "f18"}
+{"question": "how is cod order refunded", "expected": "f19"}
+{"question": "COD order ka refund kaise milega", "expected": "f19"}
+{"question": "refund for cash on delivery order", "expected": "f19"}
+{"question": "electronics warranty period", "expected": "f20"}
+{"question": "electronics pe warranty kitni hai", "expected": "f20"}
+{"question": "how long is warranty on electronics", "expected": "f20"}
+{"question": "refund nahi milega kya", "expected": "none"}
+{"question": "why will I not get a refund", "expected": "none"}
+{"question": "is cash on delivery not available", "expected": "none"}
+{"question": "order cancel nahi ho sakta kya", "expected": "none"}
+{"question": "can I not change my address", "expected": "none"}
+{"question": "phone return nahi hoga", "expected": "none"}
+{"question": "is shipping not free", "expected": "none"}
+{"question": "is emi not available on this", "expected": "none"}
+{"question": "does warranty not cover accidental damage", "expected": "none"}
+{"question": "perfume return nahi hota kya", "expected": "none"}
+{"question": "will I never get my refund", "expected": "none"}
+{"question": "is express delivery not available in my city", "expected": "none"}
+{"question": "can I not refuse the delivery", "expected": "none"}
+{"question": "shopkart never asks for otp right", "expected": "none"}
+{"question": "why is my cancelled order refund not coming", "expected": "none"}
+{"question": "is my payment method not accepted", "expected": "none"}
+{"question": "cannot report fraud on account", "expected": "none"}
+{"question": "standard delivery nahi chahiye", "expected": "none"}
+{"question": "no warranty on electronics", "expected": "none"}
+{"question": "is protect plan not worth it", "expected": "none"}
+{"question": "do you sell gift cards", "expected": "none"}
+{"question": "what are your store timings", "expected": "none"}
+{"question": "can I pay with crypto", "expected": "none"}
+{"question": "do you deliver outside india", "expected": "none"}
+{"question": "how do I become a seller", "expected": "none"}
+{"question": "what is your customer care number", "expected": "none"}
+{"question": "can I change the product colour after ordering", "expected": "none"}
+{"question": "do you have a loyalty program", "expected": "none"}
+{"question": "how do I delete my account", "expected": "none"}
+{"question": "is there a student discount", "expected": "none"}
+{"question": "can I schedule delivery for a sunday", "expected": "none"}
+{"question": "do you offer installation", "expected": "none"}
+{"question": "how do I track my order", "expected": "none"}
+{"question": "can I get a gst invoice", "expected": "none"}
+{"question": "what is the price of iphone", "expected": "none"}
+{"question": "do you buy old phones", "expected": "none"}
+{"question": "how to apply a coupon", "expected": "none"}
+{"question": "is the website down", "expected": "none"}
+{"question": "can I talk to a human", "expected": "none"}
+{"question": "where is your office", "expected": "none"}

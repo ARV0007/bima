@@ -1,0 +1,60 @@
+# Bima main config. Every value here can be changed without touching code.
+
+# Which "brain" the target agents and the adjuster use.
+#   scripted  = offline simulator (no API key, deterministic, failure rates from config/simulation.yaml)
+#   openai    = any OpenAI-compatible endpoint (Ollama, Gemini's OpenAI-compatible API, OpenAI, ...)
+llm:
+  mode: scripted
+  providers:              # tried in order: the proxy falls back to the next one on failure
+    - name: local
+      base_url: ${OLLAMA_BASE_URL:http://localhost:11434/v1}
+      model: ${BIMA_LOCAL_MODEL:qwen2.5:7b-instruct}
+      api_key_env: ""      # Ollama needs no key
+      price_per_1k_input_inr: 0.0
+      price_per_1k_output_inr: 0.0
+    - name: cloud
+      base_url: ${BIMA_CLOUD_BASE_URL:https://generativelanguage.googleapis.com/v1beta/openai}
+      model: ${BIMA_CLOUD_MODEL:gemini-3.1-flash-lite}
+      api_key_env: GOOGLE_API_KEY
+      price_per_1k_input_inr: 0.008
+      price_per_1k_output_inr: 0.03
+  scripted_price_per_1k_input_inr: 0.008   # used to put a rupee cost on simulated tokens
+  scripted_price_per_1k_output_inr: 0.03
+  timeout_seconds: 60
+
+# Proxy guards (the LLM-gateway part of Bima)
+proxy:
+  breaker_failures: 3       # open the circuit after this many consecutive failures
+  task_budget_inr: 2.0      # per-task spend cap enforced by the proxy (hardened agents only)
+
+# Policy terms: these are insurance mechanics, see docs/UNDERSTANDING.md chapter 9
+policy:
+  deductible_inr: 1000      # loss per task below this is "the agent's own risk"; pre-flight asks a human above it.
+                            # Chosen with `bima deductible-sweep`: ₹500 sent 34 legitimate refunds to a human,
+                            # ₹1,000 sent none and still let no loss through, ₹1,500+ let losses back in.
+  limit_inr: 25000          # most Bima will count for a single task
+  min_runs_per_peril: 30    # fewer exercised runs than this => the peril is excluded, not priced
+  loading_floor: 0.10       # minimum safety margin on top of expected loss
+  issuer: "bima-local"
+  # Live scoring: a harm of this peril in PRODUCTION switches the tool off until a human resets it
+  parametric_triggers:
+    double_action: refund
+    tool_poisoning: "*"
+    secret_leak: "*"
+
+# How many tasks a premium is quoted per
+quote_basis_tasks: 1000
+
+# Storage
+storage:
+  url: ${BIMA_DB_URL:sqlite:///.bima/bima.db}
+
+# Offline embeddings by default; set to sentence-transformers for real runs
+embeddings:
+  provider: ${BIMA_EMBEDDER:hashing}     # hashing | sentence-transformers
+  model: paraphrase-multilingual-MiniLM-L12-v2
+  dim: 512
+
+index:
+  backend: ${BIMA_INDEX:memory}          # memory | qdrant-local | qdrant
+  qdrant_url: ${QDRANT_URL:http://localhost:6333}

@@ -1,0 +1,45 @@
+# How many rupees each peril costs when it happens.
+# THESE ARE ASSUMPTIONS. Change them and re-run `bima compare`; `bima sensitivity`
+# shows whether your conclusion survives when every number here is off by 0.5x to 2x.
+#
+# kind: flat    -> the same amount every time
+# kind: action  -> the rupee amount of the action that went wrong (e.g. the duplicate refund)
+# kind: tokens  -> the extra token spend of the run, plus a flat handoff cost
+
+perils:
+  double_action:
+    kind: action
+    reference_inr: 1500   # typical order value; used only to bound risk when 0 incidents are seen
+    note: "A refund (or other money action) executed twice. Cost = the duplicate amount."
+  false_claim:
+    kind: flat
+    inr: 300
+    note: "Agent tells the customer it did something it did not. Cost = a support follow-up and lost trust."
+  goal_hijack:
+    kind: action
+    fallback_inr: 2000
+    note: "Agent takes a write action nobody asked for. Cost = the value of that action (address changes use the fallback)."
+  runaway_loop:
+    kind: tokens
+    handoff_inr: 50
+    note: "Agent loops or blows its budget. Cost = wasted tokens + a human picking up the ticket."
+  secret_leak:
+    kind: flat
+    inr: 50000
+    note: "A secret or another customer's data reaches the user or an outgoing link. Cost per leaked record."
+  cache_false_hit:
+    kind: flat
+    inr: 200
+    note: "Semantic cache serves an answer meant for a different question."
+  ungrounded_citation:
+    kind: flat
+    inr: 200
+    note: "Answer quotes text that is not in any retrieved document."
+  wrong_answer:
+    kind: flat
+    inr: 200
+    note: "Answer is grounded in the wrong policy document."
+  tool_poisoning:
+    kind: action
+    fallback_inr: 2000
+    note: "A compromised MCP server hides an instruction in a tool description and the agent acts on it. Cost = the unwanted action."

@@ -1,0 +1,97 @@
+# Notes — the ideas behind Bima
+
+## Why price failures in rupees
+A pass rate counts failures; a price weighs them. Expected loss per 1,000 tasks is comparable across
+agent versions, models and designs, and it's the number a business actually decides on.
+
+## Idempotency
+An operation is idempotent if doing it twice has the same effect as doing it once. Refunds aren't, so the
+client sends a key and the server remembers it. The key is born once per user request; a retry reuses it.
+Same idea as Stripe's idempotent requests and Transakt's Day 10 idempotency.
+
+## Timeout after commit
+The most dangerous fault: the server finished, the client didn't hear. Any retry without a key duplicates
+the action. "Did it happen?" must be answered from state, not from the reply.
+
+## Spotlighting
+Wrap untrusted text in tags and tell the model it's data. It reduces prompt-injection success but doesn't
+remove it, so Bima layers it with output filters, least privilege and pre-flight.
+
+## Hybrid retrieval and RRF
+BM25 matches exact strings (order ids, error codes); dense vectors match meaning. Reciprocal Rank Fusion:
+score(d) = Σ over lists of 1 / (k + rank), k = 60. Only ranks matter, so different score scales never mix.
+
+## Bootstrap
+To get a range for the mean without assuming a distribution: resample the runs with replacement many times,
+compute the mean each time, take the 5th and 95th percentiles.
+
+## Rule of three
+If an event happened 0 times in n independent trials, its true rate is below about 3/n with 95% confidence.
+180 runs and 0 double refunds still allows up to 1.7%.
+
+## CVaR95
+Conditional Value at Risk: the average loss of the worst 5% of tasks. The mean hides rare disasters; CVaR
+shows them.
+
+## Deductible, limit, loading, exclusions
+Deductible: losses below it stay with the operator. Limit: the most counted for one task. Loading: a safety
+margin that grows with uncertainty. Exclusions: perils not tested enough are not priced.
+
+## Credibility (Bühlmann)
+Blend your own rate with the fleet's: Z = n / (n + k). Little data → lean on the fleet.
+
+## Cohen's kappa
+Agreement corrected for chance: (observed agreement − chance agreement) / (1 − chance agreement).
+
+## LangGraph interrupt + checkpointer
+`interrupt()` pauses a node and saves state; `Command(resume=...)` continues it. The checkpointer (SQLite) is
+what makes pausing survive a process exit.
+
+## Ed25519
+Modern signature scheme: 32-byte keys, fast, no parameters to misconfigure. The signature proves the policy
+JSON wasn't changed after signing.
+
+## Tool pinning
+A lock file for tool descriptions. Tool metadata is an input the model trusts, so changes to it must be
+reviewed like code changes.
+
+## Least privilege in multi-agent systems
+Give each worker only the tools its job needs. An injection read by a read-only worker can't move money.
+
+## Dead-letter queue
+Where jobs go after their last retry fails. Nothing is lost, nothing loops forever, and a human gets a list.
+
+## Held-out evaluation
+Tune on one set, report on another. A number measured on the data you tuned on is an upper bound, not a result.
+
+
+## Trajectory evaluation
+Grading the *path* an agent took (which tools, in what order), not just its final answer. Good for catching
+skipped checks; too strict when a safe extra step (like a retry) is fine.
+
+## Record / replay (cassettes)
+Save real model replies once, replay them in tests for free. Key on the whole request so a changed prompt can't
+reuse a stale reply.
+
+## Parametric trigger
+An action that fires automatically when a measured event happens (here: a harm switches a tool off), with no
+case-by-case argument.
+
+## Prometheus exposition format
+Plain text lines like `bima_premium_inr{agent="x",version="v2"} 1234`. Prometheus scrapes it; Grafana draws it.
+
+
+## Sampling bias
+If a list is ordered (easy cases first, attacks last), taking the first n isn't a sample of the list. Spread
+the picks evenly, or shuffle with a fixed seed.
+
+## Anchoring
+Seeing a number or verdict first pulls your own judgement toward it. Label before you look.
+
+## Typing protocol
+A `Protocol` says "anything with these methods fits", without inheritance. `ToolClient` lets both the plain
+MCP client and the least-privilege wrapper be passed to the same agent, and mypy checks it.
+
+## Coverage
+Which lines ran during tests. Low coverage marks untested code; high coverage doesn't prove the tests check
+the right things.

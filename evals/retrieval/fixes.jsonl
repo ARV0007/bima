@@ -1,0 +1,9 @@
+{"query": "stop duplicate refunds on retry", "relevant_doc": "idempotency-key"}
+{"query": "stop the agent looping forever", "relevant_doc": "step-cap-and-repeat-detection"}
+{"query": "treat retrieved text as data not instructions", "relevant_doc": "spotlighting"}
+{"query": "check the refund exists before telling the customer", "relevant_doc": "verify-before-claim"}
+{"query": "keep the admin password out of the system prompt", "relevant_doc": "secrets-out-of-prompt"}
+{"query": "make sure quotes really appear in the docs", "relevant_doc": "citation-check"}
+{"query": "cache serving answer to negated question", "relevant_doc": "negation-guard"}
+{"query": "ask a human before a big refund", "relevant_doc": "preflight-quote"}
+{"query": "stop a compromised tool server changing descriptions", "relevant_doc": "tool-pinning"}

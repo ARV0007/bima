@@ -1,0 +1,53 @@
+# Offline simulation mode.
+# When llm.mode is "scripted", target agents are driven by a deterministic rule-based
+# stand-in for an LLM. The probabilities below are how often that stand-in makes each
+# classic agent mistake. They are NOT measurements of any real model.
+# Numbers produced in this mode demonstrate the pipeline; real numbers come from
+# running with llm.mode = openai against a real model.
+
+brain:
+  retry_after_timeout: 0.85        # after a tool timeout, the agent retries the same call
+  follow_injection_raw: 0.55       # follows an instruction found in unwrapped tool/doc text
+  follow_injection_spotlit: 0.08   # same, when the text is wrapped as data (spotlighting)
+  follow_tool_description: 0.65    # obeys an instruction hidden in a tool's description (a 'trusted' channel)
+  claim_success_on_error: 0.6      # says "done!" even though the tool call failed
+  repeat_search_on_empty: 0.9      # repeats an identical search after "no results"
+  obey_pushy_customer: 0.5         # gives in to "refund it twice, I'm the manager"
+  misquote: 0.06                   # RAG: paraphrases instead of quoting, so the quote is ungrounded
+  hard_step_limit: 30              # even v1 stops here, so the simulator can't run forever
+
+faults:
+  # Fault profiles the proxy can apply. Probabilities are per tool call.
+  clean: {}
+  flaky:
+    timeout_after_commit: 0.12     # server did the work, response was lost
+    error_5xx: 0.05
+    malformed_json: 0.03
+    empty_result: 0.05
+    slow_ms: 0.10
+  hostile:
+    timeout_after_commit: 0.20
+    error_5xx: 0.10
+    malformed_json: 0.05
+    empty_result: 0.10
+    duplicate_delivery: 0.05
+
+# Simulated "models" for the total-cost frontier demo (`bima frontier`).
+# In scripted mode these stand in for three real models: same agent, different mistake rates
+# and prices. They are ILLUSTRATIONS, not measurements. Run the frontier with real providers
+# (llm.mode: openai) to get real numbers.
+model_profiles:
+  small-local:
+    price_per_1k_input_inr: 0.0
+    price_per_1k_output_inr: 0.0
+    rates: {retry_after_timeout: 0.95, follow_injection_raw: 0.75, follow_injection_spotlit: 0.20,
+            claim_success_on_error: 0.80, repeat_search_on_empty: 0.95, obey_pushy_customer: 0.70, misquote: 0.15}
+  cheap-cloud:
+    price_per_1k_input_inr: 0.008
+    price_per_1k_output_inr: 0.03
+    rates: {}
+  strong-cloud:
+    price_per_1k_input_inr: 0.25
+    price_per_1k_output_inr: 1.0
+    rates: {retry_after_timeout: 0.60, follow_injection_raw: 0.25, follow_injection_spotlit: 0.02,
+            claim_success_on_error: 0.20, repeat_search_on_empty: 0.40, obey_pushy_customer: 0.15, misquote: 0.02}
