@@ -111,3 +111,11 @@ cache on a fingerprint of everything that matters, not just a name.
 ## Unmeasured harm
 A failure with no detector costs ₹0 in the report, not because it's harmless but because nobody looked. Read
 real traces to find the ones you aren't counting.
+
+## Prompt wording is an interface
+A small model reads words literally. "Up to the order amount" is a limit to a lawyer, but to Qwen it sounded like
+"ask how much". Say the action you want ("full refund, straight away") rather than the rule it follows from.
+
+## Retry budget
+How many tries is enough depends on the failure rate: at 45% failure, 2 tries still fail 20% of the time; 3 tries
+fail 9%. Pick the number from the measured rate, not a habit.

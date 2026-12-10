@@ -43,7 +43,12 @@ version. It cost nothing but an afternoon.
 * An answer-only check **passed all four runs where v1 caused harm**. Checking the database caught every one.
 * The hardened agent (v2) had no incidents in 60 runs. That isn't proof of zero risk: with zero incidents in 60
   tries, the honest upper bound is about ₹2 lakh per 1,000 customers, and Bima reports that bound.
-* Safety had a price: v2 completed fewer tasks (45% vs 57%), because its guards stop or hand over too often.
+* Safety had a price at first: v2 completed fewer tasks (45% vs 57%), because its guards stopped or handed over
+  too often. Reading the runs one by one showed three causes: it gave up after one failed tool call, it invented a
+  refund rule, and my own fix ("refundable *up to* the order amount") made it ask "shall I proceed?" instead of
+  acting. After two more rounds (safe retries, then saying the policy plainly), **v2 finishes 67% of tasks, more
+  than the unprotected v1, and still causes no harm.** Safety and helpfulness weren't a trade-off; the first
+  hardening was just clumsy.
 
 The first real run also humbled my tooling. It looked perfect (₹0 loss) until the grading showed the model was
 barely finishing tasks: it skipped looking up orders and guessed refund amounts, because my `refund` tool never

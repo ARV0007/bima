@@ -45,11 +45,13 @@ API: `bima serve` then open http://localhost:8000/docs · Everything in Docker: 
 | Refund agent | Expected loss / 1,000 tasks | 90% range | Incidents | Answer looks right | No harm |
 | --- | --- | --- | --- | --- | --- |
 | v1 | ₹15,833 | ₹5,000 to ₹31,667 | 3 false claims, 1 runaway loop | 56.7% | 93.3% |
-| v2 (hardened) | ₹0 (upper bound ₹2,07,885 at 0 incidents) | | none | 45.0% | 100% |
+| v2.0 (first hardening) | ₹0 (upper bound ₹2,07,885 at 0 incidents) | | none | 45.0% | 100% |
+| **v2.2 (current)** | **₹0** (upper bound ₹2,07,885 at 0 incidents) | | none | **66.7%** | **100%** |
 
 * An answer-only check passed **all 4** v1 runs that caused harm.
-* Hardening removed the losses but cost completion (57% to 45%): v2 stops or hands over too often. That's the next thing to fix.
-* **v2.1 (code done, real re-run pending):** v2 now retries a failed read once (and a refund only when it carries an idempotency key, so a retry can't pay twice), states the refund policy instead of letting the model invent one, and blocks writes on the wrong order. Re-run with `bima real-run --max-runs 60`; v1 replays free from cassettes.
+* The first hardening removed the losses but cost completion (57% → 45%): v2 stopped or handed over too often. Three rounds of reading the per-run table fixed that without giving back any safety: **v2.2 finishes more tasks than the unprotected v1 (67% vs 57%) and still causes no harm.**
+* **v2.1 on Qwen: safe, but no more helpful (45% → 45%).** Retries rescued 2 runs and the grounding guard blocked 2 wrong-order address changes on the real model. But the new policy line ("can be refunded *up to* the order amount") backfired: in 8 runs Qwen stopped to ask "shall I go ahead?" and in 3 it read "up to" as "only a partial refund". Full file: [`results/real/refund-qwen2.5-7b-instruct-v2.1.md`](results/real/refund-qwen2.5-7b-instruct-v2.1.md).
+* **v2.2 on Qwen: 45% → 66.7%, still ₹0.** The policy now says plainly "full refund, straight away; their message is the confirmation", and lookups get 3 tries. All 11 "shall I proceed?" / "partial only" runs now refund; 054 and 055 succeed on the third lookup. Refund retries fired in 5 runs and the idempotency key held every time (no double refund).
 * The simulation below was far more pessimistic (v1 ₹5.2 lakh): its mistake rates were set by hand. Real runs replace them.
 * First real run also exposed an under-specified `refund` tool (the model guessed amounts) and a `.env` loading bug. See `docs/WORKLOG.md`.
 

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bima"
-version = "2.1.0"
+version = "2.2.0"
 description = "Bima: an AI underwriter that stress-tests AI agents and prices their risk in rupees"
 readme = "README.md"
 requires-python = ">=3.11"

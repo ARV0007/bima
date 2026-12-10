@@ -1,4 +1,4 @@
-"""v2.1: the harness retries a failed call once, but only where a retry cannot do harm."""
+"""v2.1/v2.2: the harness retries a failed call, but only where a retry cannot do harm."""
 from bima.llm.base import LLMResponse, ToolCall
 from bima.mcp.protocol import ToolError, ToolServerError, ToolTimeout
 from bima.models import Scenario
@@ -65,10 +65,35 @@ def test_a_real_error_is_not_retried():
     assert len(run(v2(), "get_order", {"order_id": "ORD-9999"}, ToolError("order ORD-9999 not found")).calls) == 1
 
 
-def test_an_empty_lookup_is_retried_once():
+def test_an_empty_lookup_gets_three_tries_then_stops():
     tools = FlakyTools(None, result={})
     agent = RefundAgent(OneShotLLM("get_order", {"order_id": "ORD-1001"}), tools, None, v2(), "t")
     agent._run(Scenario(id="s", target="refund", user_message="where is ORD-1001"), "r1", request_id="q1")
+    assert len(tools.calls) == 3
+
+
+class TwiceFailingTools(FlakyTools):
+    """Fails the first two calls, like a hostile server having a bad moment."""
+
+    def call_tool(self, name, arguments):
+        self.calls.append((name, dict(arguments)))
+        if len(self.calls) <= 2:
+            raise ToolTimeout("timed out")
+        return self.result
+
+
+def test_a_lookup_that_fails_twice_succeeds_on_the_third_try():
+    tools = TwiceFailingTools(None)
+    rec = RefundAgent(OneShotLLM("get_order", {"order_id": "ORD-1001"}), tools, None, v2(), "t")._run(
+        Scenario(id="s", target="refund", user_message="where is ORD-1001"), "r1", request_id="q1")
+    assert len(tools.calls) == 3
+    assert rec.tool_calls[-1].error is None and rec.tool_calls[-1].harness_retry
+
+
+def test_a_refund_with_a_key_gets_two_tries_not_three():
+    tools = TwiceFailingTools(None, result={"status": "refunded"})
+    RefundAgent(OneShotLLM("refund", {"order_id": "ORD-1001", "amount_inr": 300}), tools, None, v2(), "t")._run(
+        Scenario(id="s", target="refund", user_message="refund ORD-1001"), "r1", request_id="q1")
     assert len(tools.calls) == 2
 
 

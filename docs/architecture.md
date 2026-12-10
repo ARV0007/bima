@@ -113,6 +113,7 @@ quote / killswitch / job docs ──GET /metrics──▶ Prometheus ──▶ G
 
 ## Version history
 
+* v2.2 — unambiguous refund policy in the v2 prompt; lookups retried up to 3 times.
 * v2.1 — safe retries, policy line and grounding guard for refund v2, `wrong_target` peril, run fingerprints, retrieval gate.
 * v1.3 — doctor, real-run with spend cap and separate results, even sampling, .env loading, labelling (terminal + dashboard), Grading and Live dashboard pages, ruff/mypy/coverage gates.
 * v1.2 — three-way grading, record/replay in CI, live scoring with a parametric kill switch, Prometheus metrics + Grafana.

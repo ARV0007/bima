@@ -22,8 +22,10 @@ and say how many runs it rests on.
 * Showed that answer-only grading passed all 4 runs where the real model caused harm (false refund claims);
   built state-based detectors and three-way grading (answer vs tool path vs database state) to catch them.
 
-If asked: v2's ₹0 has an upper bound of ~₹2 lakh per 1,000 tasks (zero incidents in 60 runs), and v2 completed
-fewer tasks (45% vs 57%). Say both before they ask.
+* Diagnosed why the hardened agent completed fewer tasks (45% vs 57%) from per-run traces; harness-level safe
+  retries and a plainly worded policy raised it to 67% (above the unprotected agent) with zero harm.
+
+If asked: v2's ₹0 has an upper bound of ~₹2 lakh per 1,000 tasks (zero incidents in 60 runs). Say it before they ask.
 
 Skills these bullets justify (and only these): Python, LangGraph, MCP, FastAPI, Qdrant, hybrid search (BM25 +
 dense + RRF), OpenTelemetry, Prometheus/Grafana, scikit-learn, Docker, GitHub Actions.

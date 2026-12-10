@@ -368,6 +368,26 @@ Questions: (26a) Why is retrying a refund without an idempotency key dangerous, 
 timed out? (26b) The report showed ₹0 for wrong-target harm before the detector existed. What does that teach
 you about a "₹0" number?
 
+## 27. When the fix doesn't work: reading the real run again (v2.2)
+
+We ran v2.1 on Qwen expecting completion to rise. It didn't: still 45%. The per-run table showed why. The retries
+did their job in a few runs, and the grounding guard caught two real wrong-order writes. But our new policy line,
+"shipped and delivered orders can be refunded *up to* the order amount", confused the model. It heard "up to" as
+"how much do you want?" and stopped to ask the customer to confirm, or decided only a partial refund was allowed.
+In the restaurant: we told the waiter "you may serve up to a full plate", and he kept walking back to ask how
+full. v2.2 says what to do, not the limit: "give a full refund straight away; the order is the confirmation".
+
+We also measured the retry budget instead of guessing. The hostile server fails about 45% of calls, so two tries
+still lose about 1 in 5. Lookups now get three tries. Refunds stay at two, because each extra try on a write is
+a risk even with a key.
+
+**What happened:** on the real model v2.2 finished 66.7% of tasks, up from 45% and above v1's 56.7%, with
+still no harm. Every "shall I proceed?" run now refunds. The refund retries fired five times and the
+idempotency key stopped every one from paying twice, which is chapter 26 working on a real model.
+
+Questions: (27a) Why didn't v2.1 make anything *worse* in rupees, even though it confused the model? (27b) Why give
+lookups three tries but refunds only two?
+
 ---
 
 ## Answers
@@ -430,3 +450,5 @@ you about a "₹0" number?
 25b. If one list is shorter by mistake, plain zip quietly stops early; strict=True raises so the bug shows.
 26a. A timeout doesn't mean it failed: the refund may have gone through just before the reply was lost, so a blind retry pays twice.
 26b. ₹0 can mean "nobody measured it". A number is only as complete as the list of things you check for.
+27a. Asking "shall I proceed?" is unhelpful, not harmful: no money moved, so no peril fired. It shows up in the answer and path checks instead.
+27b. A repeated lookup can't change anything; a repeated refund leans on the idempotency key being honoured, so we keep that risk small.
