@@ -7,10 +7,10 @@ jobs:
   test-and-gate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: {python-version: "3.12", cache: pip}
-      - run: pip install -e ".[dev]" langgraph-checkpoint-sqlite
+      - run: pip install -e ".[dev,dashboard]" langgraph-checkpoint-sqlite
       - name: Lint (pyflakes, bugbear, import order, modern syntax)
         run: ruff check src tests
       - name: Type check
@@ -23,6 +23,6 @@ jobs:
         run: bima gate --baseline results/baseline.json --max-increase 0.20
       - name: Replay recorded real-model runs, if any (free, deterministic; a changed prompt fails)
         run: |
-          if [ -d cassettes ]; then
-            BIMA_LLM_MODE=openai BIMA_CASSETTE_MODE=replay bima compare --target refund --max-runs 60 --cassette cassettes
+          if [ -f cassettes/local.json ]; then
+            BIMA_CASSETTE_MODE=replay bima real-run --mode openai --max-runs 60 --cassette cassettes
           fi
