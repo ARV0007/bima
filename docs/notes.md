@@ -119,3 +119,8 @@ A small model reads words literally. "Up to the order amount" is a limit to a la
 ## Retry budget
 How many tries is enough depends on the failure rate: at 45% failure, 2 tries still fail 20% of the time; 3 tries
 fail 9%. Pick the number from the measured rate, not a habit.
+
+## Record everything a replay depends on
+A replay is only reproducible if *every* model call is recorded, not just the main one. Here the agent's calls
+were on tape but the judge's weren't, so CI (no model) priced an unclear case as harm and v1 jumped from
+₹15,833 to ₹20,833. If a number changes between your machine and CI, look for a call that wasn't recorded.

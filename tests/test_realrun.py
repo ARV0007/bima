@@ -88,3 +88,19 @@ def test_cli_reads_dotenv_before_choosing_the_mode(tmp_path):
     assert res.returncode == 1 and "STOPPED: no model provider is usable" in out   # tried the real model
     assert "Traceback" not in out and "offline simulation" not in out
     assert not (tmp_path / "results/real/refund-simulated.md").exists()
+
+
+def test_the_judge_is_recorded_and_replayed_with_the_runs(monkeypatch):
+    """Without this, a replay in CI (no model) left unclear findings unresolved and priced them as harm:
+    v1 came out at Rs 20,833 in replay but Rs 15,833 on the Mac."""
+    import bima.lab.factory as factory
+    from bima.adjuster.adjuster import default_adjuster
+    seen = {}
+    real = factory.make_gateway
+
+    def spy(*a, **k):
+        seen.update(k)
+        return real(*a, **{**k, "mode": "scripted"})
+    monkeypatch.setattr(factory, "make_gateway", spy)
+    default_adjuster(mode="openai", cassette="cassettes")
+    assert seen["cassette"] == "cassettes"

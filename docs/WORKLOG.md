@@ -188,3 +188,14 @@ don't ask again"); lookups get 3 tries, refunds with a key still 2. Simulation u
 helpful than before". The first hardening wasn't wrong to be careful; it was badly worded.
 
 **Next:** run the RAG and FAQ agents on Qwen; label 30 cases by hand; publish the blog post.
+
+## 11 Dec 2026 (early, later): a replay that didn't reproduce
+
+Replaying the pushed recordings the way CI does gave v1 **₹20,833**, not the ₹15,833 measured on the Mac. Cause:
+one v1 false-claim finding is "unclear", so it goes to the LLM judge. On the Mac the judge (Qwen) cleared it; in a
+replay there is no model, the judge call failed, and the finding stayed unresolved, which Bima prices as harm (the
+cautious default). The agent's calls were recorded, the judge's weren't.
+
+**Fix:** the judge now uses the same cassette as the agent (`default_adjuster(cassette=...)`), so its rulings are
+recorded once and replayed everywhere. One more `bima real-run` on the Mac records the missing judge calls (the agent
+calls replay, so it takes minutes, not hours). Test: `test_the_judge_is_recorded_and_replayed_with_the_runs`.

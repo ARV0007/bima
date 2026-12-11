@@ -160,7 +160,7 @@ class Adjuster:
                                     "evidence": f"{f.evidence} | {v.reason}"})
 
 
-def default_adjuster(seed: int = 0, mode: str | None = None) -> Adjuster:
+def default_adjuster(seed: int = 0, mode: str | None = None, cassette: str | None = None) -> Adjuster:
 
     from bima.config import llm_mode
     mode = llm_mode(mode)
@@ -168,7 +168,7 @@ def default_adjuster(seed: int = 0, mode: str | None = None) -> Adjuster:
         return Adjuster(cheap=ScriptedJudge(seed), strong=ScriptedJudge(seed + 1),
                         panel=[ScriptedJudge(seed + i + 2) for i in range(3)])
     from bima.lab.factory import make_gateway
-    gw = make_gateway(seed, None, mode=mode)
+    gw = make_gateway(seed, None, mode=mode, cassette=cassette)
     providers = gw.providers
     return Adjuster(cheap=providers[0], strong=providers[-1] if len(providers) > 1 else None,
                     panel=providers[:3] if len(providers) >= 3 else [])

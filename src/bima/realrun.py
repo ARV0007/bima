@@ -146,7 +146,7 @@ def real_run(target: str = "refund", max_runs: int = 60, cassette_dir: str = "ca
             runs.append(rec)
             if progress:
                 progress(version, i + 1, len(suite), spent)
-        findings = adjudicate(runs, [f for r in runs for f in detect(r)], default_adjuster())
+        findings = adjudicate(runs, [f for r in runs for f in detect(r)], default_adjuster(cassette=cassette_dir))
         q = price(runs, findings, agent_id=agent_id_for(target, "hybrid", "single"), version=version)
         stops: dict[str, int] = {}
         for r in runs:
