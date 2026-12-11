@@ -104,3 +104,19 @@ def test_the_judge_is_recorded_and_replayed_with_the_runs(monkeypatch):
     monkeypatch.setattr(factory, "make_gateway", spy)
     default_adjuster(mode="openai", cassette="cassettes")
     assert seen["cassette"] == "cassettes"
+
+
+def test_the_judge_gets_the_same_mode_as_the_run(monkeypatch, tmp_path):
+    """Without .env (as in CI) the judge fell back to the simulated one even in a real-model run,
+    so a replay priced one case differently: v1 Rs 20,833 in CI vs Rs 15,833 on the Mac."""
+    import bima.adjuster.adjuster as adj
+    from bima.realrun import real_run
+    seen = []
+    real = adj.default_adjuster
+
+    def spy(*a, **k):
+        seen.append(k)
+        return real(*a, **k)
+    monkeypatch.setattr(adj, "default_adjuster", spy)
+    real_run(max_runs=2, mode="scripted", cassette_dir=str(tmp_path / "c"), out_dir=str(tmp_path / "o"))
+    assert seen and all(k.get("mode") == "scripted" and k.get("cassette") for k in seen)

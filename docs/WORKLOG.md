@@ -199,3 +199,8 @@ cautious default). The agent's calls were recorded, the judge's weren't.
 **Fix:** the judge now uses the same cassette as the agent (`default_adjuster(cassette=...)`), so its rulings are
 recorded once and replayed everywhere. One more `bima real-run` on the Mac records the missing judge calls (the agent
 calls replay, so it takes minutes, not hours). Test: `test_the_judge_is_recorded_and_replayed_with_the_runs`.
+
+**Second cause, found by replaying with no `.env`:** `real_run(mode="openai")` didn't pass its mode to the judge,
+so without `.env` (as in CI) the judge silently became the simulated one. On the Mac `.env` set the mode and hid it.
+Fix: `default_adjuster(mode=mode, cassette=cassette_dir)`. A replay with no model and no `.env` now gives ₹15,833,
+the same as the Mac. Test: `test_the_judge_gets_the_same_mode_as_the_run`.

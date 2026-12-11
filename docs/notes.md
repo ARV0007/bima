@@ -124,3 +124,4 @@ fail 9%. Pick the number from the measured rate, not a habit.
 A replay is only reproducible if *every* model call is recorded, not just the main one. Here the agent's calls
 were on tape but the judge's weren't, so CI (no model) priced an unclear case as harm and v1 jumped from
 ₹15,833 to ₹20,833. If a number changes between your machine and CI, look for a call that wasn't recorded.
+Test a replay the way CI runs it: no `.env`, no model. Settings that only your machine has can hide a bug.
