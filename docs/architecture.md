@@ -111,7 +111,20 @@ quote / killswitch / job docs ──GET /metrics──▶ Prometheus ──▶ G
 | Run fingerprint | `lab/runner.py` `run_fingerprint()` | hash of code, config and scenario; stale saved runs are re-run |
 | Retrieval gate | `bima eval-retrieval --fail-under --enforce` | CI fails if hybrid recall drops below 1.0 |
 
+## Additions in v2.3
+
+| Component | Where | Notes |
+| --- | --- | --- |
+| Per-run evidence | `realrun.py` `per_run_entry()` | each run keeps its question, answer (400 chars) and every harm with its reason and who decided it |
+| Model leaderboard | `leaderboard.py`, `bima leaderboard` | all `results/real/*.json` side by side; ranks only runs on the same scenarios; never mixes in simulated runs; `real-run` refreshes it |
+| Demo export | `leaderboard.py` `demo_data()`, `bima export-demo` | `results/demo-data.json`: questions, answers, reasons, severities; no prompts, no keys |
+| Replay page | site repo `demos/bima/` | static HTML + data.json; recomputes expected loss in the browser when a cost slider moves |
+| Negation-aware claim check | `detectors/__init__.py` `claims_success()` | "refund could not be processed" is no longer a success claim; `AMBIGUOUS_CLAIM_RE` needs "I've/has been requested" |
+| CI | `.github/workflows/ci.yml` | replays all three real runs (refund, rag, faq) and rebuilds the leaderboard |
+
 ## Version history
+
+* v2.3 — model leaderboard, demo export and public replay page; negation-aware false-claim check (real refund v1 ₹15,833 → ₹5,833).
 
 * v2.2 — unambiguous refund policy in the v2 prompt; lookups retried up to 3 times.
 * v2.1 — safe retries, policy line and grounding guard for refund v2, `wrong_target` peril, run fingerprints, retrieval gate.

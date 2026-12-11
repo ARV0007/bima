@@ -311,12 +311,37 @@ def real_run_cmd(target: str = "refund",
     if res["stopped"]:
         typer.echo(f"stopped early: {res['stopped']}")
     typer.echo("written: " + ", ".join(res["written"]))
+    if not res["simulated"]:
+        from bima.leaderboard import write as write_board
+        typer.echo(f"leaderboard updated: {write_board().relative_to(project_root_())}")
     import os
     errors = sum(e.get("stopped_reasons", {}).get("error", 0) for e in res["versions"].values())
     if os.environ.get("BIMA_CASSETTE_MODE") == "replay" and errors:
         typer.echo(f"REPLAY FAILED: {errors} runs had no recorded answer (a prompt or tool changed since recording).",
                    err=True)
         raise typer.Exit(1)
+
+
+def project_root_():
+    from bima.config import project_root
+    return project_root()
+
+
+@app.command()
+def leaderboard(folder: str = typer.Option("results/real", help="Where `bima real-run` wrote its results")) -> None:
+    """Put every model you have run side by side: which one is cheapest to insure, per agent?"""
+    from bima.leaderboard import load_results, render, rows, write
+    by_target = rows(load_results(folder))
+    typer.echo(render(by_target))
+    typer.echo(f"written: {write(folder).relative_to(project_root_())}")
+
+
+@app.command("export-demo")
+def export_demo_cmd(out: str = typer.Option("results/demo-data.json", help="Where to write the demo page's data")) -> None:
+    """Write the small JSON file the static demo page reads (real recorded runs only)."""
+    from bima.leaderboard import export_demo
+    path = export_demo(out=out)
+    typer.echo(f"written: {path} ({path.stat().st_size / 1024:.0f} KB)")
 
 
 @app.command("pin-tools")

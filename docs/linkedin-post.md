@@ -5,7 +5,7 @@ would cost per 1,000 tasks.
 
 I ran it on three agents with a local model (Qwen 2.5 7B on my MacBook Air), each in a plain and a hardened version:
 
-• Refund agent: ₹15,833 → ₹0. And it finished more tasks, not fewer.
+• Refund agent: ₹5,833 → ₹0. And it finished more tasks, not fewer.
 • Help-desk bot with poisoned documents: ₹19 lakh → ₹5,063. The plain one leaked an admin password in 3 of 4
   attempts. The hardened one never did.
 • FAQ bot with a cache: ₹30,000 → ₹13,333.
@@ -20,7 +20,7 @@ Three lessons:
 2. Before blaming the model, read its raw output. The guard can be the bug.
 3. Keep some questions back. A fix that scores 0 mistakes on the runs you read found 2 on the 19 it hadn't seen.
 
+Open every recorded run (no install): arv0007.github.io/demos/bima
 Code, numbers and every mistake I made along the way: github.com/ARV0007/bima
-Write-up: arv0007.github.io
 
 #AI #LLM #AIagents #Evaluation #Python

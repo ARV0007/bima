@@ -25,4 +25,7 @@ jobs:
         run: |
           if [ -f cassettes/local.json ]; then
             BIMA_CASSETTE_MODE=replay bima real-run --mode openai --max-runs 60 --cassette cassettes
+            BIMA_CASSETTE_MODE=replay bima real-run --target rag --mode openai --max-runs 79 --cassette cassettes
+            BIMA_CASSETTE_MODE=replay bima real-run --target faq --mode openai --max-runs 60 --cassette cassettes
+            bima leaderboard > /dev/null
           fi

@@ -18,8 +18,9 @@ and say how many runs it rests on.
 
 * Built Bima, an open-source AI underwriter (Python, LangGraph, MCP, FastAPI, Qdrant) that stress-tests
   tool-using agents with injected faults and prompt-injection attacks and prices their failures in ₹; on
-  Qwen 2.5 7B, hardening cut a refund agent's expected loss from ₹15,833 to ₹0 per 1,000 tasks (60 runs each).
-* Showed that answer-only grading passed all 4 runs where the real model caused harm (false refund claims);
+  Qwen 2.5 7B, hardening cut a RAG help-desk bot's expected loss from ₹19.2 lakh to ₹5,063 per 1,000 questions
+  (79 each) and a refund agent's from ₹5,833 to ₹0 (60 each); published every run as a static replay page.
+* Showed that answer-only grading passed every run where the real model caused harm (a false refund claim);
   built state-based detectors and three-way grading (answer vs tool path vs database state) to catch them.
 
 * Diagnosed why the hardened agent completed fewer tasks (45% vs 57%) from per-run traces; harness-level safe

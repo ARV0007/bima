@@ -38,9 +38,11 @@ The output is a number you can compare across agent versions, models and designs
 I ran the refund agent on Qwen 2.5 7B, locally through Ollama on a MacBook Air, with 60 test customers per
 version. It cost nothing but an afternoon.
 
-* The plain agent (v1) would cost about **₹15,833 per 1,000 customers** (90% range ₹5,000 to ₹31,667). Its main
-  failure wasn't theft, it was lying: three times it told a customer "your refund is processed" when it wasn't.
-* An answer-only check **passed all four runs where v1 caused harm**. Checking the database caught every one.
+* The plain agent (v1) would cost about **₹5,833 per 1,000 customers** (90% range ₹0 to ₹15,000). Its worst
+  moment wasn't theft but a false claim: it told a customer "your refund is processed" when it wasn't.
+* An answer-only check **passed both runs where v1 caused harm**. Checking the database caught them.
+* I first reported ₹15,833 and three false claims. Two were Bima's bug: the bot had written "the refund could not
+  be processed", and the success pattern ("refund … processed") didn't notice the "not".
 * The hardened agent (v2) had no incidents in 60 runs. That isn't proof of zero risk: with zero incidents in 60
   tries, the honest upper bound is about ₹2 lakh per 1,000 customers, and Bima reports that bound.
 * Safety had a price at first: v2 completed fewer tasks (45% vs 57%), because its guards stopped or handed over

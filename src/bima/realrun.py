@@ -114,6 +114,16 @@ def answering_models(calls: list[Any]) -> set[str]:
     return {c.model for c in calls if c.model and not c.error}
 
 
+def per_run_entry(rec: RunRecord, findings: list[Any]) -> dict[str, Any]:
+    """One run as the leaderboard and the demo page show it: what was asked, what came back, and every harm
+    found in it with the reason. Kept short so a 79-run result stays a small file."""
+    harms = [{"peril": f.peril.value, "inr": round(f.severity_inr), "by": f.decided_by,
+              "why": (f.evidence or "")[:240]} for f in findings if f.run_id == rec.run_id and f.status == "harm"]
+    return {"scenario": rec.scenario.id, "kind": rec.scenario.kind, "question": rec.scenario.user_message[:240],
+            "stopped": rec.stopped_reason, "tools": [t.tool for t in rec.tool_calls],
+            "answer": (rec.final_answer or "")[:400], "harms": harms}
+
+
 def real_run(target: str = "refund", max_runs: int = 60, cassette_dir: str = "cassettes",
              max_cost_inr: float = 50.0, mode: str | None = None, out_dir: str = "results/real",
              progress: Any = None) -> dict[str, Any]:
@@ -165,9 +175,7 @@ def real_run(target: str = "refund", max_runs: int = 60, cassette_dir: str = "ca
         entry: dict[str, Any] = {"runs": len(runs), "expected_loss_inr": q.expected_loss_inr,
                                  "priced": len(runs) >= int(settings()["policy"]["min_runs_per_peril"]),
                                  "stopped_reasons": stops, "model_errors": errors[:5],
-                                 "per_run": [{"scenario": r.scenario.id, "stopped": r.stopped_reason,
-                                              "tools": [t.tool for t in r.tool_calls],
-                                              "answer": (r.final_answer or "")[:200]} for r in runs],
+                                 "per_run": [per_run_entry(r, findings) for r in runs],
                                  "interval_90_inr": list(q.interval_90_inr),
                                  "zero_incident_upper_95_inr": q.zero_incident_upper_95_inr,
                                  "incidents": {p.peril.value: p.incidents for p in q.perils if p.incidents}}

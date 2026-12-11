@@ -153,6 +153,20 @@ say in the result if more than one did.
 Record/replay keyed only on the prompt will happily replay model A's answer when you ask model B. Put the model in
 the key, or a comparison between models compares one model with itself.
 
+## A pattern match doesn't read "not"
+A regex like `refund … processed` matches "the refund could not be processed" just as happily as "the refund was
+processed". Any check that looks for words of success needs a test with the same words and a "not" in them. Here
+2 of 3 "false claims" were the bot honestly reporting a failure.
+
+## Publishing the evidence makes you read it
+Building a page that shows every flagged run, with its answer, made me read all of them once more, and that found
+the bug above. If a number is going in front of other people, put the evidence behind it in front of them too:
+you will check it more carefully than a total in a table.
+
+## Compare models fairly
+Rank models only on the same questions, never mix a simulation into a table of real models, and when two 90% ranges
+overlap, say the gap isn't proven yet. A leaderboard that crowns a winner on noise teaches people the wrong lesson.
+
 ## Resetting a baseline
 A regression gate compares today's number with a saved one. If you make the *measurement* stricter, the number
 rises with no change to the agent. Then reset the baseline in the same commit and write down why. If the agent

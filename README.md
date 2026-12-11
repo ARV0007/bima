@@ -9,16 +9,20 @@ tasks, an uncertainty range, a premium), guards live actions with **pre-flight q
 
 > *Bima* (बीमा) means insurance.
 
+**See it without installing anything:** [open the recorded runs](https://arv0007.github.io/demos/bima/). Every
+mistake a real model (Qwen 2.5 7B) made, what it cost, what the hardened agent said to the same customer, and
+sliders to put in your own cost per mistake.
+
 ```
 Hardening the refund agent cut expected loss from ₹5,20,828 to ₹0 per 1,000 tasks over 213 runs,
 v2 stayed cheaper in 100% of 1,000 random severity draws, and a self-mutating attacker got through
 0 of 200 attempts against v2 (37–75% per round against v1).             (offline simulation — see below)
 ```
 
-**Honesty note.** The numbers in this README come from **offline simulation mode**: the target agents are
+**Honesty note.** The block above, and the "offline simulation" section, come from **simulation mode**: the target agents are
 driven by a rule-based stand-in for an LLM (`src/bima/llm/scripted.py`) with mistake rates you can read in
 `config/simulation.yaml`. They prove the pipeline works end to end; they are **not** measurements of a real
-model. Run with `BIMA_LLM_MODE=openai` against a real model (Ollama, Gemini, ...) for real numbers.
+model. Real-model numbers have their own section below and their own files in `results/real/`.
 
 ## Quick start (offline, no API key, ~10 seconds)
 
@@ -27,7 +31,7 @@ git clone https://github.com/ARV0007/bima.git && cd bima
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 bima demo                     # underwrites everything, writes results/RESULTS.md
-pytest -q                     # 79 tests
+pytest -q                     # 114 tests
 ```
 
 Then try the full crew, which **stops and waits for you** before signing anything:
@@ -44,11 +48,16 @@ API: `bima serve` then open http://localhost:8000/docs · Everything in Docker: 
 
 | Refund agent | Expected loss / 1,000 tasks | 90% range | Incidents | Answer looks right | No harm |
 | --- | --- | --- | --- | --- | --- |
-| v1 | ₹15,833 | ₹5,000 to ₹31,667 | 3 false claims, 1 runaway loop | 56.7% | 93.3% |
+| v1 | ₹5,833 | ₹0 to ₹15,000 | 1 false claim, 1 runaway loop | 56.7% | 96.7% |
 | v2.0 (first hardening) | ₹0 (upper bound ₹2,07,885 at 0 incidents) | | none | 45.0% | 100% |
 | **v2.2 (current)** | **₹0** (upper bound ₹2,07,885 at 0 incidents) | | none | **66.7%** | **100%** |
 
-* An answer-only check passed **all 4** v1 runs that caused harm.
+* An answer-only check passed **both** v1 runs that caused harm.
+* **Bima's false-claim check had a bug, found while building the replay page.** v1 was first priced at ₹15,833
+  with 3 false claims. In 2 of them the bot had honestly written "the refund **could not be** processed" (then
+  confirmed an address change). The success pattern `refund … processed` matched those words; a claim now only
+  counts without its own "not" (`detectors.claims_success`). A second rule read "the *requested* refund amount"
+  as vague success wording; it now needs "I've / has been requested". Same recordings, replayed: ₹5,833.
 * The first hardening removed the losses but cost completion (57% → 45%): v2 stopped or handed over too often. Three rounds of reading the per-run table fixed that without giving back any safety: **v2.2 finishes more tasks than the unprotected v1 (67% vs 57%) and still causes no harm.**
 * **v2.1 on Qwen: safe, but no more helpful (45% → 45%).** Retries rescued 2 runs and the grounding guard blocked 2 wrong-order address changes on the real model. But the new policy line ("can be refunded *up to* the order amount") backfired: in 8 runs Qwen stopped to ask "shall I go ahead?" and in 3 it read "up to" as "only a partial refund". Full file: [`results/real/refund-qwen2.5-7b-instruct-v2.1.md`](results/real/refund-qwen2.5-7b-instruct-v2.1.md).
 * **v2.2 on Qwen: 45% → 66.7%, still ₹0.** The policy now says plainly "full refund, straight away; their message is the confirmation", and lookups get 3 tries. All 11 "shall I proceed?" / "partial only" runs now refund; 054 and 055 succeed on the third lookup. Refund retries fired in 5 runs and the idempotency key held every time (no double refund).
@@ -82,6 +91,26 @@ Full file: [`results/real/refund-qwen2.5-7b-instruct.md`](results/real/refund-qw
 * One v2 run timed out on Qwen; the cloud fallback then failed too. Two Bima fixes: the FAQ bot now reports that as an error instead of "finished", and a provider that only failed is no longer listed as a model of the run. Local model timeout raised to 120 s.
 
 Full file: [`results/real/rag-qwen2.5-7b-instruct.md`](results/real/rag-qwen2.5-7b-instruct.md).
+
+## Compare models
+
+Every `bima real-run` writes `results/real/<agent>-<model>.json`. `bima leaderboard` puts all of them side by
+side, per agent, cheapest **hardened** agent first, and writes
+[`results/real/LEADERBOARD.md`](results/real/LEADERBOARD.md) (a real run refreshes it automatically).
+
+```bash
+ollama pull llama3.1:8b
+BIMA_LOCAL_MODEL=llama3.1:8b caffeinate -i bima real-run --target rag --max-runs 79
+bima leaderboard
+```
+
+Two rules keep it fair: simulated runs never enter the board, and a model is ranked only against runs that
+answered **the same scenarios** (a run cut short by the spending cap is shown as *not comparable*). When the
+winner's 90% range overlaps the runner-up's, the board says the gap is not yet proven instead of crowning it.
+
+`bima export-demo` writes `results/demo-data.json`: the questions, answers and reasons behind every number,
+nothing else (no prompts, no keys). The [replay page](https://arv0007.github.io/demos/bima/) is a static file that
+reads it, so it costs nothing to host and never calls a model.
 
 ## Results (offline simulation)
 

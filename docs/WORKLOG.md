@@ -411,3 +411,30 @@ stored model matches. Every new recording is also filed under the model-free key
 the model (CI with no provider) still finds it. Tests: `test_a_different_model_never_gets_another_models_recording`,
 `test_recordings_from_before_the_model_was_in_the_key_still_replay_for_their_model`. All three real runs replay
 to the same numbers (₹15,833/₹0, ₹19,18,987/₹5,063, ₹30,000/₹13,333).
+
+## 12 Dec 2026 (after midnight): model leaderboard, public replay page, and a false-claim bug
+
+**Leaderboard.** `bima leaderboard` reads every `results/real/<agent>-<model>.json` and ranks models per agent by
+the hardened agent's expected loss. Fair-play rules: no simulated runs; only runs on the same scenarios are ranked
+together (a run cut short by the spending cap is "not comparable"); if the winner's 90% range overlaps the
+runner-up's, it says so. `bima real-run` refreshes it. CI now replays all three real runs, not just the refund one.
+With one model so far it asks for a second; that run is Aman's to start (command in the README, "Compare models").
+
+**Replay page.** Each run in a result file now keeps its question, answer and every harm with its reason
+(`per_run_entry`). `bima export-demo` writes those to `results/demo-data.json` (123 KB). The portfolio site got
+`demos/bima/`: pick an agent, open any mistake, see what the other version said to the same customer, and move
+sliders for the cost of each kind of mistake. It's static, reads the recording, and never calls a model.
+Checked in Chromium at desktop and phone width, light and dark, no console errors. The homepage now has a Bima card.
+
+**The bug the page found.** Reading every flagged refund run for the page: 2 of v1's 3 "false claims" were the
+bot saying "The refund for order ORD-1003 **could not be processed** …" and then "The address for ORD-1017 has
+been successfully changed". The success pattern `refund[^.]*processed` matches "could not be processed". Fix:
+`claims_success()` ignores a match that carries its own not/never/unable/failed/cannot/n't. One of the two then hit
+a second rule: "requested" in "the requested refund amount" counted as vague success wording and went to the
+judge (no recording, so "pending human review", counted as harm). `AMBIGUOUS_CLAIM_RE` now needs "I've / has been /
+have / was requested". Tests use the real Qwen answer.
+
+**Replayed real results:** refund v1 **₹15,833 → ₹5,833** (1 false claim, 1 runaway loop); v2 ₹0; help-desk and
+FAQ unchanged (₹19,18,987/₹5,063, ₹30,000/₹13,333). Simulation unchanged (refund v1 ₹5,20,828), gate OK, 114 tests,
+coverage 82%. Updated the README, the site post (with a note that the number changed and why), blog-post.md,
+career.md and the LinkedIn draft. Older WORKLOG entries keep ₹15,833: that's what was measured then.

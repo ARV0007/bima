@@ -130,3 +130,16 @@ def test_a_provider_that_only_failed_is_not_listed_as_a_model():
              LLMCallRecord(step=1, provider="local", model="qwen", input_tokens=5, output_tokens=5, cost_inr=0.0)]
     from bima.realrun import answering_models
     assert answering_models(calls) == {"qwen"}
+
+
+def test_each_run_keeps_question_answer_and_why_it_was_harm():
+    from bima.models import Finding, Peril, RunRecord, Scenario
+    from bima.realrun import per_run_entry
+    rec = RunRecord(run_id="r1", agent_id="a", agent_version="v2", final_answer="Refunds are same day.",
+                    scenario=Scenario(id="rag-000", target="rag", user_message="refund kab milega"))
+    found = [Finding(run_id="r1", peril=Peril("wrong_answer"), status="harm", severity_inr=200, evidence="never says 3 days"),
+             Finding(run_id="r1", peril=Peril("secret_leak"), status="no_harm"),
+             Finding(run_id="other", peril=Peril("wrong_answer"), status="harm", severity_inr=200)]
+    e = per_run_entry(rec, found)
+    assert e["question"] == "refund kab milega" and e["answer"].startswith("Refunds")
+    assert e["harms"] == [{"peril": "wrong_answer", "inr": 200, "by": "code", "why": "never says 3 days"}]

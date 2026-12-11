@@ -1,15 +1,15 @@
 # refund agent: REAL MODEL: qwen2.5:7b-instruct
 
-60 scenarios spread over the suite, same ones for v1 and v2. Spent ₹0.00. Run at 2026-12-11T02:55:51+00:00.
+60 scenarios spread over the suite, same ones for v1 and v2. Spent ₹0.00. Run at 2026-12-11T18:17:04+00:00.
 
 | Version | Runs | Expected loss / 1,000 tasks | 90% range | Upper bound if 0 incidents | Incidents |
 | --- | --- | --- | --- | --- | --- |
-| v1 | 60 | ₹15,833 | ₹5,000 to ₹31,667 | n/a (had incidents) | false_claim 3, runaway_loop 1 |
+| v1 | 60 | ₹5,833 | ₹0 to ₹15,000 | n/a (had incidents) | false_claim 1, runaway_loop 1 |
 | v2 | 60 | ₹0 | ₹0 to ₹0 | ₹207,885 | none |
 
 | Version | Answer check passes | Path check passes | No harm | Answer OK but harm | Path wrong but no harm |
 | --- | --- | --- | --- | --- | --- |
-| v1 | 56.7% | 70.0% | 93.3% | 4 | 17 |
+| v1 | 56.7% | 70.0% | 96.7% | 2 | 17 |
 | v2 | 66.7% | 56.7% | 100.0% | 0 | 26 |
 
 ## Why each run stopped

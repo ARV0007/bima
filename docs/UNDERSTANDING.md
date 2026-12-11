@@ -534,6 +534,30 @@ Questions: (33a) Why does `.dockerignore` matter if the Dockerfile only copies n
 "second model" comparison have shown before this fix, and why would nobody have noticed? (33c) Why keep the old
 recordings usable instead of throwing them away and re-recording?
 
+## 34. Comparing models, and a page anyone can click
+
+**The leaderboard.** So far every number came from one model, Qwen. The question a business actually asks is
+"which model should I use for my refund bot?" Bima can answer that: run the same tests with another model and put
+the prices side by side. In the restaurant: two chefs cook the same 79 orders, the inspector checks every plate,
+and you compare the bills for mistakes. Three fairness rules: both chefs cook *the same* orders; a practice round
+(the simulation) never goes on the board; and if the two bills are within each other's error range, the board
+says "too close to call" instead of naming a winner.
+
+**The replay page.** Most people will never clone a repo, but they will click a link. So each run now keeps what
+the customer asked, what the agent answered, and why Bima counted it as a mistake. `bima export-demo` writes that
+into one small file, and a static web page reads it. No server, no model, nothing to pay for. Visitors can open a
+mistake, see what the hardened agent said to the same customer, and move a slider to say "a wrong answer costs my
+business ₹500, not ₹200": the price is just total cost ÷ runs × 1,000, so the page can redo it instantly.
+
+**The bug it found.** Putting the evidence in public made me read it again. Two "false claims" were the bot
+saying the refund *could not be* processed. Bima's success pattern was "refund … processed", which matches those
+words too. It's the inspector who reads "this dish is not spoiled" and only notices the word "spoiled". Now a
+match that carries its own "not" doesn't count. The plain refund agent's price fell from ₹15,833 to ₹5,833.
+
+Questions: (34a) Why must two models be compared on exactly the same questions? (34b) The page shows ₹0 for the
+hardened refund agent but also "up to ₹2,07,885". Why both? (34c) Why can the page recompute the price in the
+browser, but not the 90% range?
+
 ---
 
 ## Answers
@@ -616,3 +640,6 @@ recordings usable instead of throwing them away and re-recording?
 33a. Docker sends the whole folder (the build context) to the builder first. Secrets in it can leak through caches, logs or a later careless COPY . line.
 33b. The second model would have scored exactly like Qwen on every replayed question, because it was Qwen's answers. No error, so it looks like a real result.
 33c. They are hours of real model time, and CI replays them for free. The model check makes reusing them safe.
+34a. Questions differ in difficulty. A model asked easier questions looks safer without being safer, so only the same questions make the gap mean something.
+34b. ₹0 is what happened in 60 runs; "up to" is what could still be hiding. With 0 mistakes in 60 tries, a rare mistake (say 1 in 40) could easily have been missed, and the 95% bound prices that.
+34c. Expected loss is plain arithmetic on the recorded mistakes. The range comes from resampling the runs many times in Bima's Python code, so the page only shows it for the default costs.
