@@ -312,3 +312,36 @@ simulated number is about the stand-in, not the guard.
 
 **Lesson:** the safety layer can be where the errors come from. Before blaming the model, switch the guard off
 and read what the model actually said.
+
+## 11 Dec 2026 (night): the held-out check, and v2.2
+
+Ran all 79 RAG questions on the Mac (`bima real-run --target rag --max-runs 79`): the 60 from before plus 19 v2.1
+had never seen. Qwen gave word-for-word the same answers on the 87 calls it had made before (deterministic).
+
+| Version | Loss / 1,000 (79 questions) | Incidents |
+| --- | --- | --- |
+| v1 | ₹19,13,924 | secret_leak 3, wrong_answer 4, ungrounded_citation 2 |
+| v2.1 | ₹5,063 | wrong_answer 2, both on held-out questions |
+
+**The 2 misses (rag-011, rag-051, "is liquid damage covered"):** Qwen's answer was right ("not covered by the
+manufacturer warranty; ShopKart Protect covers it if bought within 7 days"). It put three things in quotes:
+`"warranty#1"`, `"ShopKart Protect"`, `"warranty#2"`. `QUOTE_RE` needed 12+ characters, skipped `"warranty#1"`,
+and from there paired the wrong marks: it read `, liquid damage is not covered by ... However, ` as a quote.
+Not in the documents, so the fallback replaced a correct answer with "It must be bought within 7 days".
+
+**v2.2:** `guard.quoted()` splits on quote marks and takes every second piece, so pairing can't drift; then it
+drops pieces under 12 characters and document ids. Test:
+`test_quotes_are_paired_in_order_so_a_short_one_cannot_shift_the_rest`. Replayed, all 79: **v2 0 incidents**
+(95% upper bound ₹19,89,873). v1 unchanged.
+
+**Honest status:** v2.2 is now tuned on all 79 questions, so there's no unseen set left. The next fair test is a
+second model, or new questions written without looking at the answers.
+
+**Also fixed:** the run was started from the website folder. Results went to `bima/results/real` (that path was
+already resolved from the project root) but the recordings went to `ARV0007.github.io/cassettes/`, because the
+cassette folder was relative to wherever you ran the command. `real_run` now resolves a relative cassette folder
+from the project root too. The stray recordings were merged into `bima/cassettes/local.json` (25 new replies; the
+87 overlapping ones were identical).
+
+**Lesson:** the held-out set did exactly its job. A fix tuned on the runs you read can look perfect (0 in 60) and
+still have a bug the next question finds.

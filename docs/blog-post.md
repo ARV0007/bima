@@ -58,7 +58,8 @@ misquotes (Qwen quoted correctly, full stop included; the chunk had lost the ful
 the fact and not just the cited document, the hardened bot went from ₹6,667 to **₹46,667**: it told six
 customers a UPI refund comes "the same day". The twist: Qwen had answered correctly. My own grounding guard read
 a quoted document id as a fake quote and swapped in the wrong sentence. With the guard fixed, the hardened bot
-had no incidents in 60.
+had no incidents in 60. On 19 questions it had never seen, it got 17 right; the 2 misses were the same quote
+checker losing count of quote marks. Fixed, it had no incidents in all 79.
 
 The first real run also humbled my tooling. It looked perfect (₹0 loss) until the grading showed the model was
 barely finishing tasks: it skipped looking up orders and guessed refund amounts, because my `refund` tool never

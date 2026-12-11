@@ -1,6 +1,6 @@
 # Bima results
 
-Generated 2026-12-11T11:39:14+00:00 in **scripted** mode.
+Generated 2026-12-11T12:21:19+00:00 in **scripted** mode.
 
 > Offline simulation: the target agents were driven by a rule-based stand-in for an LLM with the
 > mistake rates in `config/simulation.yaml`. These numbers show the pipeline works end to end;

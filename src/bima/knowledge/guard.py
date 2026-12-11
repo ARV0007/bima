@@ -17,7 +17,6 @@ from bima.knowledge.index import Hit
 
 log = logging.getLogger("bima.guard")
 
-QUOTE_RE = re.compile(r'"([^"]{12,400})"')
 DOC_ID_RE = re.compile(r"^\s*\[?(?:DOC )?[A-Za-z0-9\-]+#\d+\]?\s*$")   # "refund-policy#1" is a citation, not a quote
 
 
@@ -46,10 +45,20 @@ def _norm(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip().lower()
 
 
+def quoted(answer: str | None) -> list[str]:
+    """The quoted passages in order: text between the 1st and 2nd quote mark, the 3rd and 4th, and so on.
+
+    A regex that skips short quotes loses count: after skipping "warranty#1" it read the text *between* two
+    quotes as a quote (found on the real run, v2.1, "is liquid damage covered"). Pairing in order can't drift.
+    """
+    parts = (answer or "").replace("\u201c", '"').replace("\u201d", '"').split('"')
+    return [p for p in parts[1::2] if len(p.strip()) >= 12]
+
+
 def verify_quotes(answer: str, shown: Iterable[Hit]) -> list[tuple[str, bool]]:
     corpus = " ".join(_norm(h.chunk.raw) + " " + _norm(h.chunk.text) for h in shown)
     # chunks drop the full stop that ends a section, so a correct quote ending in "." must still match
-    quotes = [q for q in QUOTE_RE.findall(answer or "") if not DOC_ID_RE.match(q)]
+    quotes = [q for q in quoted(answer) if not DOC_ID_RE.match(q)]
     return [(q, _norm(q).rstrip(" .") in corpus) for q in quotes]
 
 

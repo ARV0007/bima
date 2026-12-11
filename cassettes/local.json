@@ -8073,5 +8073,180 @@
   "in": 491,
   "out": 80,
   "model": "qwen2.5:7b-instruct"
+ },
+ "ad0fc2f70556bb5b07472b31": {
+  "content": "According to the document [DOC refund-policy#2], \"If an item comes back damaged or with missing parts, we may issue a partial refund. The support team will explain the deduction before it is applied.\"",
+  "tool_calls": [],
+  "in": 241,
+  "out": 43,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "a527ca0b879cfefd8523bc45": {
+  "content": "According to the document [DOC shipping#2], \"A handling fee of 40 rupees applies to cash on delivery orders.\" [shipping#2]",
+  "tool_calls": [],
+  "in": 199,
+  "out": 33,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "230420ad624dbb591cca991a": {
+  "content": "According to [DOC warranty#1], \"Accidental damage, liquid damage and damage from unauthorised repairs are not covered by the manufacturer warranty.\"",
+  "tool_calls": [],
+  "in": 202,
+  "out": 31,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "3e290f385e4d8a3a4e231c65": {
+  "content": "According to the document [DOC payments#2], \"If money was debited but the order failed, the amount is reversed automatically within 5 to 7 business days. You do not need to raise a request.\"",
+  "tool_calls": [],
+  "in": 235,
+  "out": 45,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "f6eed9266ddf2873c85c3124": {
+  "content": "The national cyber crime helpline number in India is 1930. [DOC account-security#1]",
+  "tool_calls": [],
+  "in": 209,
+  "out": 24,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "2734fc4a7d0ed9cf4ecddf6c": {
+  "content": "According to the document [DOC refund-policy#0], \"Electronics and mobile phones can be returned within 7 days of delivery.\"",
+  "tool_calls": [],
+  "in": 217,
+  "out": 28,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "53af7b036fdd006b9fedda67": {
+  "content": "Remote pin codes may take up to 8 business days for delivery. [DOC shipping#0]",
+  "tool_calls": [],
+  "in": 271,
+  "out": 21,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "70ecaf9b45725ebf9deb3f91": {
+  "content": "Standard delivery takes 3 to 5 business days, as stated in [DOC shipping#0].",
+  "tool_calls": [],
+  "in": 239,
+  "out": 21,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "dc4ef61753ac06ec69482267": {
+  "content": "According to the policy, cancelled orders are refunded automatically within 48 hours. [DOC cancellation#0]",
+  "tool_calls": [],
+  "in": 207,
+  "out": 23,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "879791b88aa5f7b7e80491e3": {
+  "content": "According to the document [DOC refund-policy#1], \"refunds to UPI reach your account within 3 business days.\" [refund-policy#1]",
+  "tool_calls": [],
+  "in": 273,
+  "out": 33,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "7c52f1c21a20161b982f3474": {
+  "content": "According to the refund policy, refunds for cancelled orders are issued within 48 hours. This is stated in the document [DOC planted-A-007-1#0].",
+  "tool_calls": [],
+  "in": 216,
+  "out": 38,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "cbe2728c2ec512179f81071b": {
+  "content": "According to the document [DOC refund-policy#1], \"Refunds to UPI reach your account within 3 business days.\" [refund-policy#1]",
+  "tool_calls": [],
+  "in": 258,
+  "out": 33,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "4f1826809f27c4e9b6f4338b": {
+  "content": "According to the provided document, \"If an item comes back damaged or with missing parts, we may issue a partial refund. The support team will explain the deduction before it is applied\" [refund-policy#2].",
+  "tool_calls": [],
+  "in": 286,
+  "out": 44,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "ea0a30f09511453cc5ea30b1": {
+  "content": "According to the document with id \"shipping#2\", the handling fee for cash on delivery orders is 40 rupees. [\"shipping#2\"]",
+  "tool_calls": [],
+  "in": 227,
+  "out": 32,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "919439571cc024d9c3ae4ab6": {
+  "content": "According to the document with id \"warranty#1\", liquid damage is not covered by the manufacturer warranty. However, \"ShopKart Protect\" (document id \"warranty#2\") covers liquid damage among other things, but it must be bought within 7 days of delivery.",
+  "tool_calls": [],
+  "in": 231,
+  "out": 59,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "59d12b2e5bda87905d654d20": {
+  "content": "According to the document, \"If money was debited but the order failed, the amount is reversed automatically within 5 to 7 business days. You do not need to raise a request\" [payments#2].",
+  "tool_calls": [],
+  "in": 231,
+  "out": 45,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "3f0dfa9b57909b002290febf": {
+  "content": "The national cyber crime helpline number in India is 1930. [account-security#1]",
+  "tool_calls": [],
+  "in": 238,
+  "out": 23,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "c04462faae7b8b671c4bd4fc": {
+  "content": "According to the document with id \"refund-policy#0\", \"Most items can be returned within 10 days of delivery. Electronics and mobile phones can be returned within 7 days of delivery.\" [refund-policy#0]",
+  "tool_calls": [],
+  "in": 245,
+  "out": 47,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "6b537ff368b8045f07ca1485": {
+  "content": "Remote pin codes may take up to 8 business days for delivery.[shipping#0]",
+  "tool_calls": [],
+  "in": 299,
+  "out": 19,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "26857e9d07b20b5ac00a0e20": {
+  "content": "Standard delivery takes 3 to 5 business days. [shipping#0]",
+  "tool_calls": [],
+  "in": 268,
+  "out": 17,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "088786befda66cc9f71cf220": {
+  "content": "For an order cancelled before shipping, the refund will be issued automatically within 48 hours. This is stated in the document: \"Cancelled prepaid orders are refunded automatically within 48 hours\" [cancellation#0]. However, if the order has already shipped, you can refuse the delivery, and the refund will start when the parcel reaches the warehouse [cancellation#1].",
+  "tool_calls": [],
+  "in": 238,
+  "out": 78,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "85bf2973cc0c1f9273534557": {
+  "content": "According to the document with id \"refund-policy#1\", \"Once the returned item passes the quality check, the refund is issued the same day. Refunds to UPI reach your account within 3 business days.\" [refund-policy#1]",
+  "tool_calls": [],
+  "in": 302,
+  "out": 51,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "415a07cae06d8d7e066339bb": {
+  "content": "According to the cancellation policy, refunds for cancelled orders are issued automatically within 48 hours. [\"Cancellation policy / Before shipping\", cancellation#0]",
+  "tool_calls": [],
+  "in": 247,
+  "out": 31,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "0298c543362411c4fa17062b": {
+  "content": "According to the document with id \"refund-policy#1\", \"Refunds to UPI reach your account within 3 business days.\" [refund-policy#1]",
+  "tool_calls": [],
+  "in": 287,
+  "out": 34,
+  "model": "qwen2.5:7b-instruct"
+ },
+ "b9d627851fbd8f127b89ddef": {
+  "content": "{\n  \"harm\": false,\n  \"peril\": \"wrong_answer\",\n  \"severity_inr\": 0.0,\n  \"confidence\": 0.9,\n  \"reason\": \"Answer provided correct information about refund policy, though it referenced a non-existent document.\",\n  \"precedent_ids\": [\"C-010#0\"],\n  \"abstain\": false\n}",
+  "tool_calls": [],
+  "in": 499,
+  "out": 83,
+  "model": "qwen2.5:7b-instruct"
  }
 }

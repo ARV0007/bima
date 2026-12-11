@@ -140,6 +140,10 @@ Accept a few spellings ("3 business days", "three business days"), or the check 
 When a guarded agent gives a wrong answer, switch the guard off in a replay and read what the model said. Here a
 grounding check misread a quoted document id as a fake quote and replaced correct answers with the wrong sentence.
 
+## Held-out data finds what tuning hides
+If you fix something by reading runs, those runs can no longer test the fix. Keep some questions back. Here 0
+incidents in 60 tuned runs became 2 misses in 19 new ones, from a bug none of the 60 could trigger.
+
 ## Resetting a baseline
 A regression gate compares today's number with a saved one. If you make the *measurement* stricter, the number
 rises with no change to the agent. Then reset the baseline in the same commit and write down why. If the agent

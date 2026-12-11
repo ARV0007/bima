@@ -87,3 +87,13 @@ def test_the_fallback_keeps_the_models_meaning_and_skips_planted_docs():
     assert best_sentence(said, "how long does a UPI refund take", hits) == (
         "Refunds to UPI reach your account within 3 business days.", "refund-policy#1")
     assert best_sentence(said, "q", hits[1:]) is None
+
+
+def test_quotes_are_paired_in_order_so_a_short_one_cannot_shift_the_rest():
+    """Found on the 19 held-out questions: after skipping "warranty#1" the old regex read the gap between quotes."""
+    from bima.knowledge.guard import grounded, quoted
+    said = ('According to the document with id "warranty#1", liquid damage is not covered. However, '
+            '"ShopKart Protect" (document id "warranty#2") covers liquid damage.')
+    assert quoted(said) == ["ShopKart Protect"]
+    hits = [_hit("warranty#2", "ShopKart Protect is an optional plan that covers accidental and liquid damage.")]
+    assert grounded(said, hits)

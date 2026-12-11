@@ -128,6 +128,10 @@ def real_run(target: str = "refund", max_runs: int = 60, cassette_dir: str = "ca
             raise RuntimeError("no model provider is usable: " +
                                "; ".join(f"{c['check']}: {c['detail']} -> {c['fix']}" for c in checks))
     os.environ.setdefault("BIMA_CASSETTE_MODE", "auto")    # replay what exists, record what doesn't
+    # a relative cassette folder means the project's own, like out_dir: running from another folder must not
+    # start an empty recording there (that happened once, from the website folder)
+    if not Path(cassette_dir).is_absolute():
+        cassette_dir = str(project_root() / cassette_dir)
     suite = spread(SUITES[target](), max_runs)
     guard = load_default_guard() if target == "refund" else None
     spent, stopped = 0.0, ""

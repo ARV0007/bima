@@ -466,6 +466,27 @@ Questions: (30a) Why could we measure v2.1 on the real model without running Qwe
 output filter run after the fallback, not before? (30c) Why is "0 incidents in 60" on the runs we tuned on weaker
 evidence than "0 in 60" on fresh runs?
 
+## 31. The held-out test catches one more (v2.2)
+
+Chapter 30 warned that v2.1 was tuned on the same 60 runs it was measured on. So we ran the 19 questions it had
+never seen. It got 17 right. The 2 misses were one question asked twice, "is liquid damage covered", and Qwen's
+answer was good. The quote checker broke it again, in a new way.
+
+Qwen wrote three short things in quotes: `"warranty#1"`, `"ShopKart Protect"`, `"warranty#2"`. The old pattern
+only counted quotes of 12+ characters, so it skipped the first one and then paired the *closing* mark of one
+quote with the *opening* mark of the next. The "quote" it checked was the text in between, which of course isn't in
+the documents.
+
+In the restaurant: the manager counts the waiter's quote marks like pairs of shoes. Skip one shoe and every pair
+after it is a left shoe from one box and a right shoe from the next.
+
+v2.2 pairs the marks strictly in order (1st with 2nd, 3rd with 4th) and only then ignores short pieces and ids.
+All 79 questions: no incidents. But now there's no question left that the fix hasn't seen, so the next honest
+test is a different model or new questions.
+
+Questions: (31a) Why did the bug only show up on the held-out questions? (31b) Why pair first and filter second,
+not the other way round? (31c) What would you use as the next held-out test, now that all 79 have been read?
+
 ---
 
 ## Answers
@@ -539,3 +560,6 @@ evidence than "0 in 60" on fresh runs?
 30a. Only code after the model changed. The model saw the same messages, so its replies come from the cassette; the new code re-processes them.
 30b. Anything the fallback inserts would otherwise go out unchecked. The last step before the customer must be the filter.
 30c. We changed the code until those runs passed, so they can't surprise us. Fresh runs can (the held-out idea from chapter 12).
+31a. The 60 runs we tuned on never had a short quote before a long one; only the new liquid-damage answer did. You only find the bugs your test data can trigger.
+31b. Filtering first removes marks from the count, so the pairs shift. Pair on the raw text, where every mark counts, then decide which pairs matter.
+31c. A second model (its answers are new text), or new questions written by someone who hasn't seen any answers.
