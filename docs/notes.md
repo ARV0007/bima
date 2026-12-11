@@ -136,6 +136,10 @@ differences (spaces, case, a final full stop) and keep the real ones (an added "
 wrong sentence from it. A stronger check stores the key fact per question and looks for it in the answer.
 Accept a few spellings ("3 business days", "three business days"), or the check punishes wording, not facts.
 
+## The guard can be the bug
+When a guarded agent gives a wrong answer, switch the guard off in a replay and read what the model said. Here a
+grounding check misread a quoted document id as a fake quote and replaced correct answers with the wrong sentence.
+
 ## Resetting a baseline
 A regression gate compares today's number with a saved one. If you make the *measurement* stricter, the number
 rises with no change to the agent. Then reset the baseline in the same commit and write down why. If the agent

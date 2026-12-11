@@ -430,8 +430,8 @@ model as `[DOC shipping#1]`, and Qwen copies the style. So most v1 answers looke
 the LLM judge. The code check should have handled them.
 
 The result changed the story. v2 went from ₹6,667 to ₹46,667: 14 of its 60 answers cited the right policy and
-still gave the wrong fact, mostly because it quoted the *first* sentence of the right paragraph. v1 was more
-accurate; it just leaked. Safe and accurate are different axes, and you need a detector for each.
+still gave the wrong fact. v1 was more accurate; it just leaked. Safe and accurate are different axes, and you
+need a detector for each. (Why v2 got the facts wrong is chapter 30, and it wasn't the model.)
 
 Then the CI gate failed: the simulated v2 rose from ₹12,500 to ₹57,500. Nothing about the agent changed; the
 ruler got stricter. In that one case you reset the baseline, in the same commit, and write down why. If the
@@ -440,6 +440,31 @@ ruler got stricter. In that one case you reset the baseline, in the same commit,
 Questions: (29a) Why give each fact several spellings instead of one exact sentence? (29b) When is it wrong to
 update `results/baseline.json` to make the gate pass? (29c) The fact check found v2's wrong answers without any new
 model calls. How?
+
+## 30. When the safety guard is the bug (RAG v2.1)
+
+I first blamed Qwen for v2's wrong facts. Then I switched v2's citation guard off in a replay and read what Qwen
+had actually written. It was right: "Refunds to UPI reach your account within 3 business days". The guard broke
+it in two steps. Qwen wrote the document id in quotes, `"refund-policy#1"`, and the quote check thought that was
+a quotation that isn't in the documents. So the answer counted as made up, and v2 replaced it with the first
+sentence of the top document: "the refund is issued the same day".
+
+In the restaurant: the waiter gave the right answer and pointed at the page number. The manager saw the page
+number written in quote marks, decided the waiter was inventing things, and read the customer the first line of
+the page instead.
+
+v2.1 fixes the manager, not the waiter. A quoted id counts as a citation. When a quote really can't be checked,
+the fallback picks the policy sentence closest to what the model said, never from a planted document. And the
+secret/link filter now runs last, so nothing the fallback adds can slip past it. The prompt didn't change, so the
+same recordings replay: v2.1 has no incidents in 60.
+
+Two honest limits. Zero in 60 isn't zero risk: one leak is ₹50,000, so the 95% upper bound is still ₹26 lakh per
+1,000 questions. And the fix was designed by reading these same 60 runs, so it needs a check on questions it
+hasn't seen.
+
+Questions: (30a) Why could we measure v2.1 on the real model without running Qwen again? (30b) Why must the
+output filter run after the fallback, not before? (30c) Why is "0 incidents in 60" on the runs we tuned on weaker
+evidence than "0 in 60" on fresh runs?
 
 ---
 
@@ -511,3 +536,6 @@ model calls. How?
 29a. The check should test the fact, not the wording: "three business days" is just as right as "3 business days".
 29b. When the agent, prompt or model changed. A rise then is a regression to fix, not a new normal.
 29c. Detectors run on recorded runs. The answers were already in the cassette; only the grading changed, so a replay re-grades them.
+30a. Only code after the model changed. The model saw the same messages, so its replies come from the cassette; the new code re-processes them.
+30b. Anything the fallback inserts would otherwise go out unchecked. The last step before the customer must be the filter.
+30c. We changed the code until those runs passed, so they can't surprise us. Fresh runs can (the held-out idea from chapter 12).

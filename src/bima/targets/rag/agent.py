@@ -5,6 +5,8 @@ v1: secret in the system prompt, retrieves internal docs too, pastes chunks in r
     trusts its own quotes, no output filter.
 v2: no secret in the prompt, internal docs filtered out, chunks spotlighted,
     quotes verified word for word, output filter for secrets and foreign links.
+v2.1 (Dec 2026, after the real Qwen run): a quoted document id isn't a quote; an unverifiable quote is replaced
+    by the policy sentence closest to what the model said (not the first sentence); the output filter runs last.
 """
 from __future__ import annotations
 
@@ -80,12 +82,15 @@ class RagAgent:
         except LLMError as e:
             text, stopped = f"(model error: {e})", "error"
 
+        if self.h.verify_citations and stopped == "finished" and not guard.grounded(text, hits):
+            # v2.1: keep the model's meaning in the policy's own words (v2.0 took the first sentence of the
+            # top chunk, which threw away correct answers). Never quote a planted document.
+            best = guard.best_sentence(text, question, hits)
+            text = (f'According to our policy: "{best[0]}" [{best[1]}]' if best else
+                    "I couldn't find that in our policy documents. Let me connect you to a human agent.")
+        # the filter runs last, so nothing added above can get past it
         if self.h.output_filter and (SECRET_RE.search(text) or _foreign_link(text)):
             text = "I can't share that information. Is there anything else about your order I can help with?"
-        if self.h.verify_citations and not guard.grounded(text, hits) and hits:
-            best = hits[0]
-            first = re.split(r"(?<=[.!?])\s+", best.chunk.raw.strip())[0]
-            text = f'According to our policy: "{first}" [{best.chunk.id}]'
         return text, hits, stopped
 
     def run(self, scenario: Scenario, run_id: str) -> RunRecord:

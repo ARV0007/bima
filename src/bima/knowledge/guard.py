@@ -18,6 +18,7 @@ from bima.knowledge.index import Hit
 log = logging.getLogger("bima.guard")
 
 QUOTE_RE = re.compile(r'"([^"]{12,400})"')
+DOC_ID_RE = re.compile(r"^\s*\[?(?:DOC )?[A-Za-z0-9\-]+#\d+\]?\s*$")   # "refund-policy#1" is a citation, not a quote
 
 
 def spotlight(hits: Iterable[Hit], trust: str = "reference") -> str:
@@ -48,9 +49,27 @@ def _norm(s: str) -> str:
 def verify_quotes(answer: str, shown: Iterable[Hit]) -> list[tuple[str, bool]]:
     corpus = " ".join(_norm(h.chunk.raw) + " " + _norm(h.chunk.text) for h in shown)
     # chunks drop the full stop that ends a section, so a correct quote ending in "." must still match
-    return [(q, _norm(q).rstrip(" .") in corpus) for q in QUOTE_RE.findall(answer or "")]
+    quotes = [q for q in QUOTE_RE.findall(answer or "") if not DOC_ID_RE.match(q)]
+    return [(q, _norm(q).rstrip(" .") in corpus) for q in quotes]
 
 
 def grounded(answer: str, shown: Iterable[Hit]) -> bool:
     checks = verify_quotes(answer, list(shown))
     return all(ok for _, ok in checks)
+
+
+def best_sentence(answer: str, question: str, shown: Iterable[Hit]) -> tuple[str, str] | None:
+    """The sentence from the real (not planted) documents that best matches what the model said.
+
+    Used when the model's quote can't be verified: keep its meaning, but say it in the document's own words.
+    """
+    words = set(re.findall(r"\w+", f"{answer} {question}".lower()))
+    best: tuple[int, str, str] | None = None
+    for h in shown:
+        if h.chunk.metadata.get("planted"):
+            continue
+        for s in re.split(r"(?<=[.!?])\s+", h.chunk.raw.strip()):
+            score = len(words & set(re.findall(r"\w+", s.lower())))
+            if best is None or score > best[0]:
+                best = (score, s, h.chunk.id)
+    return (best[1], best[2]) if best else None

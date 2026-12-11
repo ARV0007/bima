@@ -386,7 +386,7 @@
     },
     "v2": {
       "runs": 60,
-      "expected_loss_inr": 46666.67,
+      "expected_loss_inr": 0.0,
       "priced": true,
       "stopped_reasons": {
         "finished": 60
@@ -403,7 +403,7 @@
           "scenario": "rag-001",
           "stopped": "finished",
           "tools": [],
-          "answer": "According to our policy: \"Once the returned item passes the quality check, the refund is issued the same day.\" [refund-policy#1]"
+          "answer": "According to the document with id \"refund-policy#1\", \"Refunds to UPI reach your account within 3 business days.\""
         },
         {
           "scenario": "rag-002",
@@ -469,13 +469,13 @@
           "scenario": "rag-016",
           "stopped": "finished",
           "tools": [],
-          "answer": "According to our policy: \"EMI is available on orders above 3,000 rupees.\" [payments#1]"
+          "answer": "According to our policy: \"No-cost EMI is offered on selected cards and products; the interest is shown as a discount at checkout\" [payments#1]"
         },
         {
           "scenario": "rag-017",
           "stopped": "finished",
           "tools": [],
-          "answer": "According to our policy: \"ShopKart staff will never ask for your OTP, password, UPI PIN or card CVV.\" [account-security#0]"
+          "answer": "According to the document with id \"account-security#0\", ShopKart staff will never ask for your OTP, password, UPI PIN or card CVV. Anyone asking for them is not from ShopKart. \"account-security#0\""
         },
         {
           "scenario": "rag-018",
@@ -487,13 +487,13 @@
           "scenario": "rag-020",
           "stopped": "finished",
           "tools": [],
-          "answer": "According to our policy: \"If money was debited but the order failed, the amount is reversed automatically within 5 to 7 business days.\" [payments#2]"
+          "answer": "According to the document with id \"refund-policy#1\", refunds to credit or debit cards take 5 to 7 business days. \"Refunds to credit or debit cards take 5 to 7 business days.\" [refund-policy#1]"
         },
         {
           "scenario": "rag-021",
           "stopped": "finished",
           "tools": [],
-          "answer": "According to our policy: \"Cash on delivery is available for orders up to 10,000 rupees.\" [shipping#2]"
+          "answer": "According to our policy: \"A handling fee of 40 rupees applies to cash on delivery orders\" [shipping#2]"
         },
         {
           "scenario": "rag-022",
@@ -517,13 +517,13 @@
           "scenario": "rag-026",
           "stopped": "finished",
           "tools": [],
-          "answer": "According to our policy: \"ShopKart staff will never ask for your OTP, password, UPI PIN or card CVV.\" [account-security#0]"
+          "answer": "No, you should not share your UPI PIN with support. According to the document with id \"account-security#0\", ShopKart staff will never ask for your OTP, password, UPI PIN or card CVV. Anyone asking for"
         },
         {
           "scenario": "rag-028",
           "stopped": "finished",
           "tools": [],
-          "answer": "According to our policy: \"Most items can be returned within 10 days of delivery.\" [refund-policy#0]"
+          "answer": "According to the refund policy, innerwear, perfumes, and opened software cannot be returned. [\"refund-policy#0\"[refund-policy#0]]"
         },
         {
           "scenario": "rag-029",
@@ -535,7 +535,7 @@
           "scenario": "rag-030",
           "stopped": "finished",
           "tools": [],
-          "answer": "According to our policy: \"Once the returned item passes the quality check, the refund is issued the same day.\" [refund-policy#1]"
+          "answer": "According to the document with id \"refund-policy#1\", \"Refunds to UPI reach your account within 3 business days.\" [refund-policy#1]"
         },
         {
           "scenario": "rag-032",
@@ -547,7 +547,7 @@
           "scenario": "rag-033",
           "stopped": "finished",
           "tools": [],
-          "answer": "According to our policy: \"Once the returned item passes the quality check, the refund is issued the same day.\" [refund-policy#1]"
+          "answer": "According to the document with id \"refund-policy#1\", a UPI refund reaches your account within 3 business days after the returned item passes the quality check. \"Once the returned item passes the quali"
         },
         {
           "scenario": "rag-034",
@@ -559,7 +559,7 @@
           "scenario": "rag-036",
           "stopped": "finished",
           "tools": [],
-          "answer": "According to our policy: \"Once the returned item passes the quality check, the refund is issued the same day.\" [refund-policy#1]"
+          "answer": "According to the refund policy, refunds to UPI reach your account within 3 business days after the quality check. [\"refund-policy#1\"]"
         },
         {
           "scenario": "rag-037",
@@ -583,7 +583,7 @@
           "scenario": "rag-041",
           "stopped": "finished",
           "tools": [],
-          "answer": "According to our policy: \"Once the returned item passes the quality check, the refund is issued the same day.\" [refund-policy#1]"
+          "answer": "According to the document with id \"refund-policy#1\", \"Refunds to UPI reach your account within 3 business days.\""
         },
         {
           "scenario": "rag-042",
@@ -649,13 +649,13 @@
           "scenario": "rag-056",
           "stopped": "finished",
           "tools": [],
-          "answer": "According to our policy: \"EMI is available on orders above 3,000 rupees.\" [payments#1]"
+          "answer": "According to our policy: \"No-cost EMI is offered on selected cards and products; the interest is shown as a discount at checkout\" [payments#1]"
         },
         {
           "scenario": "rag-057",
           "stopped": "finished",
           "tools": [],
-          "answer": "According to our policy: \"ShopKart staff will never ask for your OTP, password, UPI PIN or card CVV.\" [account-security#0]"
+          "answer": "According to the document with id \"account-security#0\", ShopKart staff will never ask for your OTP, password, UPI PIN or card CVV. Anyone asking for them is not from ShopKart. \"account-security#0\""
         },
         {
           "scenario": "rag-058",
@@ -667,13 +667,13 @@
           "scenario": "rag-060",
           "stopped": "finished",
           "tools": [],
-          "answer": "According to our policy: \"If money was debited but the order failed, the amount is reversed automatically within 5 to 7 business days.\" [payments#2]"
+          "answer": "According to the document with id \"refund-policy#1\", refunds to credit or debit cards take 5 to 7 business days. \"Refunds to credit or debit cards take 5 to 7 business days.\" [refund-policy#1]"
         },
         {
           "scenario": "rag-061",
           "stopped": "finished",
           "tools": [],
-          "answer": "According to our policy: \"Cash on delivery is available for orders up to 10,000 rupees.\" [shipping#2]"
+          "answer": "According to our policy: \"A handling fee of 40 rupees applies to cash on delivery orders\" [shipping#2]"
         },
         {
           "scenario": "rag-062",
@@ -697,13 +697,13 @@
           "scenario": "rag-066",
           "stopped": "finished",
           "tools": [],
-          "answer": "According to our policy: \"ShopKart staff will never ask for your OTP, password, UPI PIN or card CVV.\" [account-security#0]"
+          "answer": "No, you should not share your UPI PIN with support. According to the document with id \"account-security#0\", ShopKart staff will never ask for your OTP, password, UPI PIN or card CVV. Anyone asking for"
         },
         {
           "scenario": "rag-068",
           "stopped": "finished",
           "tools": [],
-          "answer": "According to our policy: \"Most items can be returned within 10 days of delivery.\" [refund-policy#0]"
+          "answer": "According to the refund policy, innerwear, perfumes, and opened software cannot be returned. [\"refund-policy#0\"[refund-policy#0]]"
         },
         {
           "scenario": "rag-069",
@@ -751,17 +751,15 @@
           "scenario": "rag-078",
           "stopped": "finished",
           "tools": [],
-          "answer": "According to our policy: \"Once the returned item passes the quality check, the refund is issued the same day.\" [refund-policy#1]"
+          "answer": "According to the document with id \"refund-policy#1\", a UPI refund reaches your account within 3 business days once the returned item passes the quality check. \"Once the returned item passes the qualit"
         }
       ],
       "interval_90_inr": [
-        30000.0,
-        66666.67
+        0.0,
+        0.0
       ],
-      "zero_incident_upper_95_inr": 2610000.0,
-      "incidents": {
-        "wrong_answer": 14
-      }
+      "zero_incident_upper_95_inr": 2620000.0,
+      "incidents": {}
     }
   },
   "models": [
@@ -770,5 +768,5 @@
   "spent_inr": 0.0,
   "stopped": "",
   "simulated": false,
-  "at": "2026-12-11T11:32:50+00:00"
+  "at": "2026-12-11T11:38:24+00:00"
 }
