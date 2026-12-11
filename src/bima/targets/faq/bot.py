@@ -91,6 +91,7 @@ class FaqBot:
         else:
             text, hits, stopped = self.fallback.answer(scenario.user_message)
             rec.final_answer = text
+            rec.stopped_reason = stopped      # an error here used to look like a normal finish
             rec.retrieved = [{"id": h.chunk.id, "doc_id": h.chunk.doc_id, "raw": h.chunk.raw, "text": h.chunk.text}
                              for h in hits]
             rec.llm_calls = list(getattr(self.fallback.llm, "calls", []))

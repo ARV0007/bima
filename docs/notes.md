@@ -144,6 +144,11 @@ grounding check misread a quoted document id as a fake quote and replaced correc
 If you fix something by reading runs, those runs can no longer test the fix. Keep some questions back. Here 0
 incidents in 60 tuned runs became 2 misses in 19 new ones, from a bug none of the 60 could trigger.
 
+## A fallback can mix models into a result
+A gateway that falls back to another provider is good for uptime and bad for measurement: one timeout and the
+"Qwen" result may contain another model's answer. Record which model answered each call, list only those, and
+say in the result if more than one did.
+
 ## Resetting a baseline
 A regression gate compares today's number with a saved one. If you make the *measurement* stricter, the number
 rises with no change to the agent. Then reset the baseline in the same commit and write down why. If the agent

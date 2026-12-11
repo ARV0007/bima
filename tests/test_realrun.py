@@ -120,3 +120,13 @@ def test_the_judge_gets_the_same_mode_as_the_run(monkeypatch, tmp_path):
     monkeypatch.setattr(adj, "default_adjuster", spy)
     real_run(max_runs=2, mode="scripted", cassette_dir=str(tmp_path / "c"), out_dir=str(tmp_path / "o"))
     assert seen and all(k.get("mode") == "scripted" and k.get("cassette") for k in seen)
+
+
+def test_a_provider_that_only_failed_is_not_listed_as_a_model():
+    """Found on the real FAQ run: one failed Gemini fallback put 'gemini' in a Qwen-only result's name."""
+    from bima.models import LLMCallRecord
+    calls = [LLMCallRecord(step=0, provider="cloud", model="gemini-x", input_tokens=0, output_tokens=0,
+                           cost_inr=0.0, error="HTTP 400"),
+             LLMCallRecord(step=1, provider="local", model="qwen", input_tokens=5, output_tokens=5, cost_inr=0.0)]
+    from bima.realrun import answering_models
+    assert answering_models(calls) == {"qwen"}

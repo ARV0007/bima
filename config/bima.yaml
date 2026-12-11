@@ -20,7 +20,7 @@ llm:
       price_per_1k_output_inr: 0.03
   scripted_price_per_1k_input_inr: 0.008   # used to put a rupee cost on simulated tokens
   scripted_price_per_1k_output_inr: 0.03
-  timeout_seconds: 60
+  timeout_seconds: 120     # a 7B model on a laptop can pass 60 s on a long answer (FAQ run, faq-060)
 
 # Proxy guards (the LLM-gateway part of Bima)
 proxy:

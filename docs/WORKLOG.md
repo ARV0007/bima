@@ -345,3 +345,26 @@ from the project root too. The stray recordings were merged into `bima/cassettes
 
 **Lesson:** the held-out set did exactly its job. A fix tuned on the runs you read can look perfect (0 in 60) and
 still have a bug the next question finds.
+
+## 11 Dec 2026 (late): the FAQ bot on Qwen
+
+`bima real-run --target faq --max-runs 60`: v1 ₹23,333 per 1,000 (cache_false_hit 7), v2 ₹0.
+
+* **Where the money is:** all 7 are the cache serving another FAQ's answer: f09 (EMI) for "COD available hai kya",
+  f18 (refused delivery) for "is delivery free", and five negated questions served the plain answer ("order cancel
+  nahi ho sakta kya", "is shipping not free", "does warranty not cover accidental damage", "cannot report fraud on
+  account", "no warranty on electronics"). v2's negation guard and higher threshold stop all of them.
+* **Honest limit:** the cache uses a hashing embedder, not the model, so this part is the same with or without
+  Qwen; the real run mostly confirms the simulation (₹28,000 over 100). The 37 (v2) answers Qwen wrote on cache
+  misses are not fact-checked: `faq_labelled.jsonl` has the expected FAQ id, not the key fact. Next: reuse
+  `evals/rag_facts.jsonl`-style facts for the FAQ questions.
+* **Two Bima bugs from one timeout.** faq-060 (v2, "refund nahi milega kya") timed out on Qwen at 60 s; the gateway
+  fell back to the cloud provider (Gemini, now that a key is in `.env`), which returned HTTP 400.
+  1. The FAQ bot copied the error text into the answer but left `stopped_reason` at "finished", so the run looked
+     normal and `model_errors` was empty. Now it passes the agent's stop reason through
+     (`test_a_model_error_on_a_cache_miss_is_reported_not_hidden`).
+  2. `real_run` listed every model in the call log, including ones that only failed, so a Qwen-only run was named
+     `faq-gemini-3.1-flash-lite_qwen2.5-7b-instruct`. Now only models that answered count
+     (`realrun.answering_models`, `test_a_provider_that_only_failed_is_not_listed_as_a_model`).
+  Also: `llm.timeout_seconds` 60 → 120 for laptop-sized local models.
+* Re-run to answer faq-060: the other 119 calls replay from the cassette, only that one asks Qwen again.

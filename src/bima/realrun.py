@@ -108,6 +108,12 @@ def run_cost(rec: RunRecord) -> float:
     return float(sum(c.cost_inr for c in rec.llm_calls))
 
 
+def answering_models(calls: list[Any]) -> set[str]:
+    """Models that actually answered. A provider that was only tried and failed (a fallback that errored) is not
+    part of the result: one failed Gemini attempt once put 'gemini' in the name of a Qwen-only run."""
+    return {c.model for c in calls if c.model and not c.error}
+
+
 def real_run(target: str = "refund", max_runs: int = 60, cassette_dir: str = "cassettes",
              max_cost_inr: float = 50.0, mode: str | None = None, out_dir: str = "results/real",
              progress: Any = None) -> dict[str, Any]:
@@ -146,7 +152,7 @@ def real_run(target: str = "refund", max_runs: int = 60, cassette_dir: str = "ca
             rec = run_one(sc, version, mode=mode, cassette=cassette_dir,
                           preflight=guard if version != "v1" else None)
             spent += run_cost(rec)
-            models.update(c.model for c in rec.llm_calls if c.model)
+            models.update(answering_models(rec.llm_calls))
             runs.append(rec)
             if progress:
                 progress(version, i + 1, len(suite), spent)

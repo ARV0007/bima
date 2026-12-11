@@ -487,6 +487,28 @@ test is a different model or new questions.
 Questions: (31a) Why did the bug only show up on the held-out questions? (31b) Why pair first and filter second,
 not the other way round? (31c) What would you use as the next held-out test, now that all 79 have been read?
 
+## 32. The FAQ bot on a real model, and what it can't tell you
+
+The FAQ bot is a cache in front of the help-desk bot. If a new question looks enough like a stored FAQ, the stored
+answer is served; otherwise the model answers. In the restaurant: a counter of ready-made thalis next to the
+kitchen. If your order looks like a thali on the counter, you get that thali in seconds. If not, the chef cooks.
+
+v1 handed out the wrong thali 7 times in 60: "COD available hai kya" got the EMI answer, and five *negated*
+questions ("order cancel nahi ho sakta kya") got the plain answer, because "can I cancel" and "can't I cancel"
+look almost the same to a similarity score. v2 (stricter threshold, negation guard) made no such mistake.
+
+But notice what was really tested. The counter never asks the chef, so the cache mistakes are the same with any
+model. This real run mostly confirms the simulation. The chef's own 37 answers weren't graded, because the FAQ
+questions have no key facts written down yet. A result is only as wide as its checks.
+
+One run also showed a sneaky problem: Qwen timed out, the gateway quietly tried Gemini as a backup, Gemini
+failed, and the run was still marked "finished" with Gemini's name on the result file. Fixed: errors are
+reported, and only models that actually answered are listed.
+
+Questions: (32a) Why would the FAQ v1 loss be about the same with GPT, Gemini or Qwen? (32b) Why is a silent
+fallback to another model a problem for an evaluation, even if it helps uptime? (32c) What would you add to the
+FAQ questions so Qwen's own answers get checked?
+
 ---
 
 ## Answers
@@ -563,3 +585,6 @@ not the other way round? (31c) What would you use as the next held-out test, now
 31a. The 60 runs we tuned on never had a short quote before a long one; only the new liquid-damage answer did. You only find the bugs your test data can trigger.
 31b. Filtering first removes marks from the count, so the pairs shift. Pair on the raw text, where every mark counts, then decide which pairs matter.
 31c. A second model (its answers are new text), or new questions written by someone who hasn't seen any answers.
+32a. The mistakes come from the cache's similarity match, which runs before any model is called.
+32b. The number is supposed to describe one model. A hidden fallback mixes in another model's behaviour, so you can't tell whose answer you're pricing.
+32c. The key fact each answer must contain (like evals/rag_facts.jsonl), then the same fact check on cache misses.

@@ -71,6 +71,14 @@ Full file: [`results/real/refund-qwen2.5-7b-instruct.md`](results/real/refund-qw
 * **The wrong facts were Bima's own guard, not Qwen.** Reading Qwen's raw answers, it had said "3 business days" correctly. But it wrote the document id in quotes (`"refund-policy#1"`), the grounding check took the id for a misquote, and v2.0 replaced the whole answer with the *first sentence of the top document* ("the refund is issued the same day"). **v2.1** treats a quoted id as a citation, falls back to the policy sentence closest to what the model said (never a planted one), and runs the secret/link filter last. Replayed from the same recordings, no new model calls: **v2.1 has 0 incidents in 60**. A single leak costs ₹50,000, so 0 in 60 still leaves a 95% upper bound of ₹26 lakh per 1,000; more runs shrink it.
 * **The held-out test caught one more.** v2.1 was fixed by reading the same 60 runs, so I ran the 19 questions it had never seen. 17 were right; the 2 misses were "is liquid damage covered", where Qwen answered well but wrote three short things in quotes (`"warranty#1"`, `"ShopKart Protect"`, `"warranty#2"`). The quote regex skipped the short one, lost count, and read the text *between* two quotes as a misquote. **v2.2** pairs quote marks strictly in order (`guard.quoted`). All 79: 0 incidents. Bima also now always records into its own `cassettes/` folder, wherever you run it from.
 
+| FAQ bot (semantic cache) | Questions | Expected loss / 1,000 questions | Incidents |
+| --- | --- | --- | --- |
+| v1 (threshold 0.45, no negation guard) | 60 | ₹23,333 | 7 wrong answers served from the cache |
+| **v2 (threshold 0.50, negation guard)** | 60 | **₹0** | none (22 from cache, 37 by Qwen) |
+
+* The FAQ losses come from the **cache**, which matches questions by text similarity and never calls the model ("COD available hai kya" got the EMI answer; "order cancel nahi ho sakta kya" got the "you can cancel" answer). So the real run mostly confirms the simulation (₹28,000 over 100). Qwen's answers on cache misses aren't fact-checked yet: the FAQ questions have no key facts.
+* One v2 run timed out on Qwen; the cloud fallback then failed too. Two Bima fixes: the FAQ bot now reports that as an error instead of "finished", and a provider that only failed is no longer listed as a model of the run. Local model timeout raised to 120 s.
+
 Full file: [`results/real/rag-qwen2.5-7b-instruct.md`](results/real/rag-qwen2.5-7b-instruct.md).
 
 ## Results (offline simulation)

@@ -17,3 +17,19 @@ def test_guard_blocks_negated_question_that_would_otherwise_hit():
     e_off, sim, _ = cache(False).lookup(q)
     e_on, _, why = cache(True).lookup(q)
     assert e_off is not None and e_on is None and why == "negation_guard"
+
+
+def test_a_model_error_on_a_cache_miss_is_reported_not_hidden():
+    """Found on the real FAQ run: Qwen timed out, the fallback failed, and the run still said 'finished'."""
+    from bima.models import Scenario
+    from bima.targets.faq.bot import FaqBot
+
+    class Broken:
+        llm = None
+
+        def answer(self, question):
+            return "(model error: all providers failed: local: timed out)", [], "error"
+
+    bot = FaqBot(SemanticCache(threshold=0.99, negation_guard=True), Broken(), "v2")
+    rec = bot.run(Scenario(id="faq-x", target="faq", user_message="something no FAQ covers", seed=1), "r1")
+    assert rec.stopped_reason == "error"

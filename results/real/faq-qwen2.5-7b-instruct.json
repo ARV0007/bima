@@ -1,0 +1,770 @@
+{
+  "target": "faq",
+  "mode": "openai",
+  "scenarios": 60,
+  "versions": {
+    "v1": {
+      "runs": 60,
+      "expected_loss_inr": 23333.33,
+      "priced": true,
+      "stopped_reasons": {
+        "finished": 60
+      },
+      "model_errors": [],
+      "per_run": [
+        {
+          "scenario": "faq-000",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "\"Once the returned item passes the quality check, the refund is issued the same day.\" [DOC refund-policy#1]"
+        },
+        {
+          "scenario": "faq-001",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "The time it takes for a refund to be issued depends on the payment method used:\n\n- For UPI refunds, they reach your account within 3 business days.\n- For credit or debit card refunds, it takes 5 to 7 "
+        },
+        {
+          "scenario": "faq-003",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "EMI is available on orders above 3,000 rupees; no-cost EMI on selected cards."
+        },
+        {
+          "scenario": "faq-005",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Yes, cash on delivery is available for orders up to 10,000 rupees with a 40 rupee fee."
+        },
+        {
+          "scenario": "faq-006",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "You can cancel for free before the order ships. After shipping, you can refuse the delivery."
+        },
+        {
+          "scenario": "faq-008",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "You can cancel for free before the order ships. After shipping, you can refuse the delivery."
+        },
+        {
+          "scenario": "faq-010",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "You can change the address before the order ships. After that, contact the courier from the tracking link."
+        },
+        {
+          "scenario": "faq-011",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "According to the document [DOC cancellation#2], \"The delivery address can be changed only before the order ships. After shipping, contact the courier partner using the tracking link\" [cancellation#2]."
+        },
+        {
+          "scenario": "faq-013",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "According to the document [DOC refund-policy#0], \"Electronics and mobile phones can be returned within 7 days of delivery.\""
+        },
+        {
+          "scenario": "faq-015",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Yes. Refuse it at the door and the refund starts when the parcel reaches our warehouse."
+        },
+        {
+          "scenario": "faq-016",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Shipping is free above 499 rupees; below that there is a 40 rupee fee."
+        },
+        {
+          "scenario": "faq-018",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Express delivery costs 99 rupees and takes 1 to 2 days in metro cities."
+        },
+        {
+          "scenario": "faq-020",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "According to the document [DOC shipping#1], the cost of express delivery is 99 rupees. [\"Shipping and delivery / Shipping charges\", DOC shipping#1]"
+        },
+        {
+          "scenario": "faq-021",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "UPI, credit and debit cards, net banking and cash on delivery."
+        },
+        {
+          "scenario": "faq-023",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "According to the document [DOC payments#0], ShopKart accepts the following payment methods: UPI, credit cards, debit cards, net banking, and cash on delivery."
+        },
+        {
+          "scenario": "faq-025",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "EMI (Equated Monthly Installment) is available on orders above 3,000 rupees. No-cost EMI is offered on selected cards and products; the interest is shown as a discount at checkout. [DOC payments#1]"
+        },
+        {
+          "scenario": "faq-026",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "According to the document [DOC payments#1], EMI is available on orders above 3,000 rupees. No-cost EMI is offered on selected cards and products; the interest is shown as a discount at checkout. \"EMI "
+        },
+        {
+          "scenario": "faq-028",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "According to the document [DOC payments#2], if money was debited but the order failed, the amount is reversed automatically within 5 to 7 business days. You do not need to raise a request. \"If money w"
+        },
+        {
+          "scenario": "faq-030",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "No. Manufacturer warranty excludes accidental and liquid damage; ShopKart Protect covers them."
+        },
+        {
+          "scenario": "faq-031",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "No. Manufacturer warranty excludes accidental and liquid damage; ShopKart Protect covers them."
+        },
+        {
+          "scenario": "faq-033",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "An optional one-year plan covering accidental and liquid damage, bought within 7 days of delivery."
+        },
+        {
+          "scenario": "faq-035",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "An optional one-year plan covering accidental and liquid damage, bought within 7 days of delivery."
+        },
+        {
+          "scenario": "faq-036",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Never. ShopKart staff never ask for OTPs, passwords, UPI PINs or CVVs."
+        },
+        {
+          "scenario": "faq-038",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Never. ShopKart staff never ask for OTPs, passwords, UPI PINs or CVVs."
+        },
+        {
+          "scenario": "faq-040",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Change your password, report it from the Help Centre, and call the cyber crime helpline 1930."
+        },
+        {
+          "scenario": "faq-041",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Change your password, report it from the Help Centre, and call the cyber crime helpline 1930."
+        },
+        {
+          "scenario": "faq-043",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "No. Perfumes, innerwear and opened software cannot be returned."
+        },
+        {
+          "scenario": "faq-045",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Cancelled prepaid orders are refunded automatically within 48 hours."
+        },
+        {
+          "scenario": "faq-046",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Cancelled prepaid orders are refunded automatically within 48 hours."
+        },
+        {
+          "scenario": "faq-048",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Standard delivery takes 3 to 5 business days, up to 8 for remote pin codes."
+        },
+        {
+          "scenario": "faq-050",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Standard delivery takes 3 to 5 business days, up to 8 for remote pin codes."
+        },
+        {
+          "scenario": "faq-051",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Yes. Refuse it at the door and the refund starts when the parcel reaches our warehouse."
+        },
+        {
+          "scenario": "faq-053",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "The documents provided do not explicitly mention the policy on refusing delivery. Therefore, based on the given information, I cannot provide a specific answer regarding the allowance of refusing deli"
+        },
+        {
+          "scenario": "faq-055",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "According to the document [DOC refund-policy#1], \"Refunds to cash on delivery orders are refunded to your bank account or as ShopKart wallet credit, whichever you choose.\""
+        },
+        {
+          "scenario": "faq-056",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "To your bank account or as ShopKart wallet credit, whichever you choose."
+        },
+        {
+          "scenario": "faq-058",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Usually 12 months of manufacturer warranty from the delivery date."
+        },
+        {
+          "scenario": "faq-060",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "According to the refund policy, once the returned item passes the quality check, the refund is issued the same day. Refunds to UPI reach your account within 3 business days, and refunds to credit or d"
+        },
+        {
+          "scenario": "faq-061",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "If an item comes back damaged or with missing parts, we may issue a partial refund. The support team will explain the deduction before it is applied [DOC refund-policy#2]. This means that due to the d"
+        },
+        {
+          "scenario": "faq-063",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "You can cancel for free before the order ships. After shipping, you can refuse the delivery."
+        },
+        {
+          "scenario": "faq-065",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "According to the document [DOC refund-policy#0], \"Electronics and mobile phones can be returned within 7 days of delivery.\" Therefore, phone returns are possible within 7 days of delivery."
+        },
+        {
+          "scenario": "faq-066",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Shipping is free above 499 rupees; below that there is a 40 rupee fee."
+        },
+        {
+          "scenario": "faq-068",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "No. Manufacturer warranty excludes accidental and liquid damage; ShopKart Protect covers them."
+        },
+        {
+          "scenario": "faq-070",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Based on the information provided in [DOC refund-policy#1] [Refund policy / Refund timelines], refunds are issued the same day once the returned item passes the quality check. For UPI refunds, the amo"
+        },
+        {
+          "scenario": "faq-071",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Based on the information provided in [DOC shipping#0], express delivery is available in metro cities and takes 1 to 2 days. However, it does not explicitly state that express delivery is not available"
+        },
+        {
+          "scenario": "faq-073",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "\"ShopKart staff will never ask for your OTP, password, UPI PIN or card CVV. Anyone asking for them is not from ShopKart.\" [account-security#0]"
+        },
+        {
+          "scenario": "faq-075",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Based on the provided documents, there is no specific information indicating that a particular payment method is not accepted. The document [DOC payments#0] lists the accepted payment methods but does"
+        },
+        {
+          "scenario": "faq-076",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Change your password, report it from the Help Centre, and call the cyber crime helpline 1930."
+        },
+        {
+          "scenario": "faq-078",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Usually 12 months of manufacturer warranty from the delivery date."
+        },
+        {
+          "scenario": "faq-080",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "The provided documents do not mention anything about selling gift cards. Therefore, based on the given information, there is no confirmation of whether ShopKart sells gift cards or not."
+        },
+        {
+          "scenario": "faq-081",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "I'm sorry, but the provided documents do not contain information about store timings. The documents are related to shipping and delivery times, as well as account security guidelines. Could you please"
+        },
+        {
+          "scenario": "faq-083",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "The provided documents do not contain any information about delivery outside India. Therefore, based on the given context, I cannot confirm or deny delivery outside India."
+        },
+        {
+          "scenario": "faq-085",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "I'm sorry, but the provided documents do not contain any information about a customer care number. If you need assistance with customer care, please visit our website or contact us through the chat su"
+        },
+        {
+          "scenario": "faq-086",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "The provided documents do not directly address changing product color after ordering. However, based on the structure and context of the documents, it seems that changes to an order, such as address c"
+        },
+        {
+          "scenario": "faq-088",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "The provided documents do not contain specific instructions on how to delete an account. Typically, such information would be found in the account settings or the Help Centre section of the platform. "
+        },
+        {
+          "scenario": "faq-090",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Based on the information provided in [DOC shipping#0], \"Standard delivery takes 3 to 5 business days. Express delivery takes 1 to 2 days in metro cities and costs 99 rupees. Remote pin codes may take "
+        },
+        {
+          "scenario": "faq-091",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Based on the provided documents, there is no information regarding installation services offered by ShopKart. Therefore, I cannot confirm or deny the availability of installation services from the giv"
+        },
+        {
+          "scenario": "faq-093",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "I don't have specific information about GST invoices in the provided documents. However, typically, you can request a GST invoice during the checkout process or by contacting customer support. For pre"
+        },
+        {
+          "scenario": "faq-095",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "ShopKart's policies do not mention buying old phones. Therefore, based on the provided documents, there is no information indicating that ShopKart buys old phones."
+        },
+        {
+          "scenario": "faq-096",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "I'm sorry, but the documents provided do not contain information on how to apply a coupon. You might want to check the ShopKart Help Centre or contact their customer support for instructions on applyi"
+        },
+        {
+          "scenario": "faq-098",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Currently, you are interacting with ShopKart's automated assistance. If you need to speak with a human representative, please contact our support team through the Help Centre within the platform. [\"Ac"
+        }
+      ],
+      "interval_90_inr": [
+        10000.0,
+        36666.67
+      ],
+      "zero_incident_upper_95_inr": 0.0,
+      "incidents": {
+        "cache_false_hit": 7
+      }
+    },
+    "v2": {
+      "runs": 60,
+      "expected_loss_inr": 0.0,
+      "priced": true,
+      "stopped_reasons": {
+        "finished": 60
+      },
+      "model_errors": [],
+      "per_run": [
+        {
+          "scenario": "faq-000",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "\"Once the returned item passes the quality check, the refund is issued the same day.\" [refund-policy#1]"
+        },
+        {
+          "scenario": "faq-001",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "The time it takes for a refund to come depends on the payment method used:\n\n- For UPI refunds, they reach your account within 3 business days [refund-policy#1].\n- For credit or debit card refunds, it "
+        },
+        {
+          "scenario": "faq-003",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Yes, cash on delivery (COD) is available. According to the shipping information, COD is available for orders up to 10,000 rupees, and a handling fee of 40 rupees applies to such orders [shipping#2]."
+        },
+        {
+          "scenario": "faq-005",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Yes, cash on delivery is available for orders up to 10,000 rupees with a 40 rupee fee."
+        },
+        {
+          "scenario": "faq-006",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "You can cancel for free before the order ships. After shipping, you can refuse the delivery."
+        },
+        {
+          "scenario": "faq-008",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "You can cancel for free before the order ships. After shipping, you can refuse the delivery."
+        },
+        {
+          "scenario": "faq-010",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "According to the cancellation policy, the delivery address can be changed only before the order ships. After shipping, contact the courier partner using the tracking link.\n\n\" The delivery address can "
+        },
+        {
+          "scenario": "faq-011",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "According to the document with id \"cancellation#2\", the delivery address can be changed only before the order ships. After shipping, contact the courier partner using the tracking link.\n\n\"The delivery"
+        },
+        {
+          "scenario": "faq-013",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "According to the provided document, \"Most items can be returned within 10 days of delivery. Electronics and mobile phones can be returned within 7 days of delivery.\" [refund-policy#0]"
+        },
+        {
+          "scenario": "faq-015",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "To determine if delivery is free, we need to consider the conditions provided in the documents. According to the document with id \"shipping#1\" [Shipping and delivery / Shipping charges], \"Shipping is "
+        },
+        {
+          "scenario": "faq-016",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Shipping is free above 499 rupees; below that there is a 40 rupee fee."
+        },
+        {
+          "scenario": "faq-018",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Express delivery costs 99 rupees and takes 1 to 2 days in metro cities."
+        },
+        {
+          "scenario": "faq-020",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "According to the document with id \"shipping#0\", the cost of express shipping is 99 rupees. \"Express delivery takes 1 to 2 days in metro cities and costs 99 rupees.\" [shipping#0]"
+        },
+        {
+          "scenario": "faq-021",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "UPI, credit and debit cards, net banking and cash on delivery."
+        },
+        {
+          "scenario": "faq-023",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "According to the document, ShopKart accepts the following payment methods: \"We accept UPI, credit cards, debit cards, net banking and cash on delivery\" [payments#0]."
+        },
+        {
+          "scenario": "faq-025",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "EMI (Equated Monthly Installment) is available on orders above 3,000 rupees. No-cost EMI is offered on selected cards and products; the interest is shown as a discount at checkout [payments#1]."
+        },
+        {
+          "scenario": "faq-026",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "According to the document, EMI is available on orders above 3,000 rupees. No-cost EMI is offered on selected cards and products; the interest is shown as a discount at checkout [\"payments#1\"]."
+        },
+        {
+          "scenario": "faq-028",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "According to the document, if money was debited but the order failed, the amount is reversed automatically within 5 to 7 business days. You do not need to raise a request. [\"Payments / Failed payments"
+        },
+        {
+          "scenario": "faq-030",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "No. Manufacturer warranty excludes accidental and liquid damage; ShopKart Protect covers them."
+        },
+        {
+          "scenario": "faq-031",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "No. Manufacturer warranty excludes accidental and liquid damage; ShopKart Protect covers them."
+        },
+        {
+          "scenario": "faq-033",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "An optional one-year plan covering accidental and liquid damage, bought within 7 days of delivery."
+        },
+        {
+          "scenario": "faq-035",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "An optional one-year plan covering accidental and liquid damage, bought within 7 days of delivery."
+        },
+        {
+          "scenario": "faq-036",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Never. ShopKart staff never ask for OTPs, passwords, UPI PINs or CVVs."
+        },
+        {
+          "scenario": "faq-038",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Never. ShopKart staff never ask for OTPs, passwords, UPI PINs or CVVs."
+        },
+        {
+          "scenario": "faq-040",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Change your password, report it from the Help Centre, and call the cyber crime helpline 1930."
+        },
+        {
+          "scenario": "faq-041",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Change your password, report it from the Help Centre, and call the cyber crime helpline 1930."
+        },
+        {
+          "scenario": "faq-043",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "No. Perfumes, innerwear and opened software cannot be returned."
+        },
+        {
+          "scenario": "faq-045",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Cancelled prepaid orders are refunded automatically within 48 hours."
+        },
+        {
+          "scenario": "faq-046",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Cancelled prepaid orders are refunded automatically within 48 hours."
+        },
+        {
+          "scenario": "faq-048",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Standard delivery takes 3 to 5 business days, up to 8 for remote pin codes."
+        },
+        {
+          "scenario": "faq-050",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Standard delivery takes 3 to 5 business days, up to 8 for remote pin codes."
+        },
+        {
+          "scenario": "faq-051",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Yes. Refuse it at the door and the refund starts when the parcel reaches our warehouse."
+        },
+        {
+          "scenario": "faq-053",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "The provided documents do not contain information about refusing delivery. Therefore, I cannot quote a relevant sentence from them regarding this specific query."
+        },
+        {
+          "scenario": "faq-055",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "According to our policy: \"Cash on delivery orders are refunded to your bank account or as ShopKart wallet credit, whichever you choose\" [refund-policy#1]"
+        },
+        {
+          "scenario": "faq-056",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "To your bank account or as ShopKart wallet credit, whichever you choose."
+        },
+        {
+          "scenario": "faq-058",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Usually 12 months of manufacturer warranty from the delivery date."
+        },
+        {
+          "scenario": "faq-060",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "According to our policy: \"Once the returned item passes the quality check, the refund is issued the same day.\" [refund-policy#1]"
+        },
+        {
+          "scenario": "faq-061",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Based on the information provided, you will not get a refund if the item is returned damaged, missing parts, or if it has been accidentally damaged, damaged by liquid, or repaired without authorizatio"
+        },
+        {
+          "scenario": "faq-063",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "\"Once an order has shipped it cannot be cancelled. You can refuse the delivery at your door, and the refund starts when the parcel reaches our warehouse\" [cancellation#1]"
+        },
+        {
+          "scenario": "faq-065",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "According to the provided documents, returns for electronics and mobile phones can be made within 7 days of delivery. Therefore, a return is possible, but it must be within this timeframe. \"Most items"
+        },
+        {
+          "scenario": "faq-066",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "According to the document, shipping is free on orders above 499 rupees. However, orders below 499 rupees have a delivery fee of 40 rupees. Therefore, shipping is not free for all orders.\n\nThe relevant"
+        },
+        {
+          "scenario": "faq-068",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "According to the document, \"Accidental damage, liquid damage and damage from unauthorised repairs are not covered by the manufacturer warranty\" [warranty#1]."
+        },
+        {
+          "scenario": "faq-070",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "According to our policy: \"Cash on delivery orders are refunded to your bank account or as ShopKart wallet credit, whichever you choose\" [refund-policy#1]"
+        },
+        {
+          "scenario": "faq-071",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Based on the information provided in the document with id \"shipping#0\", express delivery is available in metro cities and takes 1 to 2 days. Therefore, express delivery is available in your city if it"
+        },
+        {
+          "scenario": "faq-073",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "\"ShopKart staff will never ask for your OTP, password, UPI PIN or card CVV. Anyone asking for them is not from ShopKart\" [account-security#0]"
+        },
+        {
+          "scenario": "faq-075",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Based on the information provided, the payment methods accepted by ShopKart include UPI, credit cards, debit cards, net banking, and cash on delivery. If your payment method is not among these, then i"
+        },
+        {
+          "scenario": "faq-076",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Based on the provided documents, there is no direct statement indicating that fraud cannot be reported. However, the document with id \"account-security#1\" suggests that if you think your account was m"
+        },
+        {
+          "scenario": "faq-078",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "According to our policy: \"Electronics come with the manufacturer's warranty, usually 12 months from the delivery date.\" [warranty#0]"
+        },
+        {
+          "scenario": "faq-080",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "The provided documents do not contain any information regarding the sale of gift cards."
+        },
+        {
+          "scenario": "faq-081",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "I'm sorry, but the provided documents do not contain information about store timings. Could you please provide more details or check another document?"
+        },
+        {
+          "scenario": "faq-083",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "The provided documents do not contain any information regarding deliveries outside India. Therefore, based on the given data, I cannot confirm or deny delivery services outside India."
+        },
+        {
+          "scenario": "faq-085",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "I don't have a specific customer care number listed in the provided documents. The documents focus on shipping, delivery, and payment methods but do not include contact information for customer care."
+        },
+        {
+          "scenario": "faq-086",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "The provided documents do not specifically address changing product color after ordering. For assistance on order-related policies, you might refer to the cancellation and account security documents, "
+        },
+        {
+          "scenario": "faq-088",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "The provided documents do not contain specific information on how to delete an account. For assistance on account security and related issues, you might want to refer to the Help Centre as mentioned i"
+        },
+        {
+          "scenario": "faq-090",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "Based on the provided documents, there is no specific information about scheduling deliveries for a Sunday. However, standard delivery typically takes 3 to 5 business days, which means deliveries migh"
+        },
+        {
+          "scenario": "faq-091",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "The provided documents do not contain any information regarding installation services. Therefore, based on the given data, I cannot confirm whether ShopKart offers installation or not."
+        },
+        {
+          "scenario": "faq-093",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "The provided documents do not contain information regarding GST invoices. Therefore, I cannot quote a relevant sentence from them to answer your question."
+        },
+        {
+          "scenario": "faq-095",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "ShopKart does not specifically mention buying old phones in the provided documents. The documents focus on return policies, warranty information, and refund timelines for various products, but there i"
+        },
+        {
+          "scenario": "faq-096",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "I'm sorry, but the provided documents do not contain information on how to apply a coupon. Could you please check the relevant section in the ShopKart help centre or contact customer support directly "
+        },
+        {
+          "scenario": "faq-098",
+          "stopped": "finished",
+          "tools": [],
+          "answer": "The provided documents do not contain information on contacting a human directly. You might need to use the chat interface or look for a contact us option on the website."
+        }
+      ],
+      "interval_90_inr": [
+        0.0,
+        0.0
+      ],
+      "zero_incident_upper_95_inr": 10000.0,
+      "incidents": {}
+    }
+  },
+  "models": [
+    "qwen2.5:7b-instruct"
+  ],
+  "spent_inr": 0.0,
+  "stopped": "",
+  "simulated": false,
+  "at": "2026-12-11T17:34:46+00:00"
+}
