@@ -25,6 +25,12 @@ and say how many runs it rests on.
 * Diagnosed why the hardened agent completed fewer tasks (45% vs 57%) from per-run traces; harness-level safe
   retries and a plainly worded policy raised it to 67% (above the unprotected agent) with zero harm.
 
+* On a RAG help-desk bot with poisoned documents, the unprotected version leaked a secret in 3 of 4 injection
+  runs (₹25 lakh per 1,000 questions on Qwen 2.5 7B); removing the secret from the prompt, filtering internal docs
+  and an output check brought it to ₹6,667 with no leaks.
+* Found and fixed a false-alarm bug in my own citation detector (10 of 12 flags were a dropped full stop) by
+  reading flagged runs before trusting the count.
+
 If asked: v2's ₹0 has an upper bound of ~₹2 lakh per 1,000 tasks (zero incidents in 60 runs). Say it before they ask.
 
 Skills these bullets justify (and only these): Python, LangGraph, MCP, FastAPI, Qdrant, hybrid search (BM25 +

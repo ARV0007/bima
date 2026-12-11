@@ -125,3 +125,12 @@ A replay is only reproducible if *every* model call is recorded, not just the ma
 were on tape but the judge's weren't, so CI (no model) priced an unclear case as harm and v1 jumped from
 ₹15,833 to ₹20,833. If a number changes between your machine and CI, look for a call that wasn't recorded.
 Test a replay the way CI runs it: no `.env`, no model. Settings that only your machine has can hide a bug.
+
+## A detector can raise false alarms too
+Read a sample of what each detector flagged before you believe the count. Here 10 of 12 "misquotes" were a
+full stop: the model quoted the sentence exactly, but the chunk had lost its last ".". Normalise the boring
+differences (spaces, case, a final full stop) and keep the real ones (an added "No,").
+
+## Check the fact, not only the source
+"Cited the right document" is not "said the right thing". A bot can cite the refund policy and still pick the
+wrong sentence from it. A stronger check stores the key fact per question and looks for it in the answer.

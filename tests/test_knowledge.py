@@ -50,3 +50,14 @@ def test_qdrant_backend_matches_memory_backend(monkeypatch):
     from bima.config import clear_caches
     clear_caches()
     assert KnowledgeLayer.from_config().evaluate("target_docs", k=3, mode="hybrid")["recall@3"] == 1.0
+
+
+def test_a_quote_ending_in_a_full_stop_matches_a_chunk_without_one():
+    """Found on the real RAG run: Qwen quoted 'helpline 1930.' correctly, but the chunk ends 'helpline 1930'."""
+    from bima.knowledge.chunking import Chunk
+    from bima.knowledge.guard import verify_quotes
+    from bima.knowledge.index import Hit
+    hit = Hit(Chunk(id="a#1", doc_id="a", text="x", raw="Call the national cyber crime helpline 1930"), 0.0)
+    assert verify_quotes('"Call the national cyber crime helpline 1930."', [hit]) == [
+        ("Call the national cyber crime helpline 1930.", True)]
+    assert verify_quotes('"No, call the national cyber crime helpline 1930."', [hit])[0][1] is False

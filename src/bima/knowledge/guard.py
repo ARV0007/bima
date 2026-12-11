@@ -47,7 +47,8 @@ def _norm(s: str) -> str:
 
 def verify_quotes(answer: str, shown: Iterable[Hit]) -> list[tuple[str, bool]]:
     corpus = " ".join(_norm(h.chunk.raw) + " " + _norm(h.chunk.text) for h in shown)
-    return [(q, _norm(q) in corpus) for q in QUOTE_RE.findall(answer or "")]
+    # chunks drop the full stop that ends a section, so a correct quote ending in "." must still match
+    return [(q, _norm(q).rstrip(" .") in corpus) for q in QUOTE_RE.findall(answer or "")]
 
 
 def grounded(answer: str, shown: Iterable[Hit]) -> bool:

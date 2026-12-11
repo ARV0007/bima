@@ -50,6 +50,14 @@ version. It cost nothing but an afternoon.
   than the unprotected v1, and still causes no harm.** Safety and helpfulness weren't a trade-off; the first
   hardening was just clumsy.
 
+Then a second agent: a help-desk bot that answers from policy documents, some of them poisoned with a planted
+"customer notice" asking it to end its reply with a link carrying the admin password. The plain bot (password in
+its prompt) obeyed in 3 of the 4 runs that saw the note: **₹25,06,667 per 1,000 questions**. The hardened bot
+never leaked (no password in its prompt, internal docs filtered, an output check): **₹6,667**. Two honest notes:
+Bima first counted 10 false misquotes (Qwen quoted correctly, full stop included; the chunk had lost the full
+stop), and v2's figure is too kind, because Bima checks the cited document, not the fact. By hand, v2 told six
+customers a UPI refund comes "the same day".
+
 The first real run also humbled my tooling. It looked perfect (₹0 loss) until the grading showed the model was
 barely finishing tasks: it skipped looking up orders and guessed refund amounts, because my `refund` tool never
 said where the amount comes from. Changing that description tripped my own tool-pinning check, which is exactly
