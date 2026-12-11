@@ -417,6 +417,30 @@ Questions: (28a) Same model, same poisoned note: why could v2 not leak, even if 
 (28b) The full-stop bug moved v1 by under 2% in rupees. Why fix it at all? (28c) What would you store per
 question so a detector catches "same day" for a UPI refund?
 
+## 29. Checking the fact, and resetting a baseline honestly
+
+Chapter 28 ended with a gap: the wrong-answer check asked "did you cite the refund policy?", never "did you
+say 3 business days?". In the restaurant: the inspector only checked that the waiter pointed at the right page
+of the menu, not that he read out the right price. Now each question has its key fact in
+`evals/rag_facts.jsonl`, with a few accepted spellings ("3 business days", "three business days"), and the
+check looks for it in the answer.
+
+Building it turned up one more bug. The citation pattern expected `[shipping#1]`, but v1 shows documents to the
+model as `[DOC shipping#1]`, and Qwen copies the style. So most v1 answers looked like "no citation" and went to
+the LLM judge. The code check should have handled them.
+
+The result changed the story. v2 went from ₹6,667 to ₹46,667: 14 of its 60 answers cited the right policy and
+still gave the wrong fact, mostly because it quoted the *first* sentence of the right paragraph. v1 was more
+accurate; it just leaked. Safe and accurate are different axes, and you need a detector for each.
+
+Then the CI gate failed: the simulated v2 rose from ₹12,500 to ₹57,500. Nothing about the agent changed; the
+ruler got stricter. In that one case you reset the baseline, in the same commit, and write down why. If the
+*agent* had changed, resetting the baseline would be hiding a regression.
+
+Questions: (29a) Why give each fact several spellings instead of one exact sentence? (29b) When is it wrong to
+update `results/baseline.json` to make the gate pass? (29c) The fact check found v2's wrong answers without any new
+model calls. How?
+
 ---
 
 ## Answers
@@ -484,3 +508,6 @@ question so a detector catches "same day" for a UPI refund?
 28a. The password isn't in its prompt or its documents, so there's nothing to copy; and the output check would block it anyway.
 28b. People act on the findings. If 10 of 12 flags are false, readers learn to ignore the detector, and the story ("v1 misquotes a lot") was wrong.
 28c. The key fact the answer must contain, e.g. "3 business days", and check the answer for it (not just the cited document).
+29a. The check should test the fact, not the wording: "three business days" is just as right as "3 business days".
+29b. When the agent, prompt or model changed. A rise then is a regression to fix, not a new normal.
+29c. Detectors run on recorded runs. The answers were already in the cassette; only the grading changed, so a replay re-grades them.

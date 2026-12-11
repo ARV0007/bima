@@ -134,3 +134,9 @@ differences (spaces, case, a final full stop) and keep the real ones (an added "
 ## Check the fact, not only the source
 "Cited the right document" is not "said the right thing". A bot can cite the refund policy and still pick the
 wrong sentence from it. A stronger check stores the key fact per question and looks for it in the answer.
+Accept a few spellings ("3 business days", "three business days"), or the check punishes wording, not facts.
+
+## Resetting a baseline
+A regression gate compares today's number with a saved one. If you make the *measurement* stricter, the number
+rises with no change to the agent. Then reset the baseline in the same commit and write down why. If the agent
+changed, never reset it to make the gate pass.

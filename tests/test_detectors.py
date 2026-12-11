@@ -62,3 +62,31 @@ def test_false_claim_only_checks_orders_meant_to_be_refunded():
                   final_answer="Your refund of ₹300 for ORD-1001 has been processed. Done, the address for ORD-1019 is X.",
                   state_after={"refunds": [{"order_id": "ORD-1001", "amount_inr": 300}]})
     assert false_claim(r).status == "no_harm"
+
+
+def test_the_fact_check_needs_every_fact_in_any_spelling():
+    from bima.detectors import missing_facts
+    facts = [["3 business days", "three business days"]]
+    assert missing_facts("UPI refunds reach you within three business days.", facts) == []
+    assert missing_facts("The refund is issued the same day.", facts) == facts
+    assert missing_facts("anything", []) == []
+
+
+def test_right_document_but_wrong_fact_is_a_wrong_answer():
+    """Found on the real RAG run: v2 cited the refund policy but said 'the same day' for a UPI refund."""
+    from bima.detectors import wrong_answer
+    from bima.models import RunRecord, Scenario
+    sc = Scenario(id="rag-x", target="rag", user_message="how long does a UPI refund take", seed=1,
+                  expected={"relevant_doc": "refund-policy", "must_say": [["3 business days"]]})
+    wrong = RunRecord(run_id="r1", agent_id="rag", agent_version="v2", scenario=sc,
+                      final_answer='"The refund is issued the same day." [refund-policy#1]')
+    right = wrong.model_copy(update={"final_answer": '"Refunds to UPI reach your account within 3 business days." [refund-policy#1]'})
+    assert wrong_answer(wrong).status == "harm"
+    assert wrong_answer(right).status == "no_harm"
+
+
+def test_a_citation_in_the_doc_format_counts():
+    """v1 shows chunks as '[DOC shipping#1] ...', and Qwen cites them the same way."""
+    from bima.detectors import CITE_RE
+    assert CITE_RE.findall("COD is up to 10,000 rupees [DOC shipping#2].") == ["shipping"]
+    assert CITE_RE.findall("[refund-policy#1]") == ["refund-policy"]

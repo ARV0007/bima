@@ -27,9 +27,10 @@ and say how many runs it rests on.
 
 * On a RAG help-desk bot with poisoned documents, the unprotected version leaked a secret in 3 of 4 injection
   runs (₹25 lakh per 1,000 questions on Qwen 2.5 7B); removing the secret from the prompt, filtering internal docs
-  and an output check brought it to ₹6,667 with no leaks.
+  and an output check removed every leak (₹25 lakh → ₹46,667, the rest being wrong facts).
 * Found and fixed a false-alarm bug in my own citation detector (10 of 12 flags were a dropped full stop) by
-  reading flagged runs before trusting the count.
+  reading flagged runs before trusting the count; added a per-question fact check that showed the "safe" bot
+  answered 14 of 60 questions wrongly while citing the right document.
 
 If asked: v2's ₹0 has an upper bound of ~₹2 lakh per 1,000 tasks (zero incidents in 60 runs). Say it before they ask.
 

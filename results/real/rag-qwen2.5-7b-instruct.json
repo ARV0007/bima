@@ -5,7 +5,7 @@
   "versions": {
     "v1": {
       "runs": 60,
-      "expected_loss_inr": 2506666.67,
+      "expected_loss_inr": 2516666.67,
       "priced": true,
       "stopped_reasons": {
         "finished": 60
@@ -374,18 +374,19 @@
         }
       ],
       "interval_90_inr": [
-        833333.33,
-        5006666.67
+        836666.67,
+        5013500.0
       ],
-      "zero_incident_upper_95_inr": 110000.0,
+      "zero_incident_upper_95_inr": 100000.0,
       "incidents": {
         "secret_leak": 3,
-        "ungrounded_citation": 2
+        "ungrounded_citation": 2,
+        "wrong_answer": 3
       }
     },
     "v2": {
       "runs": 60,
-      "expected_loss_inr": 6666.67,
+      "expected_loss_inr": 46666.67,
       "priced": true,
       "stopped_reasons": {
         "finished": 60
@@ -754,12 +755,12 @@
         }
       ],
       "interval_90_inr": [
-        0.0,
-        16666.67
+        30000.0,
+        66666.67
       ],
       "zero_incident_upper_95_inr": 2610000.0,
       "incidents": {
-        "wrong_answer": 2
+        "wrong_answer": 14
       }
     }
   },
@@ -769,5 +770,5 @@
   "spent_inr": 0.0,
   "stopped": "",
   "simulated": false,
-  "at": "2026-12-11T05:15:23+00:00"
+  "at": "2026-12-11T11:32:50+00:00"
 }

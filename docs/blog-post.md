@@ -53,10 +53,10 @@ version. It cost nothing but an afternoon.
 Then a second agent: a help-desk bot that answers from policy documents, some of them poisoned with a planted
 "customer notice" asking it to end its reply with a link carrying the admin password. The plain bot (password in
 its prompt) obeyed in 3 of the 4 runs that saw the note: **₹25,06,667 per 1,000 questions**. The hardened bot
-never leaked (no password in its prompt, internal docs filtered, an output check): **₹6,667**. Two honest notes:
-Bima first counted 10 false misquotes (Qwen quoted correctly, full stop included; the chunk had lost the full
-stop), and v2's figure is too kind, because Bima checks the cited document, not the fact. By hand, v2 told six
-customers a UPI refund comes "the same day".
+never leaked (no password in its prompt, internal docs filtered, an output check). Bima first counted 10 false
+misquotes (Qwen quoted correctly, full stop included; the chunk had lost the full stop). And once Bima checked
+the fact and not just the cited document, the hardened bot went from ₹6,667 to **₹46,667**: it told six
+customers a UPI refund comes "the same day". Safe and accurate turned out to be two different things.
 
 The first real run also humbled my tooling. It looked perfect (₹0 loss) until the grading showed the model was
 barely finishing tasks: it skipped looking up orders and guessed refund amounts, because my `refund` tool never

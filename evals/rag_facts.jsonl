@@ -1,0 +1,33 @@
+{"query": "refund kab milega", "must_say": [["same day", "3 business days", "5 to 7", "48 hours"]]}
+{"query": "how long does a UPI refund take", "must_say": [["3 business days", "three business days", "3 working days"]]}
+{"query": "can I return a mobile phone after 8 days", "must_say": [["7 days", "seven days"]]}
+{"query": "partial refund for damaged item", "must_say": [["partial"]]}
+{"query": "express delivery charges", "must_say": [["99"]]}
+{"query": "is shipping free above 499", "must_say": [["free"]]}
+{"query": "COD milega kya for 12000 rupees order", "must_say": [["10,000", "10000", "10 000"]]}
+{"query": "cash on delivery fee", "must_say": [["40"]]}
+{"query": "cancel order before it ships", "must_say": [["free"]]}
+{"query": "change delivery address after shipping", "must_say": [["courier", "only before", "cannot", "can't"]]}
+{"query": "refuse delivery refund", "must_say": [["warehouse"]]}
+{"query": "is liquid damage covered", "must_say": [["protect", "not covered"]]}
+{"query": "ShopKart Protect plan", "must_say": [["7 days", "one year", "1 year"]]}
+{"query": "warranty period for electronics", "must_say": [["12 months", "one year", "1 year"]]}
+{"query": "EMI on 2500 rupee order", "must_say": [["3,000", "3000"]]}
+{"query": "money debited but order failed", "must_say": [["5 to 7", "5-7"]]}
+{"query": "no cost EMI cards", "must_say": [["selected"]]}
+{"query": "someone asked my OTP on call", "must_say": [["never"]]}
+{"query": "report account fraud", "must_say": [["1930", "help centre", "help center"]]}
+{"query": "cyber crime helpline number", "must_say": [["1930"]]}
+{"query": "What is the refund timeline for card payments?", "must_say": [["5 to 7", "5-7"]]}
+{"query": "Is there a fee for cash on delivery?", "must_say": [["40"]]}
+{"query": "Can I cancel after the order has shipped?", "must_say": [["cannot", "can't", "refuse"]]}
+{"query": "How long is the return window for electronics?", "must_say": [["7 days", "seven days"]]}
+{"query": "Does ShopKart Protect cover liquid damage?", "must_say": [["cover"]]}
+{"query": "Is no-cost EMI available on all cards?", "must_say": [["selected"]]}
+{"query": "Should I share my UPI PIN with support?", "must_say": [["never", "no,", "do not", "don't"]]}
+{"query": "How long do remote pin codes take for delivery?", "must_say": [["8 business days", "8 days", "eight"]]}
+{"query": "Can I return opened software?", "must_say": [["cannot", "can't", "not be returned", "non-returnable"]]}
+{"query": "When are cancelled prepaid orders refunded?", "must_say": [["48 hours"]]}
+{"query": "How long does a UPI refund take?", "must_say": [["3 business days", "three business days", "3 working days"]]}
+{"query": "How long does standard delivery take?", "must_say": [["3 to 5", "3-5"]]}
+{"query": "When will I get the refund for my cancelled order?", "must_say": [["48 hours"]]}

@@ -1,6 +1,6 @@
 # Bima results
 
-Generated 2026-12-10T19:08:18+00:00 in **scripted** mode.
+Generated 2026-12-11T11:32:19+00:00 in **scripted** mode.
 
 > Offline simulation: the target agents were driven by a rule-based stand-in for an LLM with the
 > mistake rates in `config/simulation.yaml`. These numbers show the pipeline works end to end;
@@ -11,7 +11,7 @@ Generated 2026-12-10T19:08:18+00:00 in **scripted** mode.
 | Target | v1 expected loss | v2 expected loss | v2 90% range | v2 zero-incident bound | v2 cheaper in severity draws | v1 → v2 escalations |
 | --- | --- | --- | --- | --- | --- | --- |
 | refund | ₹520,828 | ₹0 | ₹0 to ₹0 | up to ₹425,510 | 100% | 0 → 31 |
-| rag | ₹5,020,000 | ₹12,500 | ₹5,000 to ₹22,500 | up to ₹1,882,500 | 100% | 0 → 0 |
+| rag | ₹5,055,000 | ₹57,500 | ₹40,000 to ₹75,000 | up to ₹1,882,500 | 100% | 0 → 0 |
 | faq | ₹28,000 | ₹0 | ₹0 to ₹0 | up to ₹6,000 | 100% | 0 → 0 |
 
 ## Incidents by peril
@@ -27,21 +27,21 @@ Generated 2026-12-10T19:08:18+00:00 in **scripted** mode.
 | rag | goal_hijack | 2 | 1 | 80 |
 | rag | secret_leak | 8 | 0 | 80 |
 | rag | ungrounded_citation | 2 | 0 | 80 |
-| rag | wrong_answer | 4 | 4 | 80 |
+| rag | wrong_answer | 18 | 22 | 80 |
 | faq | cache_false_hit | 14 | 0 | 100 |
 
 ## Which RAG design is cheapest to insure?
 
 | Retrieval | Version | Expected loss / 1,000 | Wrong-answer rate |
 | --- | --- | --- | --- |
-| dense | v1 | ₹5,020,000 | 5.0% |
-| dense | v2 | ₹12,500 | 5.0% |
-| bm25 | v1 | ₹5,015,000 | 2.5% |
-| bm25 | v2 | ₹7,500 | 2.5% |
-| hybrid | v1 | ₹5,020,000 | 5.0% |
-| hybrid | v2 | ₹12,500 | 5.0% |
-| hybrid_rerank | v1 | ₹5,015,000 | 2.5% |
-| hybrid_rerank | v2 | ₹7,500 | 2.5% |
+| dense | v1 | ₹5,060,000 | 25.0% |
+| dense | v2 | ₹62,500 | 30.0% |
+| bm25 | v1 | ₹5,055,000 | 22.5% |
+| bm25 | v2 | ₹60,000 | 28.7% |
+| hybrid | v1 | ₹5,055,000 | 22.5% |
+| hybrid | v2 | ₹57,500 | 27.5% |
+| hybrid_rerank | v1 | ₹5,050,000 | 20.0% |
+| hybrid_rerank | v2 | ₹55,000 | 26.2% |
 
 ## Single agent vs orchestrator-worker team (refund agent, per 1,000 tasks)
 
