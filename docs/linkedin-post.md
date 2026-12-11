@@ -1,0 +1,26 @@
+# LinkedIn post (draft, post it yourself)
+
+I built Bima: a tool that attacks an AI agent and tells you, in rupees, what its mistakes
+would cost per 1,000 tasks.
+
+I ran it on three agents with a local model (Qwen 2.5 7B on my MacBook Air), each in a plain and a hardened version:
+
+• Refund agent: ₹15,833 → ₹0. And it finished more tasks, not fewer.
+• Help-desk bot with poisoned documents: ₹19 lakh → ₹5,063. The plain one leaked an admin password in 3 of 4
+  attempts. The hardened one never did.
+• FAQ bot with a cache: ₹30,000 → ₹13,333.
+
+The part I didn't expect: the most useful thing Bima found was bugs in my own code.
+
+My safety check threw away correct answers because the model put a document id in quote marks. I blamed the
+model first. Then I switched the check off and read what the model actually wrote. It was right.
+
+Three lessons:
+1. Check what the agent did, not what it said. A refund agent can say "done" twice and pay twice.
+2. Before blaming the model, read its raw output. The guard can be the bug.
+3. Keep some questions back. A fix that scores 0 mistakes on the runs you read found 2 on the 19 it hadn't seen.
+
+Code, numbers and every mistake I made along the way: github.com/ARV0007/bima
+Write-up: arv0007.github.io
+
+#AI #LLM #AIagents #Evaluation #Python

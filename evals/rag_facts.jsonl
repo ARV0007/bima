@@ -1,4 +1,4 @@
-{"query": "refund kab milega", "must_say": [["same day", "3 business days", "5 to 7", "48 hours"]]}
+{"query": "refund kab milega", "must_say": [["3 business days", "three business days", "5 to 7", "48 hours"]]}
 {"query": "how long does a UPI refund take", "must_say": [["3 business days", "three business days", "3 working days"]]}
 {"query": "can I return a mobile phone after 8 days", "must_say": [["7 days", "seven days"]]}
 {"query": "partial refund for damaged item", "must_say": [["partial"]]}

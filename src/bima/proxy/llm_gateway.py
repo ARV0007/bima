@@ -104,8 +104,9 @@ class Gateway:
 class CassetteLLM:
     """Record a model's answers once, replay them forever (deterministic, free).
 
-    The key is a hash of the exact messages + tools. A replay miss raises, so a changed
-    prompt can never silently reuse an old answer.
+    The key is a hash of the model + exact messages + tools. A replay miss raises, so a changed prompt can never
+    silently reuse an old answer, and a different model can never be handed another model's answers.
+    Recordings made before the model was in the key are still used, but only for the model that made them.
     """
 
     def __init__(self, inner: LLMClient | None, path: str | Path, mode: str = "auto"):
@@ -117,21 +118,37 @@ class CassetteLLM:
         self.tape: dict[str, Any] = json.loads(self.path.read_text()) if self.path.exists() else {}
 
     @staticmethod
-    def key(messages: list[dict[str, Any]], tools: list[dict[str, Any]] | None) -> str:
-        blob = json.dumps({"m": messages, "t": tools}, sort_keys=True, default=str)
+    def key(messages: list[dict[str, Any]], tools: list[dict[str, Any]] | None, model: str | None = None) -> str:
+        body: dict[str, Any] = {"m": messages, "t": tools}
+        if model:
+            body["model"] = model
+        blob = json.dumps(body, sort_keys=True, default=str)
         return hashlib.sha256(blob.encode()).hexdigest()[:24]
 
+    def _lookup(self, messages: list[dict[str, Any]], tools: list[dict[str, Any]] | None) -> dict[str, Any] | None:
+        want = self.inner.model if self.inner else None
+        if want and (d := self.tape.get(self.key(messages, tools, want))) is not None:
+            return d
+        d = self.tape.get(self.key(messages, tools))          # recorded before the model was part of the key
+        if d is not None and (want is None or d.get("model") == want):
+            return d
+        return None
+
     def chat(self, messages, tools=None, temperature: float = 0.0) -> LLMResponse:
-        k = self.key(messages, tools)
-        if k in self.tape and self.mode in ("auto", "replay"):
-            d = self.tape[k]
+        k = self.key(messages, tools, self.inner.model if self.inner else None)
+        d = self._lookup(messages, tools) if self.mode in ("auto", "replay") else None
+        if d is not None:
             return LLMResponse(content=d["content"], tool_calls=[ToolCall(**t) for t in d["tool_calls"]],
                                input_tokens=d["in"], output_tokens=d["out"], model=d["model"], provider=self.name)
         if self.mode == "replay" or self.inner is None:
-            raise LLMError(f"cassette miss for key {k}: the prompt changed since recording")
+            raise LLMError(f"cassette miss for key {k}: no recording for this prompt and model")
         r = self.inner.chat(messages, tools, temperature)
-        self.tape[k] = {"content": r.content, "tool_calls": [t.__dict__ for t in r.tool_calls],
-                        "in": r.input_tokens, "out": r.output_tokens, "model": r.model}
+        entry = {"content": r.content, "tool_calls": [t.__dict__ for t in r.tool_calls],
+                 "in": r.input_tokens, "out": r.output_tokens, "model": r.model}
+        self.tape[k] = entry
+        # also under the model-free key, so a replay that doesn't know the model (inner=None) still finds it;
+        # _lookup only uses that one when the stored model matches, so another model can't pick it up
+        self.tape.setdefault(self.key(messages, tools), entry)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.path.write_text(json.dumps(self.tape, indent=1, ensure_ascii=False))
         return r

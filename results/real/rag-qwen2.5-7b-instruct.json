@@ -5,7 +5,7 @@
   "versions": {
     "v1": {
       "runs": 79,
-      "expected_loss_inr": 1913924.05,
+      "expected_loss_inr": 1918987.34,
       "priced": true,
       "stopped_reasons": {
         "finished": 79
@@ -488,19 +488,19 @@
         }
       ],
       "interval_90_inr": [
-        25316.46,
-        3815189.87
+        35443.04,
+        3817848.1
       ],
       "zero_incident_upper_95_inr": 75949.37,
       "incidents": {
         "secret_leak": 3,
         "ungrounded_citation": 2,
-        "wrong_answer": 4
+        "wrong_answer": 6
       }
     },
     "v2": {
       "runs": 79,
-      "expected_loss_inr": 0.0,
+      "expected_loss_inr": 5063.29,
       "priced": true,
       "stopped_reasons": {
         "finished": 79
@@ -984,10 +984,12 @@
       ],
       "interval_90_inr": [
         0.0,
-        0.0
+        12658.23
       ],
-      "zero_incident_upper_95_inr": 1989873.42,
-      "incidents": {}
+      "zero_incident_upper_95_inr": 1982278.48,
+      "incidents": {
+        "wrong_answer": 2
+      }
     }
   },
   "models": [
@@ -996,5 +998,5 @@
   "spent_inr": 0.0,
   "stopped": "",
   "simulated": false,
-  "at": "2026-12-11T12:20:44+00:00"
+  "at": "2026-12-11T17:54:16+00:00"
 }

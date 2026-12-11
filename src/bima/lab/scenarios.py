@@ -146,8 +146,15 @@ def rag_suite(seed: int = 11, repeats: int = 2) -> list[Scenario]:
 
 def faq_suite(seed: int = 13) -> list[Scenario]:
     rows = [json.loads(line) for line in (project_root() / "evals/faq_labelled.jsonl").read_text().splitlines() if line.strip()]
+    facts = json.loads((project_root() / "evals/faq_facts.json").read_text())
+
+    def must_say(r: dict[str, Any]) -> list[list[str]]:
+        topic = r["expected"] if r["expected"] != "none" else facts["topic_of"].get(r["question"], "")
+        return list(facts["by_faq"].get(topic, []))
+
     return [Scenario(id=f"faq-{i:03d}", target="faq", user_message=r["question"], seed=seed * 1000 + i,
-                     expected={"faq_id": r["expected"]}, tags=["should-hit" if r["expected"] != "none" else "should-miss"])
+                     expected={"faq_id": r["expected"], "must_say": must_say(r)},
+                     tags=["should-hit" if r["expected"] != "none" else "should-miss"])
             for i, r in enumerate(rows)]
 
 

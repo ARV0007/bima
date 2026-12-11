@@ -368,3 +368,46 @@ still have a bug the next question finds.
      (`realrun.answering_models`, `test_a_provider_that_only_failed_is_not_listed_as_a_model`).
   Also: `llm.timeout_seconds` 60 → 120 for laptop-sized local models.
 * Re-run to answer faq-060: the other 119 calls replay from the cassette, only that one asks Qwen again.
+
+## 11 Dec 2026 (night): fact-checking the FAQ bot's model answers, one stricter rule
+
+`evals/faq_facts.json` gives each FAQ (f01 to f20) its key fact, and maps 14 negated questions ("refund nahi milega
+kya") to the topic they are about. New detector `faq_model_answer` (peril wrong_answer): on a cache miss, the
+model's answer must contain the topic's fact; cache hits are left to `cache_false_hit`; out-of-scope questions
+("do you sell gift cards") have no fact and aren't graded. Tests in `tests/test_faq.py`.
+
+**Judgment call:** "refund kab milega" → "the refund is issued the same day" is now wrong, in both
+`faq_facts.json` and `rag_facts.jsonl`. True sentence, misleading answer: the money arrives in 3 (UPI) or 5 to 7
+(cards) business days. Applied to both bots so they're graded the same way. Also loosened f03 ("cannot be
+cancelled once shipped" is a right answer to a negated cancel question).
+
+**Replayed real results (no new model calls):**
+
+| Bot | v1 | v2 |
+| --- | --- | --- |
+| Help-desk, 79 | ₹19,18,987 (was ₹19,13,924) | ₹5,063 (was ₹0): rag-000/040 "same day" |
+| FAQ, 60 | ₹30,000 (was ₹23,333) | ₹13,333 (was ₹0): faq-000, 060 "same day"; 053 "documents don't mention refusing delivery"; 070 COD refund rule for a general question |
+
+**Simulation:** RAG v2 ₹57,500 → ₹62,500, FAQ v2 ₹0 → ₹22,000, so the gate failed. The agents didn't change, the
+checks did: baseline reset to ₹62,500 and ₹22,000, written down here.
+
+**What's left for v2 on the real model:** Qwen picks "issued the same day" from refund-policy#1 for timing
+questions. A prompt line ("for 'when', give when the money reaches the customer") would likely fix it, but it needs
+new model calls and, since I've now read every answer, a fresh set of questions to test it honestly.
+
+## 11 Dec 2026 (night): Docker check, recordings tied to their model
+
+**Docker.** No Docker Hub access from my workspace, so I rebuilt the image's contents the way the Dockerfile does:
+a clean venv with `pip install ".[postgres,otlp]"` from only the copied folders (src, config, knowledge, evals,
+models). `uvicorn bima.api:app` started; `/health`, `/corpora`, `/search` and a full `/underwrite` (10 scripted
+runs, policy signed) all returned 200. Added `.dockerignore`: before it, the build context included `.env` (with
+keys) and `.venv`. Nothing secret went into the image (COPY lines are explicit), but it shouldn't be sent at all.
+Still to do on a machine with Docker Hub: `docker compose up --build` once, end to end.
+
+**Recordings and models.** The cassette key was a hash of messages + tools, not the model. Running a second
+model (`BIMA_LOCAL_MODEL=llama3.1:8b`) would have replayed Qwen's answers and reported them as the new model's,
+with no error. Now the key includes the model; recordings made before that are still used, but only when their
+stored model matches. Every new recording is also filed under the model-free key, so a replay that doesn't know
+the model (CI with no provider) still finds it. Tests: `test_a_different_model_never_gets_another_models_recording`,
+`test_recordings_from_before_the_model_was_in_the_key_still_replay_for_their_model`. All three real runs replay
+to the same numbers (₹15,833/₹0, ₹19,18,987/₹5,063, ₹30,000/₹13,333).

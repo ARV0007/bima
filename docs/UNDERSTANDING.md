@@ -501,6 +501,12 @@ But notice what was really tested. The counter never asks the chef, so the cache
 model. This real run mostly confirms the simulation. The chef's own 37 answers weren't graded, because the FAQ
 questions have no key facts written down yet. A result is only as wide as its checks.
 
+Update, same night: the FAQ topics now have key facts (`evals/faq_facts.json`), so the chef's answers are graded
+too. The counter (cache) stayed clean in v2, but 4 of the chef's 38 dishes were wrong, two of them "the refund is
+issued the same day" for "when will I get my refund". That answer is a true sentence from the policy and still
+misleads, so we now count it as wrong for both bots. Deciding what counts as right is part of building an eval,
+and it has to be written down and applied the same way everywhere.
+
 One run also showed a sneaky problem: Qwen timed out, the gateway quietly tried Gemini as a backup, Gemini
 failed, and the run was still marked "finished" with Gemini's name on the result file. Fixed: errors are
 reported, and only models that actually answered are listed.
@@ -508,6 +514,25 @@ reported, and only models that actually answered are listed.
 Questions: (32a) Why would the FAQ v1 loss be about the same with GPT, Gemini or Qwen? (32b) Why is a silent
 fallback to another model a problem for an evaluation, even if it helps uptime? (32c) What would you add to the
 FAQ questions so Qwen's own answers get checked?
+
+## 33. Shipping it: Docker, and recordings that know who answered
+
+Two last checks before calling Bima finished.
+
+**Docker.** A Dockerfile is a recipe: start from Python, copy these folders, install, run the API. I couldn't
+download the base image from my workspace, so I followed the recipe by hand in a clean environment and called
+the API: health, search and a full underwriting run all worked. I also added `.dockerignore`, the list of things
+the recipe must never even see. Without it, `.env` (your keys) was being sent to Docker on every build. It
+never ended up in the image, but the safe habit is to never send it at all.
+
+**Recordings.** Each recorded answer was filed under the conversation it answered, but not under *who* answered.
+In the restaurant: the order book said "table 4: dal makhani" but not which chef cooked it. Bring in a new chef
+for a taste test, and the book would serve the old chef's dal and say the new chef made it. Now the chef's name
+is part of the entry. Old entries still work, but only for the chef who cooked them.
+
+Questions: (33a) Why does `.dockerignore` matter if the Dockerfile only copies named folders? (33b) What would a
+"second model" comparison have shown before this fix, and why would nobody have noticed? (33c) Why keep the old
+recordings usable instead of throwing them away and re-recording?
 
 ---
 
@@ -588,3 +613,6 @@ FAQ questions so Qwen's own answers get checked?
 32a. The mistakes come from the cache's similarity match, which runs before any model is called.
 32b. The number is supposed to describe one model. A hidden fallback mixes in another model's behaviour, so you can't tell whose answer you're pricing.
 32c. The key fact each answer must contain (like evals/rag_facts.jsonl), then the same fact check on cache misses.
+33a. Docker sends the whole folder (the build context) to the builder first. Secrets in it can leak through caches, logs or a later careless COPY . line.
+33b. The second model would have scored exactly like Qwen on every replayed question, because it was Qwen's answers. No error, so it looks like a real result.
+33c. They are hours of real model time, and CI replays them for free. The model check makes reusing them safe.

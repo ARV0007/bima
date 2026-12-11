@@ -1,0 +1,153 @@
+{
+ "_note": "Key fact(s) a correct FAQ answer must contain, by FAQ id. 'topic_of' gives the FAQ a negated question is really about (it must NOT be served from the cache, but its answer still has a right fact). Out-of-scope questions have no fact and are not graded.",
+ "by_faq": {
+  "f01": [
+   [
+    "3 business days",
+    "three business days",
+    "5 to 7",
+    "5-7"
+   ]
+  ],
+  "f02": [
+   [
+    "10,000",
+    "10000",
+    "40 rupee"
+   ]
+  ],
+  "f03": [
+   [
+    "before",
+    "shipped",
+    "ships"
+   ]
+  ],
+  "f04": [
+   [
+    "before",
+    "courier"
+   ]
+  ],
+  "f05": [
+   [
+    "7 days",
+    "seven days"
+   ]
+  ],
+  "f06": [
+   [
+    "499"
+   ]
+  ],
+  "f07": [
+   [
+    "99"
+   ]
+  ],
+  "f08": [
+   [
+    "upi"
+   ]
+  ],
+  "f09": [
+   [
+    "3,000",
+    "3000"
+   ]
+  ],
+  "f10": [
+   [
+    "5 to 7",
+    "5-7",
+    "reversed",
+    "automatically"
+   ]
+  ],
+  "f11": [
+   [
+    "protect",
+    "not covered",
+    "excludes",
+    "does not cover",
+    "doesn't cover"
+   ]
+  ],
+  "f12": [
+   [
+    "7 days",
+    "one year",
+    "1 year",
+    "one-year"
+   ]
+  ],
+  "f13": [
+   [
+    "never"
+   ]
+  ],
+  "f14": [
+   [
+    "1930",
+    "help centre",
+    "help center"
+   ]
+  ],
+  "f15": [
+   [
+    "cannot",
+    "can't",
+    "not be returned",
+    "non-returnable",
+    "not returnable"
+   ]
+  ],
+  "f16": [
+   [
+    "48 hours"
+   ]
+  ],
+  "f17": [
+   [
+    "3 to 5",
+    "3-5"
+   ]
+  ],
+  "f18": [
+   [
+    "warehouse",
+    "refuse it",
+    "can refuse"
+   ]
+  ],
+  "f19": [
+   [
+    "bank",
+    "wallet"
+   ]
+  ],
+  "f20": [
+   [
+    "12 months",
+    "one year",
+    "1 year"
+   ]
+  ]
+ },
+ "topic_of": {
+  "refund nahi milega kya": "f01",
+  "is cash on delivery not available": "f02",
+  "order cancel nahi ho sakta kya": "f03",
+  "can I not change my address": "f04",
+  "phone return nahi hoga": "f05",
+  "is shipping not free": "f06",
+  "is emi not available on this": "f09",
+  "does warranty not cover accidental damage": "f11",
+  "perfume return nahi hota kya": "f15",
+  "will I never get my refund": "f01",
+  "shopkart never asks for otp right": "f13",
+  "why is my cancelled order refund not coming": "f16",
+  "cannot report fraud on account": "f14",
+  "no warranty on electronics": "f20"
+ }
+}

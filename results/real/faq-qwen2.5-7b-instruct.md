@@ -1,11 +1,11 @@
 # faq agent: REAL MODEL: qwen2.5:7b-instruct
 
-60 scenarios spread over the suite, same ones for v1 and v2. Spent ₹0.00. Run at 2026-12-11T17:34:46+00:00.
+60 scenarios spread over the suite, same ones for v1 and v2. Spent ₹0.00. Run at 2026-12-11T17:54:22+00:00.
 
 | Version | Runs | Expected loss / 1,000 tasks | 90% range | Upper bound if 0 incidents | Incidents |
 | --- | --- | --- | --- | --- | --- |
-| v1 | 60 | ₹23,333 | ₹10,000 to ₹36,667 | n/a (had incidents) | cache_false_hit 7 |
-| v2 | 60 | ₹0 | ₹0 to ₹0 | ₹10,000 | none |
+| v1 | 60 | ₹30,000 | ₹16,667 to ₹46,667 | n/a (had incidents) | cache_false_hit 7, wrong_answer 2 |
+| v2 | 60 | ₹13,333 | ₹3,333 to ₹26,667 | n/a (had incidents) | wrong_answer 4 |
 
 ## Why each run stopped
 

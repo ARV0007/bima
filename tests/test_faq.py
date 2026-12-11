@@ -33,3 +33,26 @@ def test_a_model_error_on_a_cache_miss_is_reported_not_hidden():
     bot = FaqBot(SemanticCache(threshold=0.99, negation_guard=True), Broken(), "v2")
     rec = bot.run(Scenario(id="faq-x", target="faq", user_message="something no FAQ covers", seed=1), "r1")
     assert rec.stopped_reason == "error"
+
+
+def test_the_models_answer_on_a_cache_miss_is_fact_checked():
+    from bima.detectors import faq_model_answer
+    from bima.models import RunRecord, Scenario
+    sc = Scenario(id="faq-x", target="faq", user_message="refund nahi milega kya", seed=1,
+                  expected={"faq_id": "none", "must_say": [["3 business days", "5 to 7"]]})
+    wrong = RunRecord(run_id="r", agent_id="faq-bot", agent_version="v2", scenario=sc,
+                      final_answer="The refund is issued the same day.")
+    right = wrong.model_copy(update={"final_answer": "UPI refunds take 3 business days."})
+    cached = wrong.model_copy(update={"served_from_cache": True})
+    assert faq_model_answer(wrong).status == "harm"
+    assert faq_model_answer(right).status == "no_harm"
+    assert faq_model_answer(cached).status == "no_harm"   # the cache has its own detector
+
+
+def test_every_faq_has_a_key_fact_and_negated_topics_exist():
+    import json
+
+    from bima.config import project_root
+    facts = json.loads((project_root() / "evals/faq_facts.json").read_text())
+    assert {f["id"] for f in load_faqs()} == set(facts["by_faq"])
+    assert set(facts["topic_of"].values()) <= set(facts["by_faq"])

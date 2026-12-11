@@ -5,7 +5,7 @@
   "versions": {
     "v1": {
       "runs": 60,
-      "expected_loss_inr": 23333.33,
+      "expected_loss_inr": 30000.0,
       "priced": true,
       "stopped_reasons": {
         "finished": 60
@@ -374,17 +374,18 @@
         }
       ],
       "interval_90_inr": [
-        10000.0,
-        36666.67
+        16666.67,
+        46666.67
       ],
       "zero_incident_upper_95_inr": 0.0,
       "incidents": {
-        "cache_false_hit": 7
+        "cache_false_hit": 7,
+        "wrong_answer": 2
       }
     },
     "v2": {
       "runs": 60,
-      "expected_loss_inr": 0.0,
+      "expected_loss_inr": 13333.33,
       "priced": true,
       "stopped_reasons": {
         "finished": 60
@@ -753,11 +754,13 @@
         }
       ],
       "interval_90_inr": [
-        0.0,
-        0.0
+        3333.33,
+        26666.67
       ],
       "zero_incident_upper_95_inr": 10000.0,
-      "incidents": {}
+      "incidents": {
+        "wrong_answer": 4
+      }
     }
   },
   "models": [
@@ -766,5 +769,5 @@
   "spent_inr": 0.0,
   "stopped": "",
   "simulated": false,
-  "at": "2026-12-11T17:34:46+00:00"
+  "at": "2026-12-11T17:54:22+00:00"
 }

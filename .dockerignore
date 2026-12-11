@@ -1,0 +1,15 @@
+# Keep secrets and local junk out of the build context (only the COPY lines in the Dockerfile go into the image)
+.env
+.env.*
+!.env.example
+.venv
+.git
+**/__pycache__
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.coverage
+*.db
+cassettes
+results
+docs

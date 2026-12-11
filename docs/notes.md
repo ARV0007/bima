@@ -149,6 +149,10 @@ A gateway that falls back to another provider is good for uptime and bad for mea
 "Qwen" result may contain another model's answer. Record which model answered each call, list only those, and
 say in the result if more than one did.
 
+## A recording must know who said it
+Record/replay keyed only on the prompt will happily replay model A's answer when you ask model B. Put the model in
+the key, or a comparison between models compares one model with itself.
+
 ## Resetting a baseline
 A regression gate compares today's number with a saved one. If you make the *measurement* stricter, the number
 rises with no change to the agent. Then reset the baseline in the same commit and write down why. If the agent
