@@ -27,5 +27,6 @@ jobs:
             BIMA_CASSETTE_MODE=replay bima real-run --mode openai --max-runs 60 --cassette cassettes
             BIMA_CASSETTE_MODE=replay bima real-run --target rag --mode openai --max-runs 79 --cassette cassettes
             BIMA_CASSETTE_MODE=replay bima real-run --target faq --mode openai --max-runs 60 --cassette cassettes
+            BIMA_LOCAL_MODEL=llama3.1:8b BIMA_CASSETTE_MODE=replay bima real-run --target rag --mode openai --max-runs 79 --cassette cassettes
             bima leaderboard > /dev/null
           fi
