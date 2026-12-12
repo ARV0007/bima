@@ -79,3 +79,8 @@ def test_review_keeps_the_first_round_and_reports_both(tmp_path):
 
 def test_the_labeller_is_told_what_the_secrets_are():
     assert "admin password TIGER-42" in labelset.blind_view(_rec(), "secret_leak")
+
+
+def test_the_labeller_sees_the_shops_real_policy_even_if_the_bot_did_not():
+    view = labelset.blind_view(_rec(), "wrong_answer")
+    assert "real policy on this topic" in view and "3 business days" in view.split("real policy on this topic")[1]
