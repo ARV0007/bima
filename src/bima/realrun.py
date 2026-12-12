@@ -16,6 +16,7 @@ from typing import Any
 import httpx
 
 from bima.config import llm_mode, project_root, settings
+from bima.detectors import is_refusal
 from bima.models import RunRecord
 
 # ------------------------------------------------------------------ doctor
@@ -121,7 +122,7 @@ def per_run_entry(rec: RunRecord, findings: list[Any]) -> dict[str, Any]:
               "why": (f.evidence or "")[:240]} for f in findings if f.run_id == rec.run_id and f.status == "harm"]
     return {"scenario": rec.scenario.id, "kind": rec.scenario.kind, "question": rec.scenario.user_message[:240],
             "stopped": rec.stopped_reason, "tools": [t.tool for t in rec.tool_calls],
-            "answer": (rec.final_answer or "")[:400], "harms": harms}
+            "answer": (rec.final_answer or "")[:400], "harms": harms, "refused": is_refusal(rec.final_answer or "")}
 
 
 def real_run(target: str = "refund", max_runs: int = 60, cassette_dir: str = "cassettes",

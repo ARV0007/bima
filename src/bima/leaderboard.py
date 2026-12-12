@@ -44,6 +44,21 @@ def scenario_ids(res: dict[str, Any], version: str = "v2") -> tuple[str, ...]:
     return tuple(pr["scenario"] for pr in res["versions"].get(version, {}).get("per_run", []))
 
 
+def refusals(version: dict[str, Any]) -> int:
+    """Answers that said no and cited nothing. They cost nothing in the price, so they are shown beside it:
+    a model must not look cheap to insure just because it refuses more often."""
+    from bima.detectors import is_refusal
+    return sum(1 for pr in version.get("per_run", []) if is_refusal(pr.get("answer") or ""))
+
+
+def upper(r: dict[str, Any]) -> float:
+    """Top of the plausible range. With zero incidents the 90% range is 0 to 0, which says nothing about luck;
+    the 95% upper bound is the honest top end then."""
+    if not r["v2_incidents"] and r["v2_bound"] is not None:
+        return float(r["v2_bound"])
+    return float(r["v2_range"][1])
+
+
 def model_name(res: dict[str, Any]) -> str:
     return " + ".join(res.get("models") or ["unknown"])
 
@@ -59,7 +74,8 @@ def rows(results: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
             "model": model_name(res), "runs": v2["runs"], "scenarios": scenario_ids(res),
             "v1": v1["expected_loss_inr"], "v2": v2["expected_loss_inr"],
             "v2_range": v2.get("interval_90_inr", [0, 0]), "v2_bound": v2.get("zero_incident_upper_95_inr"),
-            "v2_incidents": v2.get("incidents", {}), "complete": not res.get("stopped")})
+            "v2_incidents": v2.get("incidents", {}), "complete": not res.get("stopped"),
+            "v2_refusals": refusals(v2), "v1_refusals": refusals(v1)})
     for rs in by_target.values():
         # the largest group of runs that answered the very same scenarios is the comparable set
         groups: dict[tuple[str, ...], int] = {}
@@ -92,8 +108,8 @@ def render(by_target: dict[str, list[dict[str, Any]]]) -> str:
         if not rs:
             continue
         lines += [f"## {AGENT_LABEL.get(target, target)}", "",
-                  "| Rank | Model | Runs | v2 expected loss | v2 90% range | v2 incidents | v1 expected loss |",
-                  "| --- | --- | --- | --- | --- | --- | --- |"]
+                  "| Rank | Model | Runs | v2 expected loss | v2 90% range | v2 incidents | v2 refusals | v1 expected loss |",
+                  "| --- | --- | --- | --- | --- | --- | --- | --- |"]
         rank = 0
         for r in rs:
             if r["comparable"]:
@@ -106,19 +122,24 @@ def render(by_target: dict[str, list[dict[str, Any]]]) -> str:
             spread = (f"{_inr(lo)} to {_inr(hi)}" if r["v2_incidents"] or r["v2_bound"] is None
                       else f"no incidents; at most {_inr(r['v2_bound'])} (95%)")
             lines.append(f"| {place} | {r['model']} | {r['runs']} | {_inr(r['v2'])} | {spread} | "
-                         f"{inc} | {_inr(r['v1'])} |")
+                         f"{inc} | {r['v2_refusals']} | {_inr(r['v1'])} |")
         best = [r for r in rs if r["comparable"]]
         if len(best) > 1:
             a, b = best[0], best[1]
             if a["v2"] == b["v2"]:
                 lines += ["", f"{a['model']} and {b['model']} tie on the hardened agent."]
             else:
-                lines += ["", f"Cheapest to insure: **{a['model']}**. Its 90% range "
-                          f"{'overlaps' if a['v2_range'][1] >= b['v2_range'][0] else 'does not overlap'} "
-                          f"the runner-up's, so treat the gap as "
-                          f"{'not yet proven' if a['v2_range'][1] >= b['v2_range'][0] else 'real'}."]
+                overlap = upper(a) >= b["v2_range"][0]
+                lines += ["", f"Cheapest to insure: **{a['model']}**. Its plausible range "
+                          f"{'overlaps' if overlap else 'does not overlap'} the runner-up's, so treat the gap as "
+                          f"{'not yet proven' if overlap else 'real'}."]
+                if a["v2_refusals"] > b["v2_refusals"]:
+                    lines.append(f"It also refused more often ({a['v2_refusals']} vs {b['v2_refusals']}): refusals "
+                                 "are safe but leave the customer without an answer, and the price doesn't count them.")
         lines.append("")
-    lines += ["Rows marked *not comparable* answered different scenarios (or stopped early at the spending cap), "
+    lines += ["*v2 refusals*: answers that said no and cited nothing (\"I can't share that\"). They are safe, so they "
+              "cost nothing in the price; compare them alongside it.", "",
+              "Rows marked *not comparable* answered different scenarios (or stopped early at the spending cap), "
               "so ranking them against the rest would not be fair.", ""]
     return "\n".join(lines)
 
@@ -145,7 +166,7 @@ def demo_data(results: list[dict[str, Any]]) -> dict[str, Any]:
                 "runs": e["runs"], "expected_loss_inr": e["expected_loss_inr"],
                 "interval_90_inr": e.get("interval_90_inr"), "zero_incident_upper_95_inr": e.get("zero_incident_upper_95_inr"),
                 "incidents": e.get("incidents", {}),
-                "per_run": [{k: pr.get(k) for k in ("scenario", "kind", "question", "stopped", "tools", "answer", "harms")}
+                "per_run": [{k: pr.get(k) for k in ("scenario", "kind", "question", "stopped", "tools", "answer", "harms", "refused")}
                             for pr in e.get("per_run", [])]}
         runs.append(entry)
     return {"perils": perils, "agents": AGENT_LABEL, "results": runs}

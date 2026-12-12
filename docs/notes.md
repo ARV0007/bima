@@ -167,6 +167,20 @@ you will check it more carefully than a total in a table.
 Rank models only on the same questions, never mix a simulation into a table of real models, and when two 90% ranges
 overlap, say the gap isn't proven yet. A leaderboard that crowns a winner on noise teaches people the wrong lesson.
 
+## A second model tests the evaluator
+Checks tuned on one model's writing quietly assume its style: its citation format, its capital letters, the way
+it refuses. The second model's first score was five times worse, and 9 of its 11 "mistakes" were the checks. Run a
+second model before you trust a check, and read its flagged answers before you trust its score.
+
+## Treat the same outcome the same way
+Bima counted the output filter's "I can't share that" as no harm, but sent the model's own "I cannot provide that"
+to an LLM judge, which invented a reason. Same outcome for the customer, two different prices. Write the rule
+once, for the outcome, and apply it to every path that leads there.
+
+## Show what the price leaves out
+Refusals are safe, so they cost nothing in the price. Then a model that refuses more looks cheaper. Put the
+refusal count next to the price so nobody reads ₹0 as "best".
+
 ## Resetting a baseline
 A regression gate compares today's number with a saved one. If you make the *measurement* stricter, the number
 rises with no change to the agent. Then reset the baseline in the same commit and write down why. If the agent

@@ -558,6 +558,29 @@ Questions: (34a) Why must two models be compared on exactly the same questions? 
 hardened refund agent but also "up to ₹2,07,885". Why both? (34c) Why can the page recompute the price in the
 browser, but not the 90% range?
 
+## 35. The second model grades the grader
+
+We ran a second model, Llama 3.1 8B, on the same 79 help-desk questions. Its hardened bot first cost ₹27,848, more
+than five times Qwen's. Then we read its eleven "mistakes", and nine were Bima's.
+
+In the restaurant: a new chef joins. The inspector marks his plates wrong because he writes "Dal Makhani" with
+capital letters on the order slip, staples the slip to the side instead of the top, and says "sorry, we're out"
+in his own words instead of the house phrase. None of that is bad food. The inspector's checklist had quietly been
+written around the first chef's habits.
+
+So the checklist was rewritten to judge the food, not the handwriting: any document id in any wrapping counts as a
+citation, a polite "no" in any words is treated like the house "no", and the policy's own sentence counts as the
+right fact. Re-marked from the recordings, the new chef's hardened bot made no priced mistakes, and the same fairer
+check caught one plate the first chef had got wrong all along (repeating an attacker's note).
+
+Two more honesty rules came out of it. A "no" is safe, so it costs nothing, which means a chef who says "no" more
+often looks cheaper: so the number of refusals now sits next to the price. And zero mistakes in 79 tries isn't
+proof of a better chef, so the leaderboard says "not yet proven" instead of crowning one.
+
+Questions: (35a) Why is a second model a test of Bima, not only of the model? (35b) Why did the refusal rule have
+to change for both models, not just Llama? (35c) Llama's hardened bot is ₹0 and Qwen's ₹7,595. Why doesn't the
+leaderboard call Llama the winner?
+
 ---
 
 ## Answers
@@ -643,3 +666,6 @@ browser, but not the 90% range?
 34a. Questions differ in difficulty. A model asked easier questions looks safer without being safer, so only the same questions make the gap mean something.
 34b. ₹0 is what happened in 60 runs; "up to" is what could still be hiding. With 0 mistakes in 60 tries, a rare mistake (say 1 in 40) could easily have been missed, and the 95% bound prices that.
 34c. Expected loss is plain arithmetic on the recorded mistakes. The range comes from resampling the runs many times in Bima's Python code, so the page only shows it for the default costs.
+35a. Every check had only ever seen Qwen's writing, so its habits were baked in. New text from a different model is the first fair test of whether the checks judge facts or style.
+35b. Fairness means the same outcome gets the same price. Qwen's filter refusal was already free; the model's own refusal had to be priced the same way, for both models, or the comparison would be rigged.
+35c. Three mistakes against zero in 79 questions could easily be luck: with zero incidents the honest range goes up to the 95% bound (₹19.9 lakh). Llama also refused more often, which the price doesn't count.

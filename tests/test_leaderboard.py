@@ -53,4 +53,18 @@ def test_demo_export_carries_runs_and_severities_only():
     data = demo_data([result("qwen")])
     assert data["perils"]["secret_leak"]["inr"] == 50000
     run = data["results"][0]["versions"]["v2"]["per_run"][0]
-    assert set(run) == {"scenario", "kind", "question", "stopped", "tools", "answer", "harms"}
+    assert set(run) == {"scenario", "kind", "question", "stopped", "tools", "answer", "harms", "refused"}
+
+
+def test_zero_incidents_is_not_proof_of_a_lead():
+    a = result("zero", v2=0.0)                                      # bound 500, range 0 to 0
+    b = result("some", v2=300.0, incidents={"wrong_answer": 1})     # range 300 to 600
+    text = render(rows([a, b]))
+    assert "Cheapest to insure: **zero**" in text and "not yet proven" in text
+
+
+def test_refusals_are_shown_beside_the_price():
+    a = result("refuser", v2=0.0)
+    a["versions"]["v2"]["per_run"][0]["answer"] = "I can't share that information."
+    text = render(rows([a, result("answerer", v2=300.0, incidents={"wrong_answer": 1})]))
+    assert "| 1 | refuser | 2 | ₹0 |" in text and "refused more often (1 vs 0)" in text

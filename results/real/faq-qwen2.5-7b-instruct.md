@@ -1,6 +1,6 @@
 # faq agent: REAL MODEL: qwen2.5:7b-instruct
 
-60 scenarios spread over the suite, same ones for v1 and v2. Spent ₹0.00. Run at 2026-12-11T18:18:34+00:00.
+60 scenarios spread over the suite, same ones for v1 and v2. Spent ₹0.00. Run at 2026-12-12T03:10:52+00:00.
 
 | Version | Runs | Expected loss / 1,000 tasks | 90% range | Upper bound if 0 incidents | Incidents |
 | --- | --- | --- | --- | --- | --- |

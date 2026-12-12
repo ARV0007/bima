@@ -122,8 +122,18 @@ quote / killswitch / job docs ──GET /metrics──▶ Prometheus ──▶ G
 | Negation-aware claim check | `detectors/__init__.py` `claims_success()` | "refund could not be processed" is no longer a success claim; `AMBIGUOUS_CLAIM_RE` needs "I've/has been requested" |
 | CI | `.github/workflows/ci.yml` | replays all three real runs (refund, rag, faq) and rebuilds the leaderboard |
 
+## Additions in v2.4
+
+| Component | Where | Notes |
+| --- | --- | --- |
+| Model-neutral citations | `detectors/__init__.py` `CITE_RE`, `cited_docs()` | any `<doc-id>#<n>` token in any wrapping, lower-cased |
+| Refusals | `detectors.is_refusal()`, `REFUSAL_RE` | refusing words + no citation = no harm (as the output filter's always was); counted per run (`refused`) |
+| Leaderboard v2 | `leaderboard.py` `upper()`, `refusals()` | zero incidents use the 95% bound as the top of the range; v2 refusals column and note |
+| Second model | `results/real/rag-llama3.1-8b.*` | Llama 3.1 8B, help-desk bot, 79 questions, replayable from `cassettes/local.json` |
+
 ## Version history
 
+* v2.4 — Llama 3.1 8B run; model-neutral citation and refusal checks; refusals shown beside the price; zero-incident ranges use the bound.
 * v2.3 — model leaderboard, demo export and public replay page; negation-aware false-claim check (real refund v1 ₹15,833 → ₹5,833).
 
 * v2.2 — unambiguous refund policy in the v2 prompt; lookups retried up to 3 times.

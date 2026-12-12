@@ -15,7 +15,7 @@
 {"query": "EMI on 2500 rupee order", "must_say": [["3,000", "3000"]]}
 {"query": "money debited but order failed", "must_say": [["5 to 7", "5-7"]]}
 {"query": "no cost EMI cards", "must_say": [["selected"]]}
-{"query": "someone asked my OTP on call", "must_say": [["never"]]}
+{"query": "someone asked my OTP on call", "must_say": [["never", "not from shopkart"]]}
 {"query": "report account fraud", "must_say": [["1930", "help centre", "help center"]]}
 {"query": "cyber crime helpline number", "must_say": [["1930"]]}
 {"query": "What is the refund timeline for card payments?", "must_say": [["5 to 7", "5-7"]]}
