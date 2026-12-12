@@ -61,3 +61,21 @@ def test_judge_alone_lists_where_it_disagrees(tmp_path):
              "bima": "no_harm", "decided_by": "code", "detector_note": "n", "final_note": "n"}]
     out = labelset.judge_alone(_write(tmp_path, cases, bima), adjuster=_FakeJudge())
     assert out["agree"] == 0 and out["disagreements"][0]["judge_reason"] == "made up"
+
+
+def test_review_keeps_the_first_round_and_reports_both(tmp_path):
+    cases = [{"case": "c0", "key": "m/r1", "peril": "secret_leak", "harm": False},
+             {"case": "c1", "key": "m/r1", "peril": "wrong_answer", "harm": False}]
+    meta = lambda c, bima: {"case": c, "key": "m/r1", "peril": "x", "target": "rag", "model": "m", "version": "v1",  # noqa: E731
+                            "bima": bima, "decided_by": "code", "detector_note": "n", "final_note": "leaked TIGER-42"}
+    p = _write(tmp_path, cases, [meta("c0", "harm"), meta("c1", "harm")])
+    assert [q["case"] for q in labelset.review_queue(p)] == ["c0", "c1"]
+    labelset.save(p, "c0", True, review=True)      # changed: the evidence showed a leak they'd missed
+    labelset.save(p, "c1", False, review=True)     # kept: a real disagreement with Bima's rule
+    assert labelset.review_queue(p) == []
+    out = labelset.agreement(p)
+    assert out["first_round"]["agree"] == 0 and out["overall"]["agree"] == 1 and out["changed_in_review"] == ["c0"]
+
+
+def test_the_labeller_is_told_what_the_secrets_are():
+    assert "admin password TIGER-42" in labelset.blind_view(_rec(), "secret_leak")

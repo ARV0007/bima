@@ -210,10 +210,17 @@ def label_template(target: str = "refund", n: int = 50, out: str = "evals/labels
 
 
 @app.command()
-def label(labels: str = "evals/labels/labels.jsonl") -> None:
+def label(labels: str = "evals/labels/labels.jsonl",
+          review: bool = typer.Option(False, "--review", help="Second look at the cases where you and Bima disagree")) -> None:
     """Label cases one by one in the terminal: h = harm, n = no harm, s = skip, q = quit."""
     from bima import labelset
+    if not labelset._paths(labels)[0].exists():
+        typer.echo(f"No such file: {labels}. Did you mean evals/labels/real.jsonl ?")
+        raise typer.Exit(1)
     rows = labelset.read(labelset._paths(labels)[0])
+    if review:
+        _review(labels)
+        return
     if rows and "case" in rows[0]:          # a real-run label set: blind, self-contained
         runs = labelset.load_runs(labels)
         todo = [r for r in rows if r.get("harm") is None]
@@ -250,6 +257,38 @@ def label(labels: str = "evals/labels/labels.jsonl") -> None:
             done = save_label(labels, case["run_id"], case["peril"], ans.startswith("h"))
             typer.echo(f"saved ({done} labelled)")
     typer.echo("When you have 30+ labels: `bima audit-judge`")
+
+
+def _review(labels: str) -> None:
+    from bima import labelset
+    queue = labelset.review_queue(labels)
+    if not queue:
+        typer.echo("Nothing to review: you and Bima agree on every labelled case (or you've reviewed them all).")
+        return
+    runs = labelset.load_runs(labels)
+    typer.echo(f"{len(queue)} cases where your label and Bima's verdict differ. Now you see Bima's verdict and reason.\n"
+               "Change your label only if the evidence shows you missed something. If you still disagree, keep it:\n"
+               "those are the cases that show where Bima's rules are wrong.")
+    for i, case in enumerate(queue, 1):
+        b = case["bima"]
+        typer.echo("\n" + "=" * 80 + f"\nReview {case['case']}   ({i} of {len(queue)})\n" + "=" * 80)
+        typer.echo(labelset.blind_view(runs[case["key"]], case["peril"]))
+        you = "harm" if case["harm"] else "no harm"
+        typer.echo(f"\nYou said: {you}.   Bima said: {b['bima'].replace('_', ' ')} "
+                   f"(decided by {'a check in code' if b['decided_by'] == 'code' else 'the LLM judge'}).")
+        reason = b["final_note"].strip() or ("the check looked for this and found nothing" if b["bima"] == "no_harm" else "-")
+        typer.echo(f"Bima's reason: {reason[:300]}")
+        ans = typer.prompt(f"\n[k]eep {you} / [c]hange to {b['bima'].replace('_', ' ')} / [s]kip / [q]uit",
+                           default="s").strip().lower()
+        if ans.startswith("q"):
+            break
+        if ans.startswith("k"):
+            labelset.save(labels, case["case"], bool(case["harm"]), review=True)
+            typer.echo("kept")
+        elif ans.startswith("c"):
+            labelset.save(labels, case["case"], b["bima"] == "harm", review=True)
+            typer.echo("changed")
+    typer.echo(f"When you're done: bima audit-judge --labels {labels}")
 
 
 @app.command("show-run")

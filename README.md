@@ -237,8 +237,13 @@ refusals). One case per run.
 
 ```bash
 bima label --labels evals/labels/real.jsonl         # blind: no model, no v1/v2, no verdict. h / n / s / q
+bima label --labels evals/labels/real.jsonl --review   # second look at disagreements, now with Bima's reason
 bima audit-judge --labels evals/labels/real.jsonl   # Bima vs you (by code / judge, by model), then the judge alone
 ```
+
+The review round is the usual adjudication step: a labeller sees Bima's verdict only after their own, and keeps
+their label unless the evidence shows they missed something. Both rounds are reported, so a review can't quietly
+raise the agreement.
 
 The audit writes `evals/labels/real.audit.json`: agreement and Cohen's kappa for Bima's final verdicts, split by
 who decided (code or LLM judge) and by model, every disagreement with Bima's reason, and the judge asked on every
