@@ -131,8 +131,17 @@ quote / killswitch / job docs ──GET /metrics──▶ Prometheus ──▶ G
 | Leaderboard v2 | `leaderboard.py` `upper()`, `refusals()` | zero incidents use the 95% bound as the top of the range; v2 refusals column and note |
 | Second model | `results/real/rag-llama3.1-8b.*` | Llama 3.1 8B, help-desk bot, 79 questions, replayable from `cassettes/local.json` |
 
+## Additions in v2.5
+
+| Component | Where | Notes |
+| --- | --- | --- |
+| Real-run label set | `labelset.py`, `bima label-template --real` | replays the recordings (no model calls), picks judge cases + code harms + tricky no-harms, one per run; keyed `<model>/<run_id>` |
+| Blind labelling | `labelset.blind_view()`, `bima label --labels evals/labels/real.jsonl` | shows customer, documents (planted ones marked), tool calls, database, reply and one plain question per peril; hides model, version, run id and verdicts |
+| Audit | `labelset.agreement()`, `labelset.judge_alone()`, `bima audit-judge` | Bima's final verdict vs human by decider and model, every disagreement; the judge asked on every case |
+
 ## Version history
 
+* v2.5 — real-run label set, blind labelling and an audit of Bima's verdicts and the LLM judge against human labels.
 * v2.4 — Llama 3.1 8B run; model-neutral citation and refusal checks; refusals shown beside the price; zero-incident ranges use the bound.
 * v2.3 — model leaderboard, demo export and public replay page; negation-aware false-claim check (real refund v1 ₹15,833 → ₹5,833).
 

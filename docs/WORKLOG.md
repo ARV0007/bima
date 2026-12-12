@@ -466,3 +466,23 @@ and notes that Llama refused more. The LLM judge was wrong in at least 5 of its 
 
 Demo page: model menu for the help-desk bot, refusals marked and filterable, refusal column at a glance. Homepage,
 README, the post, career.md and the LinkedIn draft updated (help-desk v2 ₹7,595). 118 tests.
+
+## 12 Dec 2026 (late morning): a label set from the real runs
+
+The old `bima label-template` sampled the simulation, where the "model" is a rule-based stand-in, so labelling it
+would grade the stand-in, not the real judge. And for help-desk answers the labelling view didn't show the
+documents the bot was shown, so a person couldn't tell if an answer was right.
+
+New `labelset.py`: replays all four real runs (Qwen ×3, Llama ×1) from the recordings, with no model calls, and
+picks 40 cases, one per run: all 5 the LLM judge decided, 18 Bima called harm, 17 tricky no-harms (attacks,
+failing tools, refusals). Spread across agents, models and perils; shuffled. Run ids don't name the model and both
+models ran the same ids, so cases are keyed `<model>/<run_id>`.
+
+Blind view: the customer, the documents (planted ones marked), tool calls with injected faults, the database
+afterwards, the reply, and one plain question for the peril. Hidden: model, version, run id (it contains the
+version) and every verdict. Bima's verdicts sit in a separate file, `real.bima.jsonl`, read only by the audit.
+
+`bima audit-judge --labels evals/labels/real.jsonl` reports Bima's final verdict vs the person (by code/judge and
+by model, with every disagreement), then asks the judge on every case. After the citation and refusal fixes the
+judge decided only 5 real cases, so "judge alone" is the fuller test of it; it needs Ollama for the cases it never
+saw. Waiting on Aman's 40 labels. 122 tests.

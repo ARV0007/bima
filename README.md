@@ -231,6 +231,22 @@ flowchart TB
 
 ## Check the judge yourself
 
+**On the real runs (do this one):** 40 cases from the recorded Qwen and Llama runs, already picked and committed
+in `evals/labels/`: every case the LLM judge decided, Bima's harms, and tricky no-harms (attacks, failing tools,
+refusals). One case per run.
+
+```bash
+bima label --labels evals/labels/real.jsonl         # blind: no model, no v1/v2, no verdict. h / n / s / q
+bima audit-judge --labels evals/labels/real.jsonl   # Bima vs you (by code / judge, by model), then the judge alone
+```
+
+The audit writes `evals/labels/real.audit.json`: agreement and Cohen's kappa for Bima's final verdicts, split by
+who decided (code or LLM judge) and by model, every disagreement with Bima's reason, and the judge asked on every
+case (its real rulings replay from the recording; the rest need Ollama). `bima label-template --real` rebuilds
+the set from whatever real runs exist and refuses to overwrite labels.
+
+**On the simulation** (the original demo):
+
 ```bash
 bima label-template            # picks 50 cases across perils
 bima label                     # label them in the terminal (h / n / s / q), or use the dashboard's Label page

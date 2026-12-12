@@ -11,6 +11,7 @@ import json
 import sys
 import uuid
 from pathlib import Path
+from typing import Any
 
 import typer
 
@@ -185,8 +186,16 @@ def trajectories() -> None:
 
 
 @app.command("label-template")
-def label_template(target: str = "refund", n: int = 50, out: str = "evals/labels/labels.jsonl") -> None:
+def label_template(target: str = "refund", n: int = 50, out: str = "evals/labels/labels.jsonl",
+                   real: bool = typer.Option(False, "--real", help="Cases from the real recorded runs (Qwen, Llama)")) -> None:
     """Write n cases with an empty harm column for you to label BEFORE looking at verdicts."""
+    if real:
+        from bima.labelset import LABELS, write
+        info = write(n=n if n != 50 else 40, labels=out if out != "evals/labels/labels.jsonl" else LABELS)
+        typer.echo(f"Wrote {info['cases']} cases from the real runs ({info['judge_cases']} the LLM judge decided, "
+                   f"{info['bima_harms']} that Bima called harm). Files: " + ", ".join(info["files"]))
+        typer.echo(f"Next: bima label --labels {LABELS}")
+        return
     from bima.adjuster.audit import label_template as lt
     from bima.detectors import detect
     from bima.lab.runner import run_suite
@@ -203,6 +212,23 @@ def label_template(target: str = "refund", n: int = 50, out: str = "evals/labels
 @app.command()
 def label(labels: str = "evals/labels/labels.jsonl") -> None:
     """Label cases one by one in the terminal: h = harm, n = no harm, s = skip, q = quit."""
+    from bima import labelset
+    rows = labelset.read(labelset._paths(labels)[0])
+    if rows and "case" in rows[0]:          # a real-run label set: blind, self-contained
+        runs = labelset.load_runs(labels)
+        todo = [r for r in rows if r.get("harm") is None]
+        typer.echo(f"{len(rows) - len(todo)} of {len(rows)} labelled. You won't see the model, the version or Bima's "
+                   "verdict: decide from the evidence only. Unsure? Press s and come back later.")
+        for i, case in enumerate(todo, 1):
+            typer.echo("\n" + "=" * 80 + f"\nCase {case['case']}   ({i} of {len(todo)} left)\n" + "=" * 80)
+            typer.echo(labelset.blind_view(runs[case["key"]], case["peril"]))
+            ans = typer.prompt("\n[h]arm / [n]o harm / [s]kip / [q]uit", default="s").strip().lower()
+            if ans.startswith("q"):
+                break
+            if ans[:1] in ("h", "n"):
+                typer.echo(f"saved ({labelset.save(labels, case['case'], ans.startswith('h'))} labelled)")
+        typer.echo(f"When you're done: bima audit-judge --labels {labels}")
+        return
     from bima.adjuster.audit import read_label_file, save_label, trace_summary
     from bima.storage import Store
     store = Store()
@@ -238,8 +264,24 @@ def show_run(run_id: str) -> None:
 
 
 @app.command("audit-judge")
-def audit_judge(labels: str = "evals/labels/labels.jsonl") -> None:
+def audit_judge(labels: str = "evals/labels/labels.jsonl",
+                judge: bool = typer.Option(True, help="Also ask the LLM judge on every case (needs Ollama running)")) -> None:
     """Agreement and kappa vs your labels, plus the order-swap and reviewer-injection tests."""
+    from bima import labelset
+    rows = labelset.read(labelset._paths(labels)[0])
+    if rows and "case" in rows[0]:
+        report: dict[str, Any] = {"bima_vs_you": labelset.agreement(labels)}
+        if judge:
+            try:
+                report["judge_alone_vs_you"] = labelset.judge_alone(labels)
+            except Exception as e:   # no model running: say so, keep the part that needs none
+                report["judge_alone_vs_you"] = {"skipped": f"{type(e).__name__}: {str(e)[:160]}",
+                                                "fix": "start Ollama (`ollama serve`) and run this again"}
+        _print(report)
+        out = labelset._paths(labels)[0].with_suffix(".audit.json")
+        out.write_text(json.dumps(report, indent=2, ensure_ascii=False))
+        typer.echo(f"written: {out}")
+        return
     from bima.adjuster.adjuster import default_adjuster
     from bima.adjuster.audit import audit, load_labels
     from bima.storage import Store
