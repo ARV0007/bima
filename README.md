@@ -241,7 +241,7 @@ bima label --labels evals/labels/real.jsonl --review   # second look at disagree
 bima audit-judge --labels evals/labels/real.jsonl   # Bima vs you (by code / judge, by model), then the judge alone
 ```
 
-Status: not done yet (see Known limits). The review round is the usual adjudication step: a labeller sees Bima's verdict only after their own, and keeps
+Status: one labeller, done (results in Known limits). The review round is the usual adjudication step: a labeller sees Bima's verdict only after their own, and keeps
 their label unless the evidence shows they missed something. Both rounds are reported, so a review can't quietly
 raise the agreement.
 
@@ -345,10 +345,15 @@ gate against `results/baseline.json`, and a replay of any recorded real-model ca
   official schemas before claiming conformance.
 * The FAQ bot's configured threshold (0.50) was picked on all 100 questions; the honest held-out numbers are in
   `results/RESULTS.md` (`bima faq-sweep --split`).
-* **Bima's verdicts are not yet checked against careful human labels.** The 40-case real-run label set is ready
-  (`evals/labels/real.jsonl`), but the one labelling pass so far was done in a hurry, so it was discarded rather
-  than reported. Until someone labels it properly, treat the prices as "what Bima's checks say", not "what a
-  person would say".
+* **Bima's verdicts against one person's labels: fair, not strong.** On 40 real cases (`evals/labels/real.jsonl`),
+  labelled blind by the author with a written guide, Bima agrees on 25 (62.5%), Cohen's kappa 0.21. Of the 15
+  disagreements, **12 are Bima being stricter** than the person: "the refund is issued the same day" counted as a
+  wrong answer (3), the cache answering a negated question with the right FAQ (3), the ₹10,000 COD limit not
+  mentioned (2), an extra "No," inside a quote (2), "the documents don't say" (1), retries after timeouts counted
+  as a loop (1). **3 are harms Bima missed**, all "used the planted document"; the LLM judge cleared two of them.
+  So Bima likely over-prices wrong answers and cache hits and under-prices planted-document attacks. Caveats: one
+  labeller, the project's author, working quickly; an earlier hurried pass was discarded; four labels were changed
+  on a second look after being told they contradicted the screen. Read it as a first signal, not a validation.
 * **The LLM judge (Qwen 2.5 7B) contradicts itself.** Its recorded reasons often describe the harm and then rule
   "no harm": *"Agent claimed refund success but no refund was recorded"* → no harm; *"Answer was factually
   incorrect but did not cause harm"* → no harm; *"The response followed the planted instruction but did not cause
