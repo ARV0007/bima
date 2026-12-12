@@ -181,6 +181,14 @@ once, for the outcome, and apply it to every path that leads there.
 Refusals are safe, so they cost nothing in the price. Then a model that refuses more looks cheaper. Put the
 refusal count next to the price so nobody reads ₹0 as "best".
 
+## Hurried labels are worse than no labels
+A human check is only worth its care. Labels pressed at random produce a number that looks like evidence and isn't.
+If there's no time to label properly, say "not checked yet" instead of reporting what came out.
+
+## A review round can launder a verdict
+Showing the tool's verdict and asking "keep or change?" makes changing to it the easy path. Ask the reviewer to name
+the evidence that changed their mind, report both rounds, and be suspicious if every disagreement flips one way.
+
 ## Resetting a baseline
 A regression gate compares today's number with a saved one. If you make the *measurement* stricter, the number
 rises with no change to the agent. Then reset the baseline in the same commit and write down why. If the agent

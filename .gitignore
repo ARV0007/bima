@@ -10,3 +10,4 @@ results/results.json
 results/real/*-simulated.*
 .coverage
 cassettes/scripted.json
+evals/labels/*.audit.json
