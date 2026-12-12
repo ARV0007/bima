@@ -3,11 +3,16 @@ on:
   push: {branches: [main]}
   pull_request:
 
+permissions:
+  contents: read
+  pull-requests: write   # only to post the price comment on a pull request
+
 jobs:
   test-and-gate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with: {fetch-depth: 0}   # the price report compares against the base branch
       - uses: actions/setup-python@v6
         with: {python-version: "3.12", cache: pip}
       - run: pip install -e ".[dev,dashboard]" langgraph-checkpoint-sqlite
@@ -30,3 +35,21 @@ jobs:
             BIMA_LOCAL_MODEL=llama3.1:8b BIMA_CASSETTE_MODE=replay bima real-run --target rag --mode openai --max-runs 79 --cassette cassettes
             bima leaderboard > /dev/null
           fi
+      - name: Price this change (simulation vs baseline, real runs vs the base branch)
+        if: hashFiles('cassettes/local.json') != ''
+        run: |
+          bima pr-report --base-ref "origin/${{ github.base_ref || 'main' }}" --out pr-report.md > /dev/null
+          cat pr-report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Post the price on the pull request (one comment, updated on every push)
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && hashFiles('pr-report.md') != ''
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const body = require('fs').readFileSync('pr-report.md', 'utf8');
+            const marker = '<!-- bima-pr-report -->';
+            const {owner, repo} = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, {owner, repo, issue_number});
+            const mine = comments.find(c => c.user.type === 'Bot' && (c.body || '').includes(marker));
+            if (mine) await github.rest.issues.updateComment({owner, repo, comment_id: mine.id, body});
+            else await github.rest.issues.createComment({owner, repo, issue_number, body});

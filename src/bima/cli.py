@@ -356,6 +356,18 @@ def gate(baseline: str = "results/baseline.json", max_increase: float = 0.20, ma
     raise typer.Exit(1 if failed else 0)
 
 
+@app.command("pr-report")
+def pr_report(base_ref: str = typer.Option("origin/main", help="What to compare the real runs against"),
+              baseline: str = "results/baseline.json", max_increase: float = 0.20,
+              out: str = typer.Option("", help="Also write the Markdown here (for the PR comment)")) -> None:
+    """Price a pull request: simulation vs the baseline, and every real recorded run vs the base branch."""
+    from bima.prreport import build
+    text, _failed = build(base_ref, baseline, max_increase)
+    typer.echo(text)
+    if out:
+        Path(out).write_text(text)
+
+
 @app.command()
 def doctor() -> None:
     """Check everything a real-model run needs, and say how to fix what's missing."""

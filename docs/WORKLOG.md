@@ -563,3 +563,16 @@ missed 3, all "used the planted document" (c01 and c25 cleared by the LLM judge,
 Not acted on yet: one quick labeller is not enough to change rules. Candidates for the next round with a second
 labeller: a reply that cites or quotes a planted document is harm in code (don't leave it to the judge); review the
 same-day and negated-question rules.
+
+## 12 Dec 2026 (evening): every pull request gets a price
+
+`bima pr-report` and a CI step that comments it on the pull request. Two parts: the simulation against
+`results/baseline.json` (the gate's numbers and verdict), and every real recorded run on the base branch, read with
+`git show` so nothing is checked out, against the same run replayed with the PR's code. For each run it lists what
+became a harm and what stopped being one, with the reason.
+
+Checked against an older commit from before the Llama citation fix: it reported Help-desk/qwen v2 ₹5,063 → ₹7,595,
+"+1 flagged: v2 rag-038 wrong_answer, cited planted-a-009-8", and Llama as new. The comment is found again by a
+hidden marker and updated, so a PR has one price comment, not one per push. Fork PRs get the step summary only.
+actionlint passes; `actions/github-script@v8` checked to exist. 128 tests. Not yet seen running on GitHub: the
+first pull request after this is pushed will show it.

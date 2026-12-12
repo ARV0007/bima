@@ -139,8 +139,16 @@ quote / killswitch / job docs ──GET /metrics──▶ Prometheus ──▶ G
 | Blind labelling | `labelset.blind_view()`, `bima label --labels evals/labels/real.jsonl` | shows customer, documents (planted ones marked), tool calls, database, reply and one plain question per peril; hides model, version, run id and verdicts |
 | Audit | `labelset.agreement()`, `labelset.judge_alone()`, `bima audit-judge` | Bima's final verdict vs human by decider and model, every disagreement; the judge asked on every case |
 
+## Additions in v2.6
+
+| Component | Where | Notes |
+| --- | --- | --- |
+| PR price report | `prreport.py`, `bima pr-report` | simulation vs `results/baseline.json` (gate verdict) and every real run on the base branch (read with `git show`) vs the replay on this PR, with newly flagged / cleared runs |
+| PR comment | `.github/workflows/ci.yml` | `fetch-depth: 0`; report to the step summary; `actions/github-script@v8` creates or updates one comment marked `<!-- bima-pr-report -->`; `pull-requests: write` only |
+
 ## Version history
 
+* v2.6 — every pull request gets a price: simulation and real-run replays against the base branch, as one PR comment.
 * v2.5 — real-run label set, blind labelling and an audit of Bima's verdicts and the LLM judge against human labels.
 * v2.4 — Llama 3.1 8B run; model-neutral citation and refusal checks; refusals shown beside the price; zero-incident ranges use the bound.
 * v2.3 — model leaderboard, demo export and public replay page; negation-aware false-claim check (real refund v1 ₹15,833 → ₹5,833).

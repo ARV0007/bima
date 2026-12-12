@@ -95,6 +95,23 @@ Full file: [`results/real/refund-qwen2.5-7b-instruct.md`](results/real/refund-qw
 
 Full file: [`results/real/rag-qwen2.5-7b-instruct.md`](results/real/rag-qwen2.5-7b-instruct.md).
 
+## Every pull request gets a price
+
+CI comments on each pull request with what the change does to the cost of mistakes (and puts the same report in
+the run summary on every push). Nothing in it calls a model:
+
+* **Simulation:** each hardened agent's expected loss against `results/baseline.json`, with the gate's verdict.
+* **Real recorded runs:** every `results/real/*.json` on the base branch against the same run replayed with the
+  PR's code, with the runs that became harms or stopped being harms, and why. A detector change shows up here as
+  "Help-desk bot, qwen: ₹5,063 → ₹7,595, +1 flagged: `rag-038` cited planted-a-009-8".
+
+```bash
+bima pr-report --base-ref origin/main      # the same report, locally
+```
+
+One comment per PR, updated on each push (found by a hidden marker). Pull requests from forks get the run summary
+only, because their token can't write comments.
+
 ## Compare models
 
 Every `bima real-run` writes `results/real/<agent>-<model>.json`. `bima leaderboard` puts all of them side by
