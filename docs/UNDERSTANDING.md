@@ -605,6 +605,24 @@ Questions: (36a) Why are the model and version hidden while you label? (36b) Why
 instead of random ones? (36c) Bima and you agree on 38 of 40, but both disagreements are harms Bima missed. Why
 does that matter more than the 95% agreement?
 
+## 37. A price on every pull request
+
+Until now Bima priced the agents. Now it prices every change to them, and to itself. When someone opens a pull
+request, CI replays all the recorded real runs with the new code and posts one comment: what the hardened agents
+cost before and after, and which runs changed verdict, with the reason.
+
+In the restaurant: before a new recipe goes on the menu, the inspector re-tastes yesterday's recorded orders made
+the new way, and pins a note to the recipe card: "this change makes 1 more plate fail, here's which one and why".
+No new customers are needed, because the orders were recorded.
+
+Two details make it trustworthy. The "before" numbers are read straight from the base branch with `git show`, so
+nobody can edit them in the same pull request. And the comment is updated in place, so a reviewer always sees the
+latest price, not a pile of old ones.
+
+Questions: (37a) Why read the "before" numbers from the base branch instead of from the PR's own files? (37b) A PR
+changes only a detector, not any agent. Why can its price still change? (37c) Why don't pull requests from forks
+get a comment?
+
 ---
 
 ## Answers
@@ -696,3 +714,6 @@ does that matter more than the 95% agreement?
 36a. If you knew it was v1, or the "worse" model, you'd expect harm and lean that way. Hiding them keeps your label independent of what Bima, or you, already believe.
 36b. Most runs are plainly fine, and labelling them teaches nothing. Attacks, failing tools and refusals are where a checker is most likely to be wrong in either direction.
 36c. A missed harm means the price is too low, so the insurer under-charges for real risk. Which way the disagreements go matters as much as how many there are.
+37a. A PR can change its own result files. The base branch is what was actually merged and reviewed, so it's the honest "before".
+37b. The price is what Bima's checks say about the recorded answers. A detector change re-reads the same answers differently, like the citation fix did for rag-038.
+37c. GitHub gives fork pull requests a read-only token, so they can't post comments. They still get the report in the run summary.
