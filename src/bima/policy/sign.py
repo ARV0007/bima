@@ -42,7 +42,9 @@ def load_private_key() -> Ed25519PrivateKey:
     key = Ed25519PrivateKey.generate()
     path.parent.mkdir(parents=True, exist_ok=True)
     raw_bytes = key.private_bytes(serialization.Encoding.Raw, serialization.PrivateFormat.Raw, serialization.NoEncryption())
-    path.write_text(base64.b64encode(raw_bytes).decode())
+    # 0600 from the start: whoever reads this file can sign policies as Bima
+    with os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w") as f:
+        f.write(base64.b64encode(raw_bytes).decode())
     return key
 
 

@@ -288,6 +288,10 @@ curl localhost:8000/metrics                  # Prometheus format
 docker compose up                            # Grafana at http://localhost:3000 (dashboard "Bima")
 ```
 
+On your own machine the API needs no login. Through Docker or from another machine, set `BIMA_API_TOKEN` in
+`.env` and add `-H "Authorization: Bearer $BIMA_API_TOKEN"`; only `/health`, `/metrics`, `/docs` and signed agent
+cards are public. `POST /underwrite` with `auto_approve` is refused unless `BIMA_ALLOW_AUTO_APPROVE=1`.
+
 `POST /runs` scores a production run with the same detectors as the lab and reprices the agent under version
 `live`. A harm of a peril listed in `policy.parametric_triggers` switches the tool off until a human calls
 `POST /killswitch/{agent}/reset`.
@@ -332,7 +336,7 @@ BIMA_LOCAL_MODEL=llama3.1:8b caffeinate -i bima real-run --target rag --max-runs
 The results file is named after the model. If the first provider fails, Bima falls back to the next one in
 `config/bima.yaml`; only models that actually answered are listed, and the run reports any model errors.
 
-**Docker:** `docker compose up --build` (needs `.env`, copy it from `.env.example`). `.dockerignore` keeps `.env`,
+**Docker:** `docker compose up --build` (needs `.env`: copy it from `.env.example` and fill in `BIMA_API_TOKEN`). `.dockerignore` keeps `.env`,
 `.venv`, recordings and results out of the build.
 
 ## Quality gates

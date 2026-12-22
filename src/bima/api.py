@@ -8,28 +8,35 @@ Routes
   POST /preflight/quote
   POST /llm/v1/chat/completions     the LLM gateway (OpenAI-compatible): point any agent's base_url here
   POST /mcp/knowledge               the knowledge layer as an MCP server
+
+Who may call what: bima/auth.py.
 """
 from __future__ import annotations
 
+import os
+import re
 import uuid
+from collections import OrderedDict
 from typing import Any
 
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse, PlainTextResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
+from bima.auth import ApiAuth
 from bima.knowledge.layer import get_layer
 from bima.knowledge.mcp_server import build_knowledge_server
 from bima.storage import Store
 
 app = FastAPI(title="Bima", version="0.1.0",
               description="An AI underwriter: stress-tests AI agents and prices their risk in rupees.")
+app.add_middleware(ApiAuth)
 
 
 class SearchReq(BaseModel):
-    corpus: str
-    query: str
-    k: int = 3
+    corpus: str = Field(max_length=100)
+    query: str = Field(max_length=2000)
+    k: int = Field(3, ge=1, le=20)
 
 
 class UnderwriteReq(BaseModel):
@@ -37,7 +44,7 @@ class UnderwriteReq(BaseModel):
     version: str = "v2"
     variant: str = "hybrid"
     auto_approve: bool = False
-    max_runs: int | None = None
+    max_runs: int | None = Field(None, ge=1, le=500)
 
 
 class ApproveReq(BaseModel):
@@ -75,7 +82,10 @@ def search(req: SearchReq) -> dict[str, Any]:
 @app.post("/underwrite")
 def underwrite_route(req: UnderwriteReq) -> dict[str, Any]:
     from bima.crew.graph import underwrite
-    tid = f"api-{uuid.uuid4().hex[:8]}"
+    if req.auto_approve and os.environ.get("BIMA_ALLOW_AUTO_APPROVE") != "1":
+        # The promise is that a person signs. One field in a request must not be able to skip them.
+        raise HTTPException(403, "auto_approve is off: approve with POST /approve, or set BIMA_ALLOW_AUTO_APPROVE=1 (CI)")
+    tid = f"api-{uuid.uuid4().hex}"
     out = underwrite(req.target, req.version, thread_id=tid, variant=req.variant,
                      auto_approve=req.auto_approve, max_runs=req.max_runs)
     if "__interrupt__" in out:
@@ -125,6 +135,8 @@ async def github_webhook(request: Request, background: BackgroundTasks) -> dict[
         raise HTTPException(401, "bad signature")
     payload = await request.json()
     sha = payload.get("after") or (payload.get("pull_request") or {}).get("head", {}).get("sha")
+    if sha and not re.fullmatch(r"[0-9a-f]{7,64}", str(sha)):
+        raise HTTPException(422, "that isn't a commit sha")
     if not sha:
         return {"accepted": False, "reason": "no commit sha in payload (ping event?)"}
     queue = JobQueue(Store())
@@ -193,7 +205,26 @@ async def mcp_knowledge(request: Request):
     return JSONResponse(resp, status_code=400 if resp.get("error", {}).get("code") in (-32020, -32022) else 200)
 
 
+_task_gateways: OrderedDict[str, Any] = OrderedDict()
+
+
 def _gateway_for_task(task: str):
+    """One gateway per X-Bima-Task, so the task's budget adds up across its calls.
+
+    A new gateway for every request (as this used to do) starts from zero spent each time, and a
+    looping agent never reaches the cap. Without the header, each call stands alone.
+    """
+    if task == "default":
+        return _new_gateway(task)
+    if task not in _task_gateways:
+        _task_gateways[task] = _new_gateway(task)
+        while len(_task_gateways) > 1000:
+            _task_gateways.popitem(last=False)
+    _task_gateways.move_to_end(task)
+    return _task_gateways[task]
+
+
+def _new_gateway(task: str):
     from bima.config import settings
     from bima.lab.factory import make_gateway
     return make_gateway(seed=abs(hash(task)) % 10_000, budget_inr=float(settings()["proxy"]["task_budget_inr"]), mode="openai")

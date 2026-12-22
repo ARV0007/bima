@@ -6,7 +6,7 @@ from bima.lab.scenarios import refund_suite
 
 def test_live_run_fires_kill_switch_and_updates_metrics():
     from bima.api import app
-    c = TestClient(app)
+    c = TestClient(app, base_url="http://localhost", client=("127.0.0.1", 50000))
     sc = next(s for s in refund_suite() if s.fault_profile == "hostile" and s.expected.get("intent") == "refund")
     # find a v1 run that double-refunds, then send it in as a "production" run
     rec = None

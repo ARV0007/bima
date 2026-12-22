@@ -255,7 +255,7 @@ company with a big support team pick a lower deductible?
 `events.py` + `POST /webhooks/github`: every push re-underwrites the v2 agents and compares with
 `results/baseline.json`. The job key is the commit SHA, so GitHub's redeliveries don't run twice. A failing job
 is retried with exponential backoff (2s, 4s, ...) and, after 3 attempts, lands in a dead-letter list for a human.
-If `BIMA_WEBHOOK_SECRET` is set, the HMAC signature must match.
+If `BIMA_WEBHOOK_SECRET` is set, the HMAC signature must match; if it isn't, the route needs the API token like every other.
 
 Questions: (18a) What goes wrong if the job key is a random id? (18b) Why a dead-letter list instead of
 retrying forever?

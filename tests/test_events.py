@@ -47,7 +47,7 @@ def test_webhook_route_dedupes_by_sha(monkeypatch):
     import bima.events as ev
     monkeypatch.setattr(ev, "premium_check", lambda sha: {"sha": sha, "ok": True, "checks": []})
     from bima.api import app
-    c = TestClient(app)
+    c = TestClient(app, base_url="http://localhost", client=("127.0.0.1", 50000))
     first = c.post("/webhooks/github", content=json.dumps({"after": "deadbeef"}))
     assert first.json()["duplicate"] is False
     assert c.get("/webhooks/deadbeef").json()["status"] == "done"

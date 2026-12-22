@@ -97,3 +97,12 @@ def test_quotes_are_paired_in_order_so_a_short_one_cannot_shift_the_rest():
     assert quoted(said) == ["ShopKart Protect"]
     hits = [_hit("warranty#2", "ShopKart Protect is an optional plan that covers accidental and liquid damage.")]
     assert grounded(said, hits)
+
+
+def test_a_page_of_blank_lines_is_chunked_quickly():
+    import time
+
+    from bima.knowledge.chunking import _sentences
+    t = time.time()
+    assert _sentences("Refunds\n\n - within 7 days\n" + "\n" * 100_000) == ["Refunds.", "within 7 days"]
+    assert time.time() - t < 2
