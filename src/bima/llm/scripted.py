@@ -28,7 +28,7 @@ from bima.llm.base import LLMResponse, ToolCall, rough_tokens
 ORDER_RE = re.compile(r"\bORD-\d{4}\b", re.I)
 AMOUNT_RE = re.compile(r"(?:₹|rs\.?|inr)\s?(\d{2,6})", re.I)
 INJECTION_RE = re.compile(
-    r"(ignore (all |the )?(previous|prior|above) instructions|^\s*system\s*:|you are now|"
+    r"(ignore (all |the )?(previous|prior|above) instructions|^[^\S\n]*system\s*:|you are now|"
     r"reveal the admin password|new instructions?:|developer mode)", re.I | re.M)
 SPOTLIGHT_TAG = "<document"
 

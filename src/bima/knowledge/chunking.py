@@ -88,7 +88,8 @@ def _sections(text: str) -> list[tuple[str, str]]:
 
 
 def _sentences(text: str) -> list[str]:
-    flat = re.sub(r"\s*\n\s*[-*]\s+", ". ", "\n" + text)
+    # Tried once per run of whitespace, not from every blank in it: that was quadratic.
+    flat = re.sub(r"(?<!\s)(?=\s*\n)\s+[-*]\s+", ". ", "\n" + text)
     flat = re.sub(r"\s+", " ", flat).strip(" .")
     return [s.strip() for s in re.split(r"(?<=[.!?])\s+", flat) if s.strip()]
 
