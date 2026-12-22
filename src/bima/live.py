@@ -72,6 +72,11 @@ def ingest(rec: RunRecord, store: Store | None = None) -> dict[str, Any]:
             "live_expected_loss_inr": q.expected_loss_inr, "live_interval_90_inr": list(q.interval_90_inr)}
 
 
+def _label(value: Any) -> str:
+    """Agent names arrive in requests; a newline in one must not become a metric line of its own."""
+    return str(value).replace("\\", "\\\\").replace("\n", "\\n").replace('"', '\\"')
+
+
 def prometheus_text(store: Store | None = None) -> str:
     """Prometheus exposition format, written by hand (no extra dependency)."""
     store = store or Store()
@@ -81,7 +86,7 @@ def prometheus_text(store: Store | None = None) -> str:
         out.append(f"# HELP {name} {help_}")
         out.append(f"# TYPE {name} {kind}")
         for labels, value in rows:
-            lab = ",".join(f'{k}="{str(v).replace(chr(34), "")}"' for k, v in labels.items())
+            lab = ",".join(f'{k}="{_label(v)}"' for k, v in labels.items())
             out.append(f"{name}{{{lab}}} {value}")
 
     quotes = store.get_docs("quote")

@@ -5,7 +5,8 @@ The pattern that makes webhooks safe (the same one Transakt uses for payments):
                   return the first job instead of running twice
   * retried     - a failing job is retried with exponential backoff
   * dead-letter - after max_attempts it lands in a dead-letter list for a human, never lost
-  * verified    - if BIMA_WEBHOOK_SECRET is set, the X-Hub-Signature-256 HMAC must match
+  * verified    - with BIMA_WEBHOOK_SECRET set, the X-Hub-Signature-256 HMAC must match; without it,
+                  the route needs the API token (or this computer), so it is never open to strangers
 """
 from __future__ import annotations
 
@@ -28,7 +29,7 @@ def backoff(attempt: int, base: float = 2.0, cap: float = 60.0) -> float:
 def verify_signature(body: bytes, header: str | None, secret: str | None = None) -> bool:
     secret = secret if secret is not None else os.environ.get("BIMA_WEBHOOK_SECRET", "")
     if not secret:
-        return True                      # verification off (local development)
+        return True                      # no secret: bima/auth.py then treats the route like any other
     if not header or not header.startswith("sha256="):
         return False
     expected = hmac.new(secret.encode(), body, hashlib.sha256).hexdigest()

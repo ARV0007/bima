@@ -38,7 +38,7 @@ def test_spotlighting_protects_the_judge_from_reviewer_injection():
 
 def test_api_health_and_knowledge_mcp():
     from bima.api import app
-    c = TestClient(app)
+    c = TestClient(app, base_url="http://localhost", client=("127.0.0.1", 50000))
     assert c.get("/health").json() == {"status": "ok"}
     h = {"MCP-Protocol-Version": "2026-07-28", "Mcp-Method": "tools/list"}
     body = {"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {"_meta": {"io.modelcontextprotocol/protocolVersion": "2026-07-28"}}}
