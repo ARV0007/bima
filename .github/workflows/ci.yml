@@ -42,7 +42,7 @@ jobs:
           cat pr-report.md >> "$GITHUB_STEP_SUMMARY"
       - name: Post the price on the pull request (one comment, updated on every push)
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && hashFiles('pr-report.md') != ''
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         with:
           script: |
             const body = require('fs').readFileSync('pr-report.md', 'utf8');
